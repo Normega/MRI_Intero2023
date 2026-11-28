@@ -1,0 +1,38 @@
+check,value,note
+localizer_intero_set,48,p5ztc Intero set (C1 / C5 participants)
+breathing_H1_set,47,swc7p H1 base set
+N_intersection,44,"used for every pair, mask and variant"
+lost_from_localizer,sub-056;sub-058;sub-080;sub-085,"in localizer Intero set, no H1 map"
+lost_from_H1,sub-068;sub-074;sub-104,"in H1, not in localizer Intero set"
+missing_maps,0,
+localizer_one_run_participants,3,
+breathing_one_run_participants,2,
+group_mask_voxels,219413,
+support_voxels_in_group_mask,219412,finite and non-zero in all maps of all N
+mask_voxels_gm,126505,in group mask
+mask_voxels_used_gm,126505,in group mask and support
+mask_voxels_net_SAL,4156,in group mask
+mask_voxels_used_net_SAL,4156,in group mask and support
+mask_voxels_net_SMN,9033,in group mask
+mask_voxels_used_net_SMN,9033,in group mask and support
+mask_voxels_net_DMN,9952,in group mask
+mask_voxels_used_net_DMN,9952,in group mask and support
+mask_voxels_net_ECN,7154,in group mask
+mask_voxels_used_net_ECN,7154,in group mask and support
+mask_voxels_net_VIS,8966,in group mask
+mask_voxels_used_net_VIS,8966,in group mask and support
+overlap_net_SAL_net_SMN,0,voxels in both
+overlap_net_SAL_net_DMN,0,voxels in both
+overlap_net_SAL_net_ECN,0,voxels in both
+overlap_net_SAL_net_VIS,0,voxels in both
+overlap_net_SAL_gm_share,0.971,share of network voxels inside the GM mask
+overlap_net_SMN_net_DMN,0,voxels in both
+overlap_net_SMN_net_ECN,0,voxels in both
+overlap_net_SMN_net_VIS,0,voxels in both
+overlap_net_SMN_gm_share,0.943,share of network voxels inside the GM mask
+overlap_net_DMN_net_ECN,0,voxels in both
+overlap_net_DMN_net_VIS,0,voxels in both
+overlap_net_DMN_gm_share,0.969,share of network voxels inside the GM mask
+overlap_net_ECN_net_VIS,0,voxels in both
+overlap_net_ECN_gm_share,0.934,share of network voxels inside the GM mask
+overlap_net_VIS_gm_share,0.892,share of network voxels inside the GM mask
