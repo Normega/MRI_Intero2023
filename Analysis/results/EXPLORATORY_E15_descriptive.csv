@@ -1,0 +1,9 @@
+comparison,measure,n_epochs_true,n_epochs_false,n_participants,n_participants_both,pooled_diff,pooled_ci95_lo,pooled_ci95_hi,participant_mean_diff,participant_dz
+"reported a change (Faster or Slower) vs No Change, all free epochs",score_c,382,212,44,38,0.027537100779695456,-0.03921771548009251,0.0918857954942324,0.03134225779627641,0.13262953450800077
+"reported a change (Faster or Slower) vs No Change, all free epochs",caren_AInsL_c,382,212,44,38,0.022204685353279238,-0.005791025591071075,0.05309624043080409,0.01946094723249144,0.1726972309475885
+"reported a change (Faster or Slower) vs No Change, all free epochs",caren_AInsR_c,382,212,44,38,0.031148207441939073,-0.000747295420491475,0.06540208034023824,0.0286854216243277,0.2445743755368109
+"reported a change (Faster or Slower) vs No Change, all free epochs",caren_dACC_c,382,212,44,38,0.024659214172594472,-0.00833569520342983,0.059582577317777385,0.018384527315908443,0.14517658072784717
+"belt subset, |trans| > 0.377, directional report: agrees vs disagrees with sign(trans)",score_c,46,15,26,6,-0.016167493995859164,-0.2578954399503222,0.24848456523901874,0.20488046349206346,0.4893464586813944
+"belt subset, |trans| > 0.377, directional report: agrees vs disagrees with sign(trans)",caren_AInsL_c,46,15,26,6,-0.03537467470249952,-0.1459109420575663,0.06491436395631542,-0.06206736321611881,-0.2633076142824322
+"belt subset, |trans| > 0.377, directional report: agrees vs disagrees with sign(trans)",caren_AInsR_c,46,15,26,6,-0.05448015161169549,-0.16012804626687396,0.03699993178457683,-0.02233829259067226,-0.06514670865823505
+"belt subset, |trans| > 0.377, directional report: agrees vs disagrees with sign(trans)",caren_dACC_c,46,15,26,6,-0.0681604846870932,-0.18730941625143233,0.03890921557688226,-0.06481797087470005,-0.27631717583424675

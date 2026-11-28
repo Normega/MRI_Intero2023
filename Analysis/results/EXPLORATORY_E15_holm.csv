@@ -1,0 +1,3 @@
+test,p,p_holm,holm_m
+"(a) free-epoch confidence modulator, H3 masks (smallest Bonferroni x3 p)",0.231876812318768,0.463753624637536,2
+"(b) SVM score vs confidence, free epochs",0.4927014597080584,0.4927014597080584,2

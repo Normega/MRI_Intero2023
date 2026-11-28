@@ -1,0 +1,2 @@
+analysis,test,score,n_participants_scored,n_epochs,mean_rho,ci95_lo,ci95_hi,median_rho,n_above_0,n_below_0,null_mean,null_sd,p_two_sided,n_perm,seed
+EXPLORATORY E15 (b),"free epochs: within-participant Spearman(score, confidence)","s_ie_pattern (SAL u SMN, Intero-Extero, pattern), centred within participant x run",41,594,0.030584981036754482,-0.055148605027956675,0.1210179039302111,0.019920476822239894,21,20,-0.0007450293609148371,0.044453230857252474,0.4927014597080584,5000,20261128

@@ -355,6 +355,61 @@ The report is ordered Faster < No Change < Slower and fitted with an ordinal pro
 - **Confidence** relates to neither the size of the instructed change nor the size of the measured change.
 - **Interpretation.** "Aware" in paced epochs (correct direction reported) is best read as "reported the direction of the visible pacer change". It cannot be certified as interoceptive. The free-epoch report is the only judgement in this task with demonstrated breath evidence: a felt pacer-to-natural transition, possibly helped by knowing what the pacer did.
 
+### Exploratory E15: free-epoch judgements and the brain (2026-11-28)
+
+This analysis was logged before any fit (`Preregistration/deviations.md`, E15, commit `aeb5552`). Every earlier result had been seen, including E14 and the localizer SVM transfer (`Analysis/LOCALIZER_RESULTS.md`).
+- Scripts: `Scripts/intero2023_explore_free_epochs.py` and `Scripts/intero2023_explore_free_epochs.R` (the per-epoch E14 transition ratio).
+- Tables: `Analysis/results/EXPLORATORY_E15_*.csv`.
+
+**Why free epochs.** No pacer is on screen during a free epoch. E14 showed that the free-epoch report follows the measured change in breath period from the end of the paced epoch to free breathing. So these are the only judgements in the task with demonstrated breath evidence. The behaviour is E14's and is not redone here.
+
+**Design (label-free QC before the log).**
+- **First-level model.** The registered Model A design per run, plus one modulator on the free epochs: free-epoch confidence, centred within the run (as H2's `conf_pm`). It is fitted at 6 mm with PSC, and the participant estimate is an FFX over runs.
+- **Run rule.** A run is used if it has ≥ 3 free epochs with a confidence rating, ≥ 2 distinct values, a full-rank design and VIF ≤ 10.
+  - 80 of 90 runs qualify, and **44 of 47 participants** have at least one.
+  - All 10 excluded runs have constant free-epoch confidence.
+  - VIF median 1.78, max 2.89.
+- **Caveat.** The rating window that follows each free epoch is unmodulated. The free-epoch modulator can therefore also carry confidence-related activity from the rating period.
+
+**(a) Free-epoch confidence modulator, H3 masks** (two-sided sign-flip voxel max-t, 10,000 permutations, ×3; `EXPLORATORY_E15_h3masks.csv`).
+
+| Mask | N | Peak t (MNI) | p_FWE, ×3 | Mask-mean dz | BF01 (r .707) |
+|---|---|---|---|---|---|
+| AInsL | 44 | −3.57 (−38, 0, −10) | .077, .23 | −0.15 | 3.9 |
+| AInsR | 44 | −2.85 (38, 14, 8) | .32, .97 | −0.08 | 5.4 |
+| dACC | 44 | −2.37 (2, 22, 24) | .67, 1.0 | −0.14 | 4.1 |
+
+- No voxel reaches p < .05 in any mask.
+- The mask means are slightly negative, and the evidence favours no effect (BF01 3.9–5.4, moderate).
+
+**(b) Localizer SVM score vs confidence, free epochs** (`EXPLORATORY_E15_svm_confidence.csv`). The score is the SAL ∪ SMN Intero-vs-Extero pattern score from the SVM transfer analysis, centred on the participant × run free mean.
+- Mean within-participant Spearman ρ **.031 [−.055, .121]**, median .020; 21 of 41 participants are above 0.
+- Permutation null mean −.001 (SD .044); **p .49**, two-sided.
+
+**Holm ×2** (`EXPLORATORY_E15_holm.csv`): (a) .46, (b) .49. **Neither primary is supported.**
+
+**Secondary (descriptive, no tests; `EXPLORATORY_E15_descriptive.csv`, `_counts.csv`).** Measures are centred on the participant × run free mean. Mask means are from the 4 mm T4 LSS betas, in PSC. CIs are participant-cluster bootstrap.
+
+| Comparison | Epochs | SVM score diff [95% CI] | AInsL | AInsR | dACC |
+|---|---|---|---|---|---|
+| Reported a change vs No Change (44 participants; 38 have both) | 382 vs 212 | +0.03 [−0.04, 0.09] | +0.022 [−0.006, 0.053] | +0.031 [−0.001, 0.065] | +0.025 [−0.008, 0.060] |
+| Clear transition (\|trans\| > .377), directional report: agrees vs disagrees with the measured sign (26 participants; 6 have both) | 46 vs 15 | −0.02 [−0.26, 0.25] | −0.035 [−0.146, 0.065] | −0.054 [−0.160, 0.037] | −0.068 [−0.187, 0.039] |
+
+- **Behaviour.** Where the transition was clear, 46 of 61 directional reports (75%) had the measured sign. This fits E14.
+- **Brain.** Neither the SVM score nor the insula and cingulate mask means separate agreeing from disagreeing reports. With 15 disagreeing epochs, the CIs are wide.
+- **Change vs No Change.** Free epochs after which a change was reported are slightly higher in all three masks, by about 0.02–0.03 PSC. The CIs touch or include 0, so this is descriptive only.
+
+**Reading.**
+- **No brain correlate of the free-epoch judgement.** In the one place where the report has demonstrated breath evidence, confidence has no detectable relation to anterior insula or dACC activity during the epoch. The Bayes factors are moderate evidence against one.
+- **The localizer axis does not track free-epoch confidence either.** The score predicts neither confidence nor whether the report matched the measured breath.
+- **This mirrors the paced-epoch nulls (H2, H3, E1–E13, the SVM transfer).** So those nulls are not explained only by the paced report being made by eye: the one breath-based judgement shows no brain correlate either, at this power.
+- **Limits.**
+  - Free-epoch confidence varies little: median 5, interquartile range 5–6, and 10 runs are constant.
+  - About 7 free epochs per run.
+  - The modulator cannot be separated from the following rating window.
+  - The belt-based agreement split has 15 disagreeing epochs.
+  - Only effects of about dz ≥ .4 in the mask means would have been likely to be detected.
+
 # Localizer (OSF p5ztc, plan v1.0 at d29136b): summary
 
 Full results: `Analysis/LOCALIZER_RESULTS.md`. Deviations and every exploratory
