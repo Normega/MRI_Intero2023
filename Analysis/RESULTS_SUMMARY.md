@@ -474,6 +474,44 @@ This analysis was logged before any outcome statistic (`Preregistration/deviatio
 - **Brain.** Arousal has no correlate in the salience masks, during paced or free epochs. The evidence against one is moderate (BF01 3.1–6.2). This matches the plan's "flat behavioural profile". The negative whole-brain clusters are descriptive.
 - **One flag, not a result.** In the joint sensitivity model, confidence net of arousal passes the threshold in the right anterior insula, the region H2, E1 and E5 kept pointing to. It is a descriptive term, in a subset, and was not followed up. The confirmatory H2 stands as not supported.
 
+### Exploratory E17: awareness × time within the paced epoch (2026-11-28)
+
+This analysis was logged before any fit (`Preregistration/deviations.md`, E17, commit `f57ce01`).
+- Script: `Scripts/intero2023_explore_fir_outcome.py`.
+- Tables: `Analysis/results/EXPLORATORY_E17_*.csv`.
+- Figure: `Figures/EXPLORATORY_E17_fir_outcome.png`.
+
+**Design.** The model is E7's joint FIR (15 × 2 s bins), with the paced epochs split by outcome: aware, unaware, wrong-direction and No Change, with step and ramp pooled. Per E14, "aware" means the participant reported the direction of the visible pacer change.
+
+There are two pre-set windows:
+- **pre-change, [0, 6) s:** ends before any BOLD response to the earliest ramp change;
+- **post-change, [12, 18) s:** after the step change plus the HRF lag, and ending before the rating-onset response of the shortest (17.5 s) epochs.
+
+These are narrower than the proposal's 0–8 s and 12–20 s, for the reasons given in the log row. Epoch length differs: Faster 17.5 s, Slower 22.7 s. That affects only bins later than both windows.
+
+**N = 44.** The rule needs at least 1 aware and 1 unaware epoch of normal length. sub-052, sub-070 and sub-114 drop out. The 44 contribute 281 aware and 150 unaware epochs (median 7 and 3 per person). Unaware epochs are more often ramps: 74% against 62% of aware epochs.
+
+| Window | Mask | Peak t (MNI) | p ×3 | Holm ×2 | Mask mean aware − unaware, PSC [95% CI] | dz | BF01 (r .707) |
+|---|---|---|---|---|---|---|---|
+| **Pre [0, 6) s** | AInsL | −2.86 (−42, −12, 2) | 1.0 | 1.0 | −0.006 [−0.056, 0.045] | −0.04 | 6.0 |
+| | AInsR | +2.97 (32, 16, 10) | 1.0 | | +0.038 [−0.023, 0.099] | +0.19 | 2.9 |
+| | dACC | +2.89 (12, −32, 42) | 1.0 | | +0.038 [−0.028, 0.105] | +0.17 | 3.3 |
+| **Post [12, 18) s** | AInsL | −2.48 (−38, 10, −10) | 1.0 | .63 | −0.005 [−0.085, 0.075] | −0.02 | 6.1 |
+| | AInsR | +2.77 (34, 22, 2) | 1.0 | | +0.032 [−0.046, 0.111] | +0.12 | 4.4 |
+| | dACC | −3.42 (8, −42, 48) | .31 | | −0.048 [−0.145, 0.048] | −0.15 | 3.8 |
+
+- No voxel reaches p < .05 in any mask in either window.
+- **Time course (descriptive).** Aware and unaware epochs share E7's profile: flat to about 9 s, then a fall of about 0.3% PSC that bottoms out near 17 s.
+- **The aware − unaware difference** stays within about ±0.07% PSC in every bin.
+  - The right anterior insula sits slightly positive in most bins, including the bins before the change, as it did in H3, E1 and E5.
+  - The dACC drifts negative after about 12 s.
+  - Neither pattern approaches significance.
+
+**Reading.**
+- **No timing structure in the awareness contrast.** There is no aware − unaware difference before the change, so no pre-change state in these masks predicts the report. There is none after the change either, so no late, change-locked awareness response is hidden inside H3's whole-epoch boxcar.
+- **Strength of evidence.** It is moderate against an effect in left anterior insula (BF01 about 6) and weaker in right anterior insula and dACC (BF01 2.9–4.4).
+- **Power.** Each window rests on 3 bins and about 3 unaware epochs per person, so the test is less powered than H3. E7's null change-locked response (BF01 about 6) already made a post-change awareness effect unlikely.
+
 # Localizer (OSF p5ztc, plan v1.0 at d29136b): summary
 
 Full results: `Analysis/LOCALIZER_RESULTS.md`. Deviations and every exploratory
