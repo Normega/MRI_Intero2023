@@ -512,6 +512,45 @@ These are narrower than the proposal's 0–8 s and 12–20 s, for the reasons gi
 - **Strength of evidence.** It is moderate against an effect in left anterior insula (BF01 about 6) and weaker in right anterior insula and dACC (BF01 2.9–4.4).
 - **Power.** Each window rests on 3 bins and about 3 unaware epochs per person, so the test is less powered than H3. E7's null change-locked response (BF01 about 6) already made a post-change awareness effect unlikely.
 
+### Exploratory E18: MAIA subscales and the paced − free response (2026-11-28)
+
+This analysis was logged before any brain value was computed (`Preregistration/deviations.md`, E18, commit `69bf424`). It covers the plan §10 item "Attention Regulation vs Noticing, per the IEAT".
+- Script: `Scripts/intero2023_explore_maia_subscales.py`.
+- Tables: `Analysis/results/EXPLORATORY_E18_{tests,descriptive}.csv`.
+
+**Method.** Each subscale is a demeaned group covariate on C1 (Model A, paced − free), fitted as H6 was: voxel max-t permutation FWE, two-sided, 10,000 permutations. **N = 46.** Attention Regulation and Noticing correlate at r .51.
+
+| Test | Mask | Peak t | p_FWE | Holm ×2 | Mask-mean slope, PSC per point [95% CI] | Mask-mean r [95% CI] |
+|---|---|---|---|---|---|---|
+| **Attention Regulation** | IEAT sphere | +3.23 | .069 | .14 | +0.074 [+0.006, +0.141] | .31 [.03, .55] |
+| **Noticing** | IEAT sphere | +2.00 | .87 | .87 | +0.017 [−0.034, +0.068] | .10 [−.19, .38] |
+| Attention Regulation | CAREN dACC | +3.15 | .13 | .25 | +0.056 [−0.000, +0.113] | .29 [−.00, .53] |
+| Noticing | CAREN dACC | −2.26 | .79 | .79 | +0.007 [−0.035, +0.050] | .05 [−.24, .34] |
+| AR − Noticing (both in one model) | IEAT sphere | +2.91 | .29 | — | +0.097 [−0.022, +0.215] | |
+| AR − Noticing (both in one model) | CAREN dACC | +3.57 | .16 | — | +0.088 [−0.012, +0.188] | |
+
+- No subscale survives voxel-level correction in either mask.
+- AR − Noticing is not significant.
+
+**Descriptive** (sphere mask-mean Pearson r with the subscale; dACC and both anterior insulae in `EXPLORATORY_E18_descriptive.csv`):
+- Trusting .38 [.11, .61]
+- MAIA (IEAT) total .35
+- Body Listening .34
+- Attention Regulation .31
+- Self-Regulation .27
+- Emotional Awareness .23
+- Not-Worrying .15
+- Noticing .10
+- Not-Distracting −.13
+
+The ordering is almost the same in the dACC and both anterior insulae. Every r is between −.13 and +.38.
+
+**Reading.**
+- **No supported dissociation.** Neither subscale reaches significance, and the Attention Regulation − Noticing difference is not significant.
+- **Descriptively, H6's MAIA effect is not carried by Noticing** (r about .1 in every mask). The subscales with the largest correlations are the regulation and trust scales: Trusting, Body Listening and Attention Regulation, r about .3–.4. That fits the IEAT's report that Attention Regulation, not Noticing, tracked the ACC. But the IEAT result concerned a different contrast, and here the difference is not significant.
+- **The pattern is not ACC-specific.** The same subscales relate about equally to both anterior insulae, and the effect is spread across the trait rather than tied to one subscale.
+- **H6 itself rests on weak evidence.** It held in 4 voxels at p .036, was lost in the PetCO2 subset, and the localizer T3b met its criterion only weakly. So these values are descriptive, and the subscale ordering should not be interpreted as a finding.
+
 # Localizer (OSF p5ztc, plan v1.0 at d29136b): summary
 
 Full results: `Analysis/LOCALIZER_RESULTS.md`. Deviations and every exploratory
