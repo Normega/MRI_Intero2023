@@ -1,0 +1,9 @@
+check,score,t4_index,n_epochs,n_participants,r_pooled,r_participant_median,r_participant_q25,r_participant_q75,rule
+"paced epochs: within participant x run r(score, T4 index)",s_ie_pattern,dot_loso,595.0,44,0.34188011383370326,0.31752047439187453,0.09391662280018104,0.563038023190986,governing r = max pooled r of s_ie_pattern with dot_loso / corr_loso = 0.741; redundant if > .80
+"paced epochs: within participant x run r(score, T4 index)",s_ie_pattern,corr_loso,595.0,44,0.7412045217035096,0.7550369270811707,0.6548572998358049,0.8602608967192978,
+"paced epochs: within participant x run r(score, T4 index)",s_ie_raw,dot_loso,595.0,44,0.5377211302056945,0.5616927242664116,0.28581286532953576,0.7030886420008955,
+"paced epochs: within participant x run r(score, T4 index)",s_ie_raw,corr_loso,595.0,44,0.7150706112468385,0.747587713748731,0.6212542797264886,0.8222349134130713,
+"paced epochs: within participant x run r(score, T4 index)",s_me_pattern,dot_loso,595.0,44,0.42887287597892026,0.5082479577820449,0.2905948594204748,0.6740707583839439,
+"paced epochs: within participant x run r(score, T4 index)",s_me_pattern,corr_loso,595.0,44,0.4066094580219967,0.4744129220180064,0.30868617643286056,0.6442786731122819,
+"per fold: r(SVM weight map, T4 LOSO t template of C1)",s_ie_pattern,,,44,,0.5926204535660173,0.5910270851590829,0.5967009381948795,
+"per fold: r(SVM weight map, T4 LOSO t template of C1)",s_ie_raw,,,44,,0.542252645319351,0.539627297350352,0.5457388190892244,
