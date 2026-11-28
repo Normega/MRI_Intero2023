@@ -410,6 +410,70 @@ This analysis was logged before any fit (`Preregistration/deviations.md`, E15, c
   - The belt-based agreement split has 15 disagreeing epochs.
   - Only effects of about dz ≥ .4 in the mask means would have been likely to be detected.
 
+### Exploratory E16: arousal ratings (2026-11-28)
+
+This analysis was logged before any outcome statistic (`Preregistration/deviations.md`, E16, commit `02630c5`). Every earlier result had been seen. The plan lists arousal as exploratory (§10). Where it is fitted, it goes in a model of Model B's form, never in A or C (§7).
+- Scripts: `Scripts/intero2023_explore_arousal.R` (E16a, behaviour) and `Scripts/intero2023_explore_arousal.py` (E16b, brain).
+- Tables: `Analysis/results/EXPLORATORY_E16_*.csv`.
+
+**E16a: does arousal follow the measured breath or the task?** The model is `lmer(arousal ~ task terms + rate + depth + (1 | participant))`, fitted on belt-measured epochs: 719 epochs (425 paced, 294 free) from 38 participants and 68 runs.
+- Rate is log breaths per minute, centred within participant.
+- Depth is log median breath amplitude, centred within run.
+- The task terms are paced vs free, change vs No Change, the signed instructed endpoint (log), step vs ramp, and the base pacer rate.
+
+| Term | Estimate [95% CI] | Per within-SD | p | Holm ×2 |
+|---|---|---|---|---|
+| **Measured rate** | −0.20 [−0.64, 0.25] | −0.04 | .39 | .39 |
+| **Measured depth** | +0.09 [−0.04, 0.21] | +0.06 | .17 | .33 |
+| Both, likelihood-ratio test (2 df) | χ² 2.56 | | .28 | |
+| Paced vs free | −0.01 [−0.29, 0.28] | | .97 | |
+| Change vs No Change | −0.02 [−0.28, 0.25] | | .90 | |
+| Instructed endpoint (log) | −0.11 [−0.49, 0.26] | | .56 | |
+| Step vs ramp | +0.02 [−0.20, 0.24] | | .85 | |
+
+- **Ordinal probit (`clmm`).** The same picture: rate −0.18 [−0.67, 0.31], p .47; depth +0.10 [−0.04, 0.23], p .16; every task term p ≥ .61.
+- **Task-only model, all 1,439 epochs (54 participants).** Paced vs free +0.15 [−0.05, 0.35], p .15; instructed endpoint −0.21 [−0.47, 0.06], p .14; other terms p ≥ .34.
+- **Slopes by epoch type.** Depth in paced epochs +0.16 [−0.00, 0.33], p .055; depth in free epochs −0.04, p .74. Rate in paced epochs −0.01, p .97; rate in free epochs −0.40 [−1.07, 0.26], p .23.
+- **PetCO2** (504 epochs, 26 participants): −0.06 [−0.21, 0.10] per %CO2, p .49. Depth in this subset is +0.16 [−0.01, 0.33], p .06.
+- **Measurement error** (fixed before fitting). Depth beyond the task terms has reliability λ about .64, which makes the corrected depth slope about +0.14 [−0.06, 0.34]. For rate, λ is ≤ 0: the within-epoch breath scatter is as large as the rate variation the task leaves unexplained. That noise estimate is an upper bound, so this λ is a lower bound. At illustrative λ of .75, .50 and .25, the rate slope becomes −0.26, −0.39 and −0.78, and every CI spans 0. As in E14, the null rate term is not evidence that breathing rate leaves arousal unchanged.
+- **Post hoc note.** The base pacer rate is fixed within each participant (within-participant SD .002 log units). So the `pacer_base` term carries no information, and its huge SE is that artefact. Between-participant differences in base rate go into the participant intercept.
+
+*Descriptive* (participant-centred means, participant-cluster bootstrap 95% CI; `EXPLORATORY_E16_descriptive.csv`):
+- **Spread.** Arousal varies more between people (intercept SD 1.25) than within them (residual SD 0.99; mean within-participant SD 0.89).
+- **By outcome.**
+  - Paced hits are +0.14 [+0.07, +0.21] and misses −0.10 [−0.26, +0.04]. False alarms are +0.16, correct rejections −0.11 and wrong-direction epochs +0.07, all with wide CIs.
+  - In free epochs, reported Faster is +0.20 [+0.04, +0.39], and No Change and Slower are both −0.12.
+- **By epoch.** Paced Faster +0.12 [+0.04, +0.19], Slower +0.00, No Change +0.08, free −0.06 [−0.11, −0.02].
+- **Arousal and confidence.** Mean within-participant r is .20 [.13, .27], and the lmer slope is 0.19 [0.14, 0.24] per confidence point. The figures are .17 in paced epochs and .20 in free epochs.
+
+**E16b: arousal as a parametric modulator.** The primary is Model B's form, with arousal in place of confidence, centred within run. The secondary is a free-epoch arousal modulator built as in E15(a). The sensitivity model puts confidence and arousal in together. Tests are in the H3 masks, two-sided sign-flip voxel max-t, ×3 (`EXPLORATORY_E16_h3masks.csv`).
+
+| Model | N | p ×3 (AInsL / AInsR / dACC) | Mask-mean dz | BF01 (r .707) |
+|---|---|---|---|---|
+| **Primary: paced-epoch arousal** | 46 | 1.0 / 1.0 / 1.0 | −0.02 / −0.06 / −0.18 | 6.2 / 5.7 / 3.1 |
+| **Secondary: free-epoch arousal** | 46 | .47 / 1.0 / 1.0 | −0.10 / −0.07 / −0.03 | 4.9 / 5.6 / 6.2 |
+| Sensitivity: arousal, adjusted for confidence | 43 | 1.0 / 1.0 / 1.0 | +0.02 / +0.01 / −0.08 | 6.0 / 6.1 / 5.3 |
+| Sensitivity: confidence, adjusted for arousal (descriptive) | 43 | .55 / **.003** / 1.0 | +0.26 / +0.30 / +0.17 | 1.6 / 1.0 / 3.4 |
+
+- **Holm ×2** (`EXPLORATORY_E16_holm.csv`): the primary gives 1.0 and the secondary .95. **Neither is supported.** No voxel reaches p < .05 in any mask for either one.
+- **Collinearity in the sensitivity model.** Across runs, r(arousal, confidence) has median .22 and IQR [−.19, .54], with VIF ≤ 9.3.
+- **Whole brain (descriptive, cluster FWE).**
+  - Primary: four negative clusters survive, so higher arousal goes with lower activity. They lie in left posterior middle temporal / supramarginal cortex (365 voxels, peak (−48, −50, 10), p .007), left temporal pole (337, p .008), frontal pole / medial superior frontal (303, p .010) and left lateral occipital cortex (204, p .024).
+  - Secondary: one positive cluster, at the occipital pole / occipital fusiform (253 voxels, p .019).
+- **Confidence adjusted for arousal.** In the right anterior insula it reaches t 4.93 at (32, 14, 6), p ×3 .003, 8 voxels. This term was pre-labelled descriptive, and its family is uncorrected.
+  - It is stronger than the registered H2, which had t 3.39, p .17, N 44. But this sample is not H2's: it has 43 participants and 75 runs, after dropping runs with constant arousal or VIF > 10.
+  - Whether the gain comes from the arousal adjustment or from the sample has not been tested.
+  - The mask-mean BF01 is 1.0, so the evidence is inconclusive.
+
+**Reading.**
+- **Behaviour.** Arousal follows neither the measured breath (rate, depth, PetCO2) nor the task manipulations. All slopes are small, and the instructed change accounts for none of it.
+  - The one tendency is deeper breathing with higher arousal in paced epochs (p .055, and p .06 in the PetCO2 subset). It does not survive the logged tests.
+  - Arousal is mostly a trait-like offset: between-person SD 1.25 against 0.99 within.
+  - Within person it moves with confidence (r .20) and is slightly higher after hits and after Faster pacer epochs.
+  - The rate test cannot be read as a null, because the measured rate beyond the task is not demonstrably reliable (λ ≤ 0, as for E14's ratio).
+- **Brain.** Arousal has no correlate in the salience masks, during paced or free epochs. The evidence against one is moderate (BF01 3.1–6.2). This matches the plan's "flat behavioural profile". The negative whole-brain clusters are descriptive.
+- **One flag, not a result.** In the joint sensitivity model, confidence net of arousal passes the threshold in the right anterior insula, the region H2, E1 and E5 kept pointing to. It is a descriptive term, in a subset, and was not followed up. The confirmatory H2 stands as not supported.
+
 # Localizer (OSF p5ztc, plan v1.0 at d29136b): summary
 
 Full results: `Analysis/LOCALIZER_RESULTS.md`. Deviations and every exploratory

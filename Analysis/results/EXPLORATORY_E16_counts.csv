@@ -1,0 +1,4 @@
+set,epochs,paced,free,participants,runs
+all epochs with arousal,1439,720,719,54,105
+belt-measured epochs,719,425,294,38,68
+belt + PetCO2 epochs,504,288,216,26,46
