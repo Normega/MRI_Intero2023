@@ -1282,6 +1282,97 @@ The participant alignments themselves are weak. Mean z lies between −0.16 and 
 - **Not run (as logged):** a retrain on +RVT localizer maps (the primary is null), and the Fable logistic model.
 - No registered result was changed.
 
+# Exploratory: do the breathing runs and the localizer engage the same individual pattern? (cross-task identity)
+
+**Exploratory and post hoc.** Every earlier localizer and breathing-run result had been seen, including H1, T3, the L4 spatial r, Q1, the RSA, the no-tissue refit and the SVM transfer. The full specification was logged in `Preregistration/localizer_deviations.md` and committed (3f11afe) before any own / other correlation was computed. Only label-free checks (counts, map availability, mask voxels and overlap) were run before the log.
+- Script: `Scripts/intero2023_loc_crosstask_identity.py`.
+- Tables: `Analysis/results/EXPLORATORY_LOC_crosstask_{checks,identity,control,subjects}.csv`.
+- Figure: `Figures/localizer/loc_crosstask_identity.png`.
+
+**Question.** The breathing-run plan treats paced ≈ Match and free ≈ Intero. Is a participant's paced − free map more similar to their own localizer Match − Intero (C5) map than to other participants' C5 maps? T3 asked the fROI version, and Q1 compared the group maps on gradients. This is the individual-specific whole-map version.
+
+**Method in brief.**
+- **Maps.** 6 mm PSC effect maps from both tasks.
+  - Breathing: the registered swc7p paced − free map, the H1 input (Model A per run, fixed effects over runs).
+  - Localizer: the joint two-run base model (C5; control C6 Self − Rest; descriptive C1 and C4).
+- **Participants.** N **44**: the localizer Intero set (48) ∩ the H1 set (47). The same 44 are used for every pair.
+- **Masks.**
+  - Primary: cerebral grey matter, which is Harvard–Oxford cortex plus the sub-cortical nuclei ∩ the group mask (126,505 voxels).
+  - Networks: CAREN SAL, SMN, DMN, ECN and VIS, Holm ×5.
+- **Statistic.**
+  - R_ij is the spatial Pearson r between participant i's breathing map and participant j's localizer map.
+  - Own advantage: d_i = z(own) − mean z(other).
+  - D = mean d_i. It is tested against 10,000 shuffles of the localizer labels (seed 20261140), one-sided (own > other).
+  - The CI is a participant bootstrap of d_i.
+  - Identification accuracy is the share of participants whose own localizer map is the best match (chance 1/44 = .023).
+- **Primary claim, pre-declared.** Two conditions must both hold in grey matter:
+  - D(C5) > 0;
+  - D(C5) > D(C6), tested with a paired sign-flip, one-sided.
+
+**Primary: not supported.** The C5 own advantage is small and does not reach the criterion. It is no larger than the advantage for the unrelated C6 control.
+
+| Pair (grey matter, N 44) | r(own) mean / median | r(other) mean | D [95% CI] | dz | p (perm., one-sided) | Accuracy (p) |
+|---|---|---|---|---|---|---|
+| **paced − free vs C5 Match − Intero** | .013 / .028 | −.005 | **.019 [−.031, .069]** | 0.11 | **.073** | .091 (.011) |
+| paced − free vs C6 Self − Rest (control) | −.002 / −.016 | −.004 | .002 [−.044, .046] | 0.01 | .45 | .091 (.012) |
+| *paced − free vs C1 Intero − Extero (descriptive)* | .124 / .098 | .008 | .122 [.068, .179] | 0.64 | < .0001 | .273 (< .0001) |
+| *paced − free vs C4 Match − Extero (descriptive)* | .156 / .141 | .007 | .159 [.102, .217] | 0.81 | < .0001 | .341 (< .0001) |
+
+- **C5 vs C6 control:** Δ = +0.017 [−0.051, 0.085], dz 0.08, p one-sided .31. Half of the participants have Δ > 0.
+- **Accuracy.** C5 picks the own map in 4 of 44 participants (p .011). C6 does exactly as well, so this does not distinguish the pair from the control.
+- **Two kinds of uncertainty.** The permutation p is much smaller than the bootstrap CI suggests: for C5, the CI includes 0 at p .073. The label shuffle holds fixed how typical each participant's localizer map is, while the bootstrap includes that variation (post hoc note in the log).
+
+**Per network** (D, permutation p, Holm ×5; `_identity.csv`).
+
+| Network | C5 | C6 (control) | Δ C5 − C6, p one-sided, Holm ×5 | C1 (descr.) | C4 (descr.) |
+|---|---|---|---|---|---|
+| SAL | −.007, .69, 1.0 | +.035, .0075, **.030** | −.043, .86, 1.0 | +.173 | +.162 |
+| SMN | +.007, .36, 1.0 | +.048, .0039, **.019** | −.041, .83, 1.0 | +.142 | +.157 |
+| DMN | −.044, .995, 1.0 | −.004, .60, 1.0 | −.041, .82, 1.0 | +.141 | +.122 |
+| ECN | −.022, .92, 1.0 | +.028, .030, .089 | −.050, .91, 1.0 | +.118 | +.103 |
+| **VIS** | **+.108, .0001, .0005** | −.009, .73, 1.0 | **+.118 [.042, .191], .0026, .013** | −.020 | +.107 |
+
+- **VIS is the only network where C5 is identified,** and the only one where C5 beats the control.
+  - Accuracy there is .25.
+  - As pre-declared, a network result without the grey-matter result is not a primary claim.
+  - Paced epochs and Match blocks both involve breathing to a moving circle, so a shared individual visual or oculomotor pattern is the simplest account.
+- **The control is not empty.** In SAL and SMN, C6 shows an own advantage (Holm .030 and .019). Unrelated maps from the same person do share some individual structure there, which is what the control was for.
+- **C1 and C4** are identified in every network except C1 in VIS. Every descriptive p is below .0001.
+
+**Sensitivity: localizer maps without the tissue regressors.** Only the localizer side could be swapped. No breathing-run fit without the tissue regressors exists, and none was refitted.
+
+| Grey matter | D [95% CI], p | Accuracy (p) |
+|---|---|---|
+| C5 | .035 [−.020, .087], **.0037** | .136 (.0005) |
+| C6 | −.015 [−.059, .028], .88 | .068 (.072) |
+| C1 | .124, < .0001 | .205 |
+| C4 | .178, < .0001 | .364 |
+
+- **C5 vs C6:** Δ = +0.050 [−0.015, 0.117], p one-sided .079.
+- **Networks:**
+  - C5 is identified in VIS (Holm .0005) and SMN (Holm .017). SAL gives p .031 (Holm .094).
+  - Δ is significant only in VIS (Holm .002).
+- **Reading.** Without the CSF regressor, which absorbs part of the Match effect, the C5 own advantage roughly doubles and passes p < .05. Specificity against C6 still fails, so even here the result falls under pre-declared reading (2), not (1). The registered model stays primary.
+
+**Reading (as pre-declared).**
+- **Primary.** This is outcome (3).
+  - There is no evidence that a participant's paced − free map carries their own Match − Intero pattern more than other people's, beyond what an unrelated pair of their maps shares.
+  - The group-level correspondence (H1, L2, Q1 G3) is not individual-specific at this map reliability.
+  - This cannot separate "different patterns" from "noisy individual C5 maps". C5 is a small difference between two similar breath conditions (Intero and Match are the closest RSA pair), and no reliability ceiling was computed.
+- **Descriptive pairs.** The individual similarity that does exist is not specific to Match − Intero.
+  - Paced − free matches the person's own Intero − Extero (C1) and Match − Extero (C4) maps strongly. D is .12–.16, the own map ranks a median 3.5–6.5 of 44, and it is the top match for 27–34% of participants.
+  - The C6 control is null in grey matter, so generic anatomy, as indexed by C6, does not explain this.
+  - C5 = C4 − C1. The part that C1 and C4 share (breath condition − Extero) cancels in C5, and that shared part is what carries the individual correspondence.
+  - With what was run, this shared part cannot be split into "the person's breath-focus pattern" and "the person's (negated) Extero pattern". It is consistent with T4 and the SVM transfer, where paced epochs express the localizer Intero − Extero pattern.
+  - Breathing depth differs both between Intero/Match and Extero and between paced and free. A shared individual vascular response to deeper breathing is therefore not excluded.
+- **What the tasks share.** At the individual level, the two tasks share the breath-versus-visual-attention axis, not the Match-versus-Intero (pacing) axis that the plan's mapping implies. The one exception is visual cortex.
+
+## Deviations (cross-task identity)
+- **Logged before running (3f11afe):** the full specification, with N 44, seeds, masks, readings and the label-free checks.
+- **As run.** The specification was run as logged. The breathing map is the registered fixed-effects two-run map, since swc7p has no joint-design C1, and this is stated in the row. The tissue sensitivity covers the localizer side only, because no breathing-run no-tissue fit exists.
+- **Post hoc note (separate row).** The bootstrap CI and the permutation p measure different things (see above). No value was recomputed and nothing was added.
+- No registered result was changed.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**

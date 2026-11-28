@@ -284,7 +284,7 @@ def figure():
                    ecolor="k", lw=0.7)
     a.axhline(0, color="k", lw=0.6)
     a.set_xticks(xs); a.set_xticklabels(["GM"] + [m.replace("net_", "") for m in NETS])
-    a.set_ylabel("D [95% CI]"); a.legend(fontsize=7.5, frameon=False, ncol=2)
+    a.set_ylabel("D [95% CI]"); a.set_ylim(top=0.31); a.legend(fontsize=7.5, frameon=False, ncol=2, loc="upper right")
     a.set_title("C  Own advantage by mask (paced − free vs each localizer map)", loc="left", fontsize=10)
     for x in ax:
         x.spines[["top", "right"]].set_visible(False)
