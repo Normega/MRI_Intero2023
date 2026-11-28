@@ -1193,6 +1193,95 @@ The participant alignments themselves are weak. Mean z lies between −0.16 and 
   - a figure legend wording change.
 - No registered result was changed.
 
+# Exploratory: does the localizer Intero-vs-Extero classifier predict the paced-epoch report? (SVM transfer)
+
+**Exploratory and post hoc.** Every earlier result had been seen, including T4, the C3 decoding, E13 and E14. The full specification was logged in `Preregistration/localizer_deviations.md` and committed (9116e7b) before any positive-control, awareness or confidence value was computed. Step 0 (label-free) was run before the log and is in the row.
+- Scripts: `Scripts/intero2023_loc_svm_transfer.py`, `Scripts/intero2023_loc_svm_transfer_mixed.R`.
+- Tables: `Analysis/results/EXPLORATORY_LOC_svmtransfer_{step0,tests,mixed,holm,epochs,participants}.csv`. The epochs table holds the per-epoch scores for paced and free epochs (used by E15).
+
+**How "aware" is read here (E14).** The pacer circle visibly changes rate, and paced reports follow the visible change. "Aware" therefore means *reported the direction of the visible pacer change*, and "unaware" means *said No Change on a change epoch*. Neither is certified as interoceptive detection.
+
+**Method in brief.**
+- **Classifier.** Linear SVM, C = 1, untuned. It is trained on per-run 4 mm localizer Intero (+1) and Extero (−1) maps (each vs Rest), leaving the test participant out (47 training participants per fold). The weights are saved outside the repo.
+  - Primary features: pattern only (each map, and each test epoch, centred and scaled over the mask).
+  - Secondary features: raw PSC.
+- **Mask.** CAREN SAL ∪ SMN (13,189 voxels). DMN (9,952 voxels) is a pre-declared secondary mask.
+- **Epoch betas.** The T4 LSS betas (44 participants; 595 paced and 594 free epochs). The label-free `e13_lss1` betas hold paced epochs only, so they could not be used. For DMN, the T4 LSS design and code were refitted unchanged in the DMN mask.
+- **Score.** w · x, centred on the mean of the participant × run's paced epochs, so only within-run differences are read. For the mixed models it is scaled to z units (pooled within-run SD). Positive = more Intero-like.
+- **Tests.** The primary is the within-participant AUC, aware vs unaware, two-sided, with 5,000 within-run label permutations. The secondaries are Holm ×4.
+
+**Step 0: the classifier is related to T4 but not redundant with it** (label-free; `_step0.csv`).
+- Paced epochs, within participant × run (595 epochs, 44 participants): r(pattern score, T4 `corr_loso`) **.741** (participant median .755); r(pattern score, `dot_loso`) .342. Raw score: .715 / .538.
+- Per fold, r(weight map, T4 LOSO t template) has median .59 (pattern) and .54 (raw).
+- .741 is below the pre-set .80, so the full specification ran.
+
+**Positive control: passed.**
+
+| Score | Localizer LOSO balanced accuracy [95% CI] | Paced − free (z units) [95% CI] | dz | p |
+|---|---|---|---|---|
+| **Intero − Extero, pattern, SAL ∪ SMN (primary)** | .745 [.682, .807] | +0.37 [0.17, 0.59] | 0.52 | .0013 |
+| Intero − Extero, raw, SAL ∪ SMN | .723 [.661, .781] | +0.49 [0.29, 0.71] | 0.70 | 3e-5 |
+| Match − Extero, pattern, SAL ∪ SMN | .690 [.625, .740] | +0.38 [0.18, 0.60] | 0.53 | .0010 |
+| Intero − Extero, pattern, DMN | .674 [.615, .740] | +0.19 [0.03, 0.36] | 0.33 | .032 |
+
+- On held-out participants' localizer maps, the union classifier (.745) does as well as the best single network in stage C3 (SMN, .73).
+- In the breathing runs, every classifier scores **paced epochs as more Intero-like than free epochs** within run. This is the direction T4 found with the template. It fits the localizer geometry, where Intero and Match share one breath-focus pattern. It does not mean free breathing is "less interoceptive".
+- The DMN control passes only narrowly (p .032).
+
+**Primary: null** (`_tests.csv`).
+
+| Test | N (participants / epochs) | Mean within-participant AUC [95% CI] | Median; above / below .5 | p (two-sided) | Holm ×4 |
+|---|---|---|---|---|---|
+| **Primary: Intero − Extero, pattern, SAL ∪ SMN** | 42 / 433 | **.513 [.443, .582]** | .50; 20 / 19 | **.73** | — |
+| S3: Match − Extero, pattern, SAL ∪ SMN | 42 / 433 | .472 [.380, .565] | .46; 17 / 21 | .43 | 1.0 |
+| S4: Intero − Extero, pattern, DMN | 42 / 433 | .530 [.458, .603] | .50; 20 / 19 | .39 | 1.0 |
+| Feature sensitivity: raw PSC, SAL ∪ SMN (not in Holm) | 42 / 433 | .514 [.443, .582] | | .71 | — |
+
+- The permutation null has mean .497 and SD .036.
+- **No replication across runs.** In 27 participants with both classes in both runs, the participant AUC is on the same side of .5 in 44% of cases (chance 50%), with run 1 vs run 2 r −.06.
+- The CI excludes within-participant AUCs above .58 or below .44. The Fable proposal's "closes the question" band was .45–.55, and this CI is slightly wider than that.
+
+**Mixed-model secondaries** (`_mixed.csv`, `_holm.csv`; paced epochs, 44 participants, 595 epochs; estimates in score z units or confidence points).
+
+| Model | Term | Estimate [95% CI] | p | Holm ×4 |
+|---|---|---|---|---|
+| S1: score ~ outcome + step/ramp + direction + run | aware − unaware | +0.026 [−0.163, +0.214] | .79 | 1.0 |
+| S1 (descriptive) | wrong direction − unaware; No Change − unaware; outcome F | −0.028; −0.126; F 0.60 | .83; .33; .62 | — |
+| S2: confidence (within participant) ~ score + outcome + step/ramp + direction | score slope, per z | +0.071 [−0.008, +0.149] | .078 | .31 |
+
+**Breathing control.**
+- **Label-free.** Within participant × run, r(score, epoch RVT) = .12 (39 participants, 522 epochs). This is below the pre-set .2 flag. r(score, epoch mean beta) = −.26: epochs with a deeper overall deactivation look more Intero-like, even after each pattern's mean is removed.
+- **Physiology subset** (paced change epochs with RVT, ratio deviation, PLV and MAE; 30 participants, 299 epochs):
+  - S1 aware − unaware is −0.021 [−0.275, 0.232] without the breathing covariates and −0.043 [−0.297, 0.210] with them.
+  - Within that model, epoch RVT predicts the score: +0.22 z per RVT z [0.07, 0.38], p .005. Ratio deviation, PLV and MAE do not (p ≥ .24).
+  - The S2 score slope is +0.042 without the covariates and +0.010 with them.
+- **AUCs on the same aware / unaware epochs** (27 participants, 252 epochs; descriptive):
+  - score .535 [.432, .641];
+  - RVT alone .594 [.490, .693];
+  - ratio deviation .567, MAE .547, PLV .466.
+- **Mean beta as a competing predictor** (full sample). Aware − unaware is +0.033 [−0.150, 0.215], p .72. Mean beta itself −1.52 per PSC, p 2e-10.
+- **E13 overlap (descriptive).** The cosine between an E13-style aware-vs-unaware SVM weight vector (refitted on all 433 epochs) and the mean localizer weight vector is −.02 (pattern and raw). The weak E13 decoder does not point along the localizer axis.
+
+**Reading.**
+- **The transfer works at the level it should.** The localizer classifier generalises to held-out participants (.745), and in the breathing runs it separates paced from free epochs within run (dz .52). The test was therefore able to detect a state difference.
+- **It does not separate the reports.** Epochs in which the participant reported the visible pacer change are not more or less Intero-like than epochs in which they said No Change. This holds for:
+  - the Intero − Extero axis (AUC .513, p .73);
+  - the visually better-matched Match − Extero axis (.472);
+  - DMN, where the localizer's strongest transferable signal lies (.530);
+  - raw features;
+  - the mixed model, with or without breathing covariates.
+  The two-run agreement is at chance.
+- **Agreement with T4.** The classifier is a better-weighted relative of the T4 template (r .74 with `corr_loso`), and it gives the same answer: the Intero-vs-Extero dimension does not carry the paced-epoch report. Within the CI, a within-participant AUC above about .58 in either direction is excluded.
+- **Neither route is supported.** There is no sign that more Extero-like (visually attending) epochs are reported more often (the visual-route prediction of fact B). There is no sign of the reverse either.
+- **Confidence.** The confidence slope is small and not significant (p .078, Holm .31). It shrinks to about zero once breathing is controlled.
+- **Breathing.** The score tracks epoch RVT and global deactivation, as expected from a classifier trained on classes that differ in breathing depth. Breathing volume itself is the strongest single predictor of the report (RVT AUC .59, as in E13), and it does not act through this axis.
+
+## Deviations (SVM transfer)
+- **Logged before running (9116e7b):** the full specification, Step 0 and its value, the DMN refit, and a dry run on shuffled labels (not viewed, deleted).
+- **As run.** The physiology subset of the mixed models has 30 participants and 299 epochs; the row said "about 27", which was E13's count for aware / unaware epochs only. The mixed model also includes wrong-direction epochs; the AUC subset has 27 participants, as expected. No choice was changed.
+- **Not run (as logged):** a retrain on +RVT localizer maps (the primary is null), and the Fable logistic model.
+- No registered result was changed.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**

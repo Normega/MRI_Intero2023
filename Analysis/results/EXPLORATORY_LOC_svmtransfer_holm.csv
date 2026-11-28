@@ -1,0 +1,5 @@
+test,p,p_holm,holm_m
+S1 mixed: aware - unaware,0.7870021538799995,1.0,4
+S2 mixed: confidence ~ score slope,0.0784493281075581,0.3137973124302324,4
+S3 Match-Extero AUC,0.4321135772845431,1.0,4
+S4 DMN AUC,0.389122175564887,1.0,4
