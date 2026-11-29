@@ -1373,6 +1373,112 @@ The participant alignments themselves are weak. Mean z lies between −0.16 and 
 - **Post hoc note (separate row).** The bootstrap CI and the permutation p measure different things (see above). No value was recomputed and nothing was added.
 - No registered result was changed.
 
+# Exploratory: free epochs vs the localizer (LOC-F)
+
+**Exploratory and post hoc.** This answers two PI questions. Is free breathing in the detection runs like localizer Rest? Do free-epoch confidence or MAIA predict a more Intero-like than Extero-like pattern? Every earlier result had been seen, including E15(b), the SVM transfer, T4, H6/T3b, E14 and E18. The full specification was logged in `Preregistration/localizer_deviations.md` and committed (4c8ac6a) before any free-vs-localizer breathing value, similarity, confidence or MAIA relation was computed. Only label-free checks were run before the log, and their values are in the row.
+- Scripts: `Scripts/intero2023_loc_free_epochs.py` (`prep`, `check`, `run`) and `Scripts/intero2023_loc_free_epochs_petco2.R`.
+- Tables: `Analysis/results/EXPLORATORY_LOC_free_{checks,breathing,placement,tests,participants}.csv`.
+
+**What a free epoch is.** After each paced epoch and its ratings, a static image is shown for 20 s with no pacer. The instruction is "breathe naturally and again notice any changes". Speed, confidence and arousal ratings follow.
+
+**Checks (label-free).**
+- **One breath detector for both tasks.** The localizer step-1 detector was run on the raw belt for both tasks. It reproduces the step-1 localizer block rate, CV, breath count and relative depth exactly (max difference 0). The breathing-run grades match stage C1 in 90 of 90 runs.
+- **Usable belts.** Localizer: 70 runs (41 participants). Breathing runs: 58 (33).
+- **Free epochs are short.** A free epoch holds a median of 2 complete breaths in a 17.2 s window. A Rest block holds 4 in 27.0 s. Variability is therefore a pooled within-unit SD of log period, not a per-unit CV.
+- **The detector misses shallow breaths.** Its threshold is relative to the whole run. Mean window coverage is .74 for Rest against .91 free and .96–.97 for Intero, Match and paced epochs. 30% of Rest blocks are under 80% covered.
+- **Belt gain is unstable between runs.** The SD of the log run-median amplitude difference is .49 between the two localizer runs and .44 between the two breathing runs. The gain-free bridged depth (D2) is therefore the primary depth measure.
+- **Localizer maps overlap.** The own maps share a task-vs-Rest component. Median r: Intero–Extero .67 (SAL ∪ SMN) / .60 (DMN); Intero–Match .74 / .70.
+
+## Step 1: free breathing vs localizer Rest and Intero (descriptive; `_breathing.csv`)
+
+Participant-level differences, full windows. The CI is a participant bootstrap; "label" is the pre-set rule (inside ±margin = similar, excludes 0 = different, otherwise unclear).
+
+| Measure (margin) | Free − Rest: n, median [IQR], mean [95% CI], Wilcoxon p, label | Free − Intero: same |
+|---|---|---|
+| Rate, brpm (1) | 28; +0.53 [−0.84, 2.67]; +0.87 [−0.06, 1.82]; .13; unclear | 31; +1.85 [−0.63, 2.66]; +1.02 [−0.90, 2.63]; .021; unclear |
+| SD of log period (.05) | 25; −0.003 [−0.107, 0.124]; +0.002 [−0.056, 0.062]; 1.0; unclear | 28; −0.002 [−0.088, 0.093]; −0.014 [−0.071, 0.041]; .85; unclear |
+| **Depth D2, bridged** (log, .10): [free − paced] − [ref − Match] | 28; +0.45 [0.17, 1.04]; **+0.63 [0.42, 0.86]**; 2e-6; **different** | 31; −0.30 [−0.44, 0.14]; −0.15 [−0.33, 0.04]; .076; unclear |
+| Depth D1, direct, one recording (log, .10) | 26; +0.33 [−0.17, 0.88]; +0.29 [−0.08, 0.61]; .025; unclear | 29; −0.43 [−1.02, −0.15]; −0.51 [−0.81, −0.20]; .006; different |
+| PetCO2, %CO2 (.10) | 22; −0.19 [−0.41, 0.17]; −0.15 [−0.35, 0.05]; .21; unclear | 22; −0.57 [−0.77, −0.25]; **−0.59 [−0.81, −0.37]**; 7e-5; **different** |
+
+- **Levels (medians of participant means).**
+  - Rate: free 14.3 brpm, Rest 13.7, Intero 13.0, paced 13.2.
+  - PetCO2: free 3.14 %CO2, Rest 3.48, Intero 3.99.
+  - Within-run depth: free is 0.37 log units shallower than paced, and Rest is 1.03 shallower than Match.
+- **Sensitivities.**
+  - **Length-matched localizer windows.** Free − Rest rate becomes +1.07 [0.03, 2.13] ("different"). D2 is unchanged at +0.61 [0.40, 0.83]. Free − Rest PetCO2 is −0.22 [−0.45, 0.01]. Free − Intero PetCO2 stays "different" at −0.38 [−0.62, −0.16].
+  - **Coverage ≥ 80%.** Every label is the same, except free − Intero rate, which becomes "different" (+1.74 [0.52, 2.98]). D2 vs Rest is +0.64 [0.42, 0.87].
+- **No measure is "similar" under the pre-set rule.** The CIs are wider than the margins.
+
+**Reading (step 1).**
+- **Rate and regularity: no clear difference from Rest.** Free breathing is not clearly faster than Rest (about +0.5 to +1 brpm, CIs at or just above 0) and is as regular. Free breathing tends to be faster than Intero breathing.
+- **Depth: deeper than Rest, about as deep as Intero.** Relative to each task's pacer reference, free breathing is clearly deeper than Rest. The difference is about 0.6 log units, so free breathing loses much less depth relative to paced breathing than Rest does relative to Match. On the bridged measure, free depth is close to Intero.
+  - The direct measure puts free between Rest and Intero, and it rests on an unstable belt gain.
+- **PetCO2: below Intero, close to Rest.** End-tidal CO2 in free epochs is clearly lower than in Intero blocks and slightly below Rest. This fits ventilation that is still raised after the paced epoch.
+- **So, on breathing, free epochs are not Rest-like.** They are deeper than Rest (bridged measure), at a similar or slightly higher rate, with lower CO2. This is consistent with carryover from the preceding paced epoch, which was not separable here (only 3 s skipped). It is also consistent with the breath-focus instruction ("notice any changes").
+- **Limits.** Missed shallow Rest breaths (coverage .74) would bias Rest depth upward and rate downward. The coverage filter did not change the picture.
+
+## Step 2: where the free-epoch patterns sit (descriptive; `_placement.csv`)
+
+**Rest has no map.** It is the localizer's implicit baseline, so "similar to Rest" cannot be scored as a pattern. A breathing-run beta is relative to the breathing-run baseline, not to localizer Rest.
+
+Mean over participants (N 44) of each participant's mean Pearson r between epoch betas and their own localizer maps (each vs Rest), with bootstrap 95% CI. The last column counts participants whose epochs are most similar to each map.
+
+| Mask, epochs | r Intero | r Extero | r Match | r Self | dIE = Intero − Extero, mean [CI], dz, Wilcoxon p | Most similar (I / E / M / S) |
+|---|---|---|---|---|---|---|
+| SAL ∪ SMN, free | .042 [−.000, .086] | .020 [−.019, .060] | .054 [.010, .096] | .001 | +.022 [−.004, .047], 0.25, .056 | 15 / 6 / 13 / 10 |
+| SAL ∪ SMN, paced | .151 | .088 | .162 | .021 | **+.062 [.034, .091]**, 0.64, 3e-5 | 15 / 6 / 22 / 1 |
+| DMN, free | .043 | .046 | .072 | .070 | −.003 [−.034, .027], −0.03, .80 | 6 / 9 / 10 / 19 |
+| DMN, paced | .134 | .100 | .161 | .080 | +.034 [.003, .067], 0.31, .075 | 9 / 8 / 20 / 7 |
+
+- **Free − paced dIE:** −.040 [−.057, −.025] in SAL ∪ SMN (dz −0.73) and −.037 [−.056, −.020] in DMN (dz −0.61).
+
+**Reading (step 2).**
+- **Free epochs resemble no localizer condition strongly.** Every free-epoch r is ≤ .07, against .08–.16 for paced epochs.
+- **SAL ∪ SMN.** Free epochs lean toward the breath conditions: Match and Intero are highest, Extero and Self are lower. The Intero − Extero difference is positive but its CI includes 0 (+.022). This fits T4's small positive free-epoch C1 level.
+- **DMN.** Free epochs do not separate Intero from Extero (−.003). Their highest r values are with Self (.070) and Match (.072), and Self is the most similar map for 19 of 44 participants. A DMN pattern closest to the self-referential (Self − Rest) map fits a mind-wandering-like state. Because Rest is the baseline, it cannot be scored directly.
+- **Paced epochs** are Match-like first and then Intero-like, as in T4 and the SVM transfer.
+
+## Steps 3–4: confidence and MAIA (`_tests.csv`)
+
+| Test | N | Estimate [95% CI] | p (perm., two-sided) | Holm ×7 |
+|---|---|---|---|---|
+| **Confidence × DMN SVM score** (mean within-participant ρ) | 41 participants / 594 epochs | .034 [−.045, .113] | .45 | 1.0 |
+| **Confidence × dIE, SAL ∪ SMN** | 41 / 594 | −.004 [−.102, .091] | .94 | 1.0 |
+| **Confidence × dIE, DMN** | 41 / 594 | .034 [−.064, .129] | .46 | 1.0 |
+| *Confidence × SAL ∪ SMN SVM score (= E15(b), already seen; reproduced exactly)* | 41 / 594 | .031 [−.055, .121] | .49 | — |
+| **MAIA (IEAT) × free DMN SVM score** (Spearman ρ) | 43 | .20 [−.11, .47] | .21 | 1.0 |
+| **MAIA × free SAL ∪ SMN SVM score** | 43 | .25 [−.05, .51] | .12 | .80 |
+| **MAIA × free dIE, SAL ∪ SMN** | 43 | −.01 [−.31, .29] | .93 | 1.0 |
+| **MAIA × free dIE, DMN** | 43 | .17 [−.12, .43] | .26 | 1.0 |
+
+- **No primary test is supported.** The smallest Holm p is .80.
+- **Bayes factors (Pearson).** BF10 for the four MAIA tests is 0.12–0.29, moderate evidence against a linear relation. Pearson r is .04–.21.
+- **MAIA, given the paced-epoch mean.** The partial ρ values are:
+  - DMN SVM .16 (p .31);
+  - SAL ∪ SMN SVM .16 (p .30);
+  - dIE SAL ∪ SMN .05 (p .77);
+  - dIE DMN .30 (p .050).
+  - The DMN dIE partial is larger than its raw ρ (.17) because the paced-epoch DMN dIE runs slightly the other way with MAIA (ρ −.03). It is descriptive and one of four sensitivities.
+- **Subscales (descriptive; ρ [CI]).**
+  - With the SAL ∪ SMN SVM score: Attention Regulation .31 [.00, .58], Trusting .32 [.00, .57], Noticing .25 [−.06, .51], Body Listening .15 [−.13, .41].
+  - With the other three measures, every subscale ρ is between −.13 and .24, and every CI includes 0.
+- **Confidence, physiology sensitivity** (27 participants with belt and transition data, 256 epochs; descriptive). Adjusting for free-epoch log rate, log depth and the absolute E14 transition ratio leaves every ρ small (−.06 to +.10 unadjusted, .00 to +.09 adjusted, every p ≥ .18). See the deviation note on the scored N.
+
+**Reading (pre-set reading 2).**
+- **Confidence.** Within participants, free-epoch confidence does not track a more Intero-like pattern on any measure (mean ρ −.004 to .034). The CIs exclude mean within-participant ρ above about .13, which repeats E15(b) in DMN and with the participant's own maps.
+- **MAIA.** Between participants, MAIA does not predict a more Intero-like free-epoch pattern after correction.
+  - The two classifier scores lean positive (ρ .20 and .25), and so do Attention Regulation and Trusting with the SAL ∪ SMN score. This is the same subscale ordering as E18.
+  - The own-map difference shows nothing in SAL ∪ SMN.
+  - With 43 participants, correlations below about .3 cannot be excluded, and the Bayes factors favour the null only moderately.
+- **Answer to the PI's question.** Neither confidence nor MAIA predicts more Intero-than-Extero similarity in the free epochs. The only hint is a weak, uncorrected positive MAIA trend on the classifier scores.
+
+## Deviations (LOC-F)
+- **Logged before running (4c8ac6a):** the full specification, the label-free checks, and a dry run on noise betas with shuffled confidence and MAIA (output not viewed, deleted).
+- **As run.** The specification was run as logged. E15(b) was reproduced exactly (ρ .0306, p .4927).
+- **Post hoc note (separate row).** In the confidence physiology sensitivity, the adjusted rows score 25 participants and the unadjusted same-subset rows 22. Residualising makes confidence vary within three participants whose confidence was constant in that subset, so those three enter only the adjusted rows. Both are reported as computed. The comparison is descriptive and was not rerun.
+- No registered result was changed.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**
