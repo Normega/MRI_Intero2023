@@ -18,16 +18,21 @@
 #
 # Produces: Repo/Data/maia_scores.csv
 #
-# Script version: 1.0
+# Script version: 1.1 (2026-11-29: item 10 reversed; INTERO_REPO)
 # Author: RADlab
 
+# ---- package setup ----
+pkgs <- c("readr", "dplyr", "tibble", "purrr", "stringr")
+for (p in pkgs) if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
 suppressPackageStartupMessages({
   library(readr); library(dplyr); library(tibble); library(purrr); library(stringr)
 })
 
+# Repository root: INTERO_REPO if set (analysis machine), else the shared-drive layout.
 dir_root <- "I:/Shared drives/MRI_Intero2023"
-dir_out  <- file.path(dir_root, "Repo", "Data")
-source(file.path(dir_root, "Repo", "R", "intero_ids.R"))
+dir_repo <- Sys.getenv("INTERO_REPO", file.path(dir_root, "Repo"))
+dir_out  <- file.path(dir_repo, "Data")
+source(file.path(dir_repo, "R", "intero_ids.R"))
 
 cat(sprintf("Run started: %s\n", Sys.time()))
 
@@ -72,7 +77,7 @@ MAIA_ITEMS <- tribble(
   "trusting", 36, "body is a safe place",
   "trusting", 37, "trust my body sensations"
 )
-REVERSED <- c(5, 6, 7, 8, 9, 11, 12, 15)   # standard MAIA-2; ND/NW only
+REVERSED <- c(5, 6, 7, 8, 9, 10, 11, 12, 15)   # standard MAIA-2; ND/NW only (item 10 added 2026-11-29)
 IEAT_SUBSCALES <- c("noticing", "attention_regulation", "emotional_awareness",
                     "self_regulation", "body_listening", "trusting")
 

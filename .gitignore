@@ -9,6 +9,7 @@
 # raw questionnaire exports (health screening, free text)
 Data/screener_clean.csv
 Data/postscan_clean.csv
+Data/maia_scores.csv
 Data/run_notes.csv
 Data/Data.zip
 
