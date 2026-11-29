@@ -462,7 +462,7 @@ This analysis was logged before any outcome statistic (`Preregistration/deviatio
   - Secondary: one positive cluster, at the occipital pole / occipital fusiform (253 voxels, p .019).
 - **Confidence adjusted for arousal.** In the right anterior insula it reaches t 4.93 at (32, 14, 6), p ×3 .003, 8 voxels. This term was pre-labelled descriptive, and its family is uncorrected.
   - It is stronger than the registered H2, which had t 3.39, p .17, N 44. But this sample is not H2's: it has 43 participants and 75 runs, after dropping runs with constant arousal or VIF > 10.
-  - Whether the gain comes from the arousal adjustment or from the sample has not been tested.
+  - Whether the gain comes from the arousal adjustment or from the sample was tested afterwards, post hoc (E16c, below).
   - The mask-mean BF01 is 1.0, so the evidence is inconclusive.
 
 **Reading.**
@@ -472,7 +472,23 @@ This analysis was logged before any outcome statistic (`Preregistration/deviatio
   - Within person it moves with confidence (r .20) and is slightly higher after hits and after Faster pacer epochs.
   - The rate test cannot be read as a null, because the measured rate beyond the task is not demonstrably reliable (λ ≤ 0, as for E14's ratio).
 - **Brain.** Arousal has no correlate in the salience masks, during paced or free epochs. The evidence against one is moderate (BF01 3.1–6.2). This matches the plan's "flat behavioural profile". The negative whole-brain clusters are descriptive.
-- **One flag, not a result.** In the joint sensitivity model, confidence net of arousal passes the threshold in the right anterior insula, the region H2, E1 and E5 kept pointing to. It is a descriptive term, in a subset, and was not followed up. The confirmatory H2 stands as not supported.
+- **One flag, not a result.** In the joint sensitivity model, confidence net of arousal passes the threshold in the right anterior insula, the region H2, E1 and E5 kept pointing to. It is a descriptive term, in a subset, and E16c (below) shows it is a sharper local peak, not a larger effect. The confirmatory H2 stands as not supported.
+
+#### Post-hoc E16c: same-sample H2 check (2026-11-28)
+
+Logged before running (07a0bc7). The registered confidence-only maps (Model B, per run) were combined over exactly the 75 runs of the sensitivity model (43 participants) and tested in both forms. Script: `Scripts/intero2023_explore_h2_samesample.py`. Tables: `Analysis/results/EXPLORATORY_E16c_{h2_samesample,paired}.csv`.
+
+| Map (N) | AInsR peak t | AInsR p ×3, two-sided | AInsR p ×3, one-sided (H2 form) | Mask-mean dz, AInsL / AInsR / dACC |
+|---|---|---|---|---|
+| Registered H2, recomputed (44 participants, 83 runs) | 3.39 | — | .163 | +0.21 / +0.24 / +0.07 |
+| H2 maps, same 43 participants (sub-057 dropped) | 3.64 | .17 | .075 | +0.27 / +0.29 / +0.15 |
+| Confidence alone, the 75 runs (43) | 3.63 | .18 | .080 | +0.28 / +0.31 / +0.16 |
+| Confidence adjusted for arousal, the 75 runs (43) | **4.93** | **.004** | **.002** | +0.26 / +0.30 / +0.17 |
+
+- **Reproduction.** The recomputed H2 has the registered peak t values exactly. Its permutation p values differ from the registered ones in the third decimal (AInsR .163 vs .167; AInsL .199 vs .199), as expected from the permutation run.
+- **The sample.** Dropping one participant (sub-057, whose arousal never varied) raises the mask-mean effect from dz .24 to .29 in AInsR. The one-sided H2 p falls from .16 to .075. Dropping the further 8 runs changes nothing more.
+- **The arousal adjustment.** On the same 75 runs, adding arousal leaves the mask-mean effect unchanged: E16confadj − confidence-alone is +0.003 [−0.007, +0.013] in AInsR (dz +0.09; r between the two .96), and similar in AInsL and dACC. It raises the AInsR peak from t 3.6 to 4.9, in a small cluster (8 voxels two-sided).
+- **Reading (pre-set rule).** Neither pre-set outcome holds cleanly. The confidence-only map on the same runs stays near H2 (two-sided p .18), so the run subset alone does not produce the .003. But the adjustment does not raise the mask-level effect either. It sharpens one local peak. With 3 models × 3 masks × 2 forms now examined post hoc, a single 8-voxel peak is weak evidence. **H2's registered verdict is unchanged.** The stable picture across every version is a small positive confidence effect in the anterior insula (dz about .2–.3) that is not significant at the registered criterion.
 
 ### Exploratory E17: awareness × time within the paced epoch (2026-11-28)
 
