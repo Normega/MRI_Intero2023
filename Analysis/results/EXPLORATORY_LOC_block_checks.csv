@@ -1,0 +1,15 @@
+check,condition,roi,n,r,mean_lsa,mean_registered
+LSA block mean vs registered joint condition effect,intero,caren_AInsL,35,0.9237936318714332,-0.11389703357237435,-0.1563230431505612
+LSA block mean vs registered joint condition effect,intero,caren_AInsR,35,0.9300595054448315,-0.11851859820585343,-0.1755123529849308
+LSA block mean vs registered joint condition effect,intero,caren_dACC,35,0.9069767815051484,-0.15790932288482076,-0.2147015255077609
+LSA block mean vs registered joint condition effect,intero,cortex_gm,35,0.9418802581523429,-0.19790736688300967,-0.24006312556032625
+LSA block mean vs registered joint condition effect,extero,caren_AInsL,35,0.9149406873851836,-0.03625586682270034,-0.05086022853585226
+LSA block mean vs registered joint condition effect,extero,caren_AInsR,35,0.894221205760573,-0.0864396656963176,-0.111645570703383
+LSA block mean vs registered joint condition effect,extero,caren_dACC,35,0.8976548077364788,-0.08564881467193897,-0.10905855883445059
+LSA block mean vs registered joint condition effect,extero,cortex_gm,35,0.8998974029524622,-0.12238654601886602,-0.14610834385800575
+LSA block mean vs registered joint condition effect,match,caren_AInsL,35,0.8156548465416216,-0.2346423190652526,-0.2435651891465698
+LSA block mean vs registered joint condition effect,match,caren_AInsR,35,0.8516742342599798,-0.2766189579743825,-0.29315247855016163
+LSA block mean vs registered joint condition effect,match,caren_dACC,35,0.8276888048699355,-0.3002514784469635,-0.3153778985142708
+LSA block mean vs registered joint condition effect,match,cortex_gm,35,0.8831076696261947,-0.27294423167061593,-0.2823261778269495
+block set,all,,35,,338.0,62.0
+blocks with PetCO2,all,,23,,221.0,

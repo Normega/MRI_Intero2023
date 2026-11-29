@@ -1479,6 +1479,71 @@ Mean over participants (N 44) of each participant's mean Pearson r between epoch
 - **Post hoc note (separate row).** In the confidence physiology sensitivity, the adjusted rows score 25 participants and the unadjusted same-subset rows 22. Residualising makes confidence vary within three participants whose confidence was constant in that subset, so those three enter only the adjusted rows. Both are reported as computed. The comparison is descriptive and was not rerun.
 - No registered result was changed.
 
+# Exploratory: within-person, block-level breathing model (LOC-G)
+
+Logged 2026-11-29 (`Preregistration/localizer_deviations.md`, commit 475ad06) before any block beta was computed. Script `Scripts/intero2023_loc_block_physio.py` + `Scripts/intero2023_loc_block_physio_mixed.R`. Tables `Analysis/results/EXPLORATORY_LOC_block_{checks,models,matched}.csv`. Per-block intermediates are outside the repo (`$OUT/loc_c3/block_physio/`).
+
+**Set.** 35 participants (L1 set with a usable belt run), 62 runs, 338 blocks (Intero 121, Extero 95, Match 122). PetCO2 subset: 23 participants, 221 blocks. One least-squares-all GLM per run, 6 mm, PSC, registered base nuisance.
+
+**Validity.** Per participant, the mean block beta per condition tracks the registered joint condition effect: r = .82–.94 across masks and conditions.
+
+**Random effects.** Every model fell back to `(1 | subject) + (1 | run)`, except cortical GM M2, which kept a random condition slope. The fuller structures were singular. The AInsL fits stay singular even at the simplest structure (the run variance is near 0).
+
+## Results (PSC; condition reference = Extero; covariates centred within run, log units)
+
+| mask | Intero − Extero, M0 | Intero − Extero, M1 (adjusted) | M1 p (Holm ×3) | depth slope, M1 | slope p (Holm ×3) | Match − Intero, M1 |
+|---|---|---|---|---|---|---|
+| AInsL | −0.062 [−0.127, 0.003] | −0.021 [−0.089, 0.047] | 1.0 | −0.092 [−0.145, −0.040] | .002 | −0.105 [−0.165, −0.045] |
+| AInsR | −0.021 [−0.091, 0.050] | +0.021 [−0.052, 0.095] | 1.0 | −0.091 [−0.148, −0.035] | .004 | −0.141 [−0.206, −0.076] |
+| dACC | −0.050 [−0.125, 0.026] | −0.010 [−0.089, 0.068] | 1.0 | −0.087 [−0.148, −0.027] | .005 | −0.127 [−0.197, −0.058] |
+| cortical GM (secondary) | −0.063 [−0.121, −0.005] | −0.030 [−0.091, 0.030] | p .33 | −0.072 [−0.119, −0.026] | p .003 | −0.063 [−0.116, −0.009] |
+
+- **Breathing rate** has no reliable effect in any mask (p ≥ .18).
+- **Adding PetCO2 (M2, 23 participants)** changes nothing:
+  - The PetCO2 slope is positive and not significant (p .06–.58).
+  - Intero − Extero stays at about 0.
+  - The depth slope stays negative (−0.11 to −0.13, p ≤ .02).
+- **Condition × depth (MX):** the depth slope does not differ by condition (p ≥ .35).
+  - It is present within Extero blocks alone: −0.11 in AInsL, p .023; −0.10 in AInsR and dACC, p ≈ .06.
+- **Share of Intero − Extero removed by the adjustment (1 − M1/M0):**
+  - AInsL 66%
+  - dACC 79%
+  - AInsR > 100% (from a small M0)
+  - cortical GM 52%
+- **Match deactivates more than Intero, and the adjustment barely changes this:** Match − Intero stays at −0.10 to −0.14, p ≤ .001 in all three masks. Match − Extero also survives (−0.12 to −0.14, p ≤ .003).
+
+**Depth-matched blocks.**
+- Pairs: 25 Intero/Extero pairs within caliper, from 18 participants. Balance is good: Δ log RVT −0.0005 [−0.04, 0.04].
+- Matched Intero − Extero is about 0 in every mask, with wide CIs:
+  - AInsL +0.005 [−0.12, 0.14]
+  - AInsR +0.03 [−0.16, 0.21]
+  - dACC −0.03 [−0.24, 0.17]
+  - all Holm p = 1
+- Too few pairs for this to be informative on its own.
+
+**Descriptive.** The 7 participants who breathed no deeper in Intero than in Extero show Intero − Extero ≥ 0 in the CAREN masks:
+- AInsL +0.08
+- AInsR +0.14 [0.04, 0.24]
+- dACC +0.11
+
+## Reading (by the rule fixed in the log)
+
+- **The respiratory account is supported.** Within a run, deeper-breathing blocks deactivate the salience masks and cortex more, at about −0.09 PSC per log unit of depth. This holds:
+  - within a single condition;
+  - after adjusting for rate and PetCO2.
+- **The Intero − Extero difference does not survive.** At equal depth and rate it is about 0 in every mask.
+- **Two qualifications.**
+  1. **The unadjusted block-level effect (M0) is already weaker than the registered L1 effect.**
+     - The same 35 participants show the registered C1 (participant means −0.105 / −0.064 / −0.106; dz −0.62 / −0.31 / −0.46).
+     - But M0 is smaller: −0.062 / −0.021 / −0.050.
+     - Two block-level restrictions contribute, and the second could bias it:
+       - only belt-usable runs are used;
+       - Extero blocks need ≥ 2 detected breaths, so 29 of 124 modelled Extero blocks are dropped. Shallow or irregular Extero breathing is the likeliest reason a block is lost, and those blocks would be expected to deactivate less.
+     - So "collapse" here means from a modest baseline.
+  2. **Block depth is noisy** (same-condition blocks r .13). The slope is therefore likely attenuated. If so, the adjustment under-corrects, which strengthens rather than weakens the respiratory reading.
+- **What survives is Match < Intero (and Match < Extero) at equal depth and rate.** Paced, visually guided breathing deactivates more than free breath attention, beyond what its deeper breathing accounts for. That component is not explained by measured breathing. Its source cannot be separated here: breath control, the visual pacer, or the double task.
+- **Not yet controlled: heart rate.** The Siemens PMU pulse-oximeter (PULS) channel exists for all 54 sessions (258 runs, on the shared drive). The ECG files are almost all header-only.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**
