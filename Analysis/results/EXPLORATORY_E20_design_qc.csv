@@ -1,0 +1,7 @@
+family,strict,runs,participants,dropped_vif_or_rank,max_A_adj_vif_depth_pm,max_A_adj_vif_rate_pm,max_A_adj_vif_ok,max_J_adj_vif_depth_pm,max_J_adj_vif_rate_pm,max_J_adj_vif_conf_pm,max_J_adj_vif_arousal_pm,max_J_adj_vif_ok,max_B_adj_vif_depth_pm,max_B_adj_vif_rate_pm,max_B_adj_vif_conf_pm,max_B_adj_vif_ok
+A,False,27,19,19.0,7.309230936838402,9.772141987816912,1.0,,,,,,,,,
+A,True,20,15,19.0,7.309230936838402,9.394385741140239,1.0,,,,,,,,,
+J,False,29,24,,,,,8.26645423982055,9.987515005630232,8.782633501437466,7.940004762815305,1.0,,,,
+J,True,20,17,,,,,7.253300558223712,9.987515005630232,8.782633501437466,7.432176852863941,1.0,,,,
+B,False,40,27,,,,,,,,,,9.388492022898765,9.295393843416258,7.306706772497618,1.0
+B,True,28,20,,,,,,,,,,9.388492022898765,7.681947396653885,7.306706772497618,1.0

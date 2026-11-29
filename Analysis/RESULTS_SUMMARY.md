@@ -620,6 +620,46 @@ The test is Spearman ρ with permutation p, bootstrap CI and BH-FDR across all *
 - **No prediction of brain or behavioural outcomes.** No questionnaire dimension predicts the localizer differences, classifier fit or change-detection performance in this sample. Only a correlation of about |ρ| ≥ .45 would have survived the grid, so moderate effects are not excluded. BF10 of 0.12–0.55 argues against large linear ones.
 - **MAIA.** The only questionnaire signal remains the MAIA–ACC/somatomotor link already reported for H6 and E9.
 
+### Exploratory E20: awareness, confidence and arousal at equal breathing depth (2026-11-29)
+
+Logged before any value (`Preregistration/deviations.md`, E20, commit `f220e7f`). It follows LOC-G, where block breathing depth drove deactivation within participants.
+- Scripts: `Scripts/intero2023_explore_e20_breath.R` (per-epoch depth and rate, E16a's measures), `Scripts/intero2023_explore_e20.py` (brain) and `Scripts/intero2023_explore_e20_behaviour.R`.
+- Tables: `Analysis/results/EXPLORATORY_E20_*.csv`.
+
+**Run rule.** At least 80% of a run's paced epochs must have usable breath measures. Depth and rate then enter as parametric modulators on the paced epochs, centred within run. The logged VIF ≤ 10 rule removed many runs, leaving:
+- awareness: 19 participants / 27 runs;
+- confidence + arousal: 24 / 29;
+- confidence alone: 27 / 40.
+
+Strict versions (100% of paced epochs usable): 15, 17 and 20 participants.
+
+**Brain (H3 masks; two-sided permutation, Bonferroni ×3; mask-mean dz).**
+
+| Model (same runs, without → with depth and rate) | AInsL | AInsR | dACC | best p ×3 |
+|---|---|---|---|---|
+| Aware − unaware (H3 joint form), N 19 | −0.03 → +0.27 | −0.00 → +0.40 | −0.07 → +0.27 | ≥ .13 |
+| Confidence, adjusted for arousal, N 24 | +0.24 → +0.11 | +0.26 → +0.14 | +0.23 → +0.22 | ≥ .76 |
+| Confidence alone (Model B form), N 27 | +0.24 → +0.09 | +0.31 → +0.07 | +0.14 → +0.12 | ≥ .73 |
+
+- **Awareness.** The unadjusted aware − unaware difference is about 0 in this belt subset. Adding depth and rate moves it upward, which is the opposite direction to the RVT shift seen for H5. Nothing is significant (BF01 1.2–2.3). In the strict subset it is about 0 either way. The logged survival rule is undefined here, because the unadjusted baseline is about 0.
+- **Confidence.**
+  - Holding depth and rate fixed lowers the insula mask means by roughly a third to three quarters. The paired differences are not significant: AInsR −0.005 [−0.057, 0.046] with arousal, −0.022 [−0.066, 0.022] without.
+  - By the logged rule, the insula confidence signal is "not separable from breathing depth", and dACC "survives". But every estimate, with or without the adjustment, is a null (BF01 2.3–4.6).
+- **The E16 right-insula confidence peak is absent from this subset before any adjustment.** Its peak t is 2.84 (p ×3 .90), against 4.93 in E16's 43 participants. So E20 cannot test whether that peak depends on depth.
+
+**Behaviour (E20c).** 299 paced change epochs (198 hits, 101 misses), 38 participants. Covariates: instructed change size and salience.
+- Hits carry higher arousal: +0.28 [0.02, 0.54], p .034.
+- Hits are breathed barely deeper than misses: +0.07 log units, p .32.
+- Depth's own arousal slope is +0.16, p .15.
+- The indirect path through depth is 0.011 [−0.010, 0.039], 4% of the hit − miss arousal difference [−8%, 25%].
+
+**Reading.**
+- Breathing depth does not explain the rating effects. The arousal difference on hits is not carried by depth.
+- The awareness and confidence brain signals are null with or without the depth adjustment.
+- The depth adjustment weakens the (null) insula confidence trend. So no confidence effect in the salience masks can be claimed as independent of breathing.
+- In these subsets there is nothing for depth to remove from awareness.
+- The belt subsets are small, and the VIF rule halved them.
+
 # Localizer (OSF p5ztc, plan v1.0 at d29136b): summary
 
 Full results: `Analysis/LOCALIZER_RESULTS.md`. Deviations and every exploratory
