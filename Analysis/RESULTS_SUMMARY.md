@@ -557,9 +557,11 @@ This analysis was logged before any brain value was computed (`Preregistration/d
 - Emotional Awareness .23
 - Not-Worrying .15
 - Noticing .10
-- Not-Distracting −.13
+- Not-Distracting −.07
 
-The ordering is almost the same in the dACC and both anterior insulae. Every r is between −.13 and +.38.
+The ordering is almost the same in the dACC and both anterior insulae. Every r is between −.07 and +.38.
+
+*Corrected 2026-11-29 (a225755):* the Not-Distracting rows were first computed with MAIA item 10 unreversed (sphere r −.13; every r between −.13 and +.38). The scoring was fixed and E18 re-run with the same seeds. Only the Not-Distracting descriptive rows changed. The re-run tests matched the logged values to within permutation run-to-run variation (largest p difference .0035; Attention Regulation sphere p .066 vs .069), because none of them uses Not-Distracting. The logged `EXPLORATORY_E18_tests.csv` is kept.
 
 **Reading.**
 - **No supported dissociation.** Neither subscale reaches significance, and the Attention Regulation − Noticing difference is not significant.
@@ -576,7 +578,7 @@ Requested by the PI. The analysis was logged before any questionnaire–outcome 
 
 **Phase 1: structure (N 49).** 51 participants are in the H1 or L1 sample. 49 of them have a screener record, and all 49 are complete on every scale.
 - **Recomputation.** All 32 pre-scored columns reproduce exactly from the items. Reverse-keying is correct (PSS items 4, 5, 7, 8; BFI 1, 3, 4, 5, 7; MAIA-2 Not-Distracting 5–10 and Not-Worrying 11, 12, 15).
-- **Data problem.** `Data/maia_scores.csv` does not reverse MAIA item 10, so its Not-Distracting score is wrong for all 49 (largest difference 0.83 points; r .94 with the correct score). The IEAT total and the other seven subscales match exactly, so H6 is unaffected. Only the descriptive Not-Distracting row of E18 used that score. WB domain 6 ("financial") is two worry items, scored unreversed, so a high score means more worry.
+- **Data problem.** `Data/maia_scores.csv` does not reverse MAIA item 10, so its Not-Distracting score is wrong for all 49 (largest difference 0.83 points; r .94 with the correct score). The IEAT total and the other seven subscales match exactly, so H6 is unaffected. Only the descriptive Not-Distracting row of E18 used that score. *Fixed 2026-11-29 (a225755): the script now reverses item 10, the file was regenerated (IEAT total and the seven other subscales identical; Not-Distracting now matches the item recomputation exactly) and the E18 rows were corrected. `Data/maia_scores.csv` is no longer in the public repository.* WB domain 6 ("financial") is two worry items, scored unreversed, so a high score means more worry.
 - **Attention checks.** 2 of 49 failed the item embedded in the PSS. None failed the catch question.
 - **Reliability.** Every scale of 3 or more items has α .81–.95 (ω within .01). The BFI-10 pairs are weak: inter-item r .04 (openness), .10 (agreeableness), .20 (conscientiousness), .21 (extraversion), .54 (neuroticism). Four of the five BFI traits are therefore close to single items. The WB domain pairs have r .53–.94.
 - **Components.** The input is 30 subscale scores (KMO .61). Parallel analysis retains 3 components, which explain 54.9% of the variance. Rotation is varimax. ML factor analysis gives the same structure (Tucker congruence .98–1.00).

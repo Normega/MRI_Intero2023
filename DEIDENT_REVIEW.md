@@ -9,6 +9,7 @@ because scrubbing a committed file later requires a history rewrite.
 |---|---|---|
 | `Data/screener_clean.csv` | Raw Qualtrics export: MRI safety screening (implants, medications, mental-health history), weight, free-text answers | Column-level review; keep only analysis variables; drop free text |
 | `Data/postscan_clean.csv` | Raw post-scan responses, unreviewed free text | Same |
+| `Data/maia_scores.csv` | Per-participant questionnaire scores (MAIA-2 subscales and totals). Removed from version control 2026-11-29 at the PI's request; regenerate with `Scripts/intero2023_maia.R` from the screener export. Earlier commits still contain it | Kept local; only group-level questionnaire results are committed |
 | `Data/run_notes.csv` | RA session notes; free text may contain identifying anecdotes | Read-through and redaction |
 | `Data/Data.zip` | Contents not inventoried | Inventory, then decide per file |
 | `Data/log_sessions.csv`, `log_runs.csv`, `log_run_attempts.csv`, `log_qc_flags.csv` | Wallclock date-times per subject ID (scan date is an indirect identifier) | Shift dates to relative days from each participant's session, or drop time columns |
@@ -19,7 +20,7 @@ because scrubbing a committed file later requires a history rewrite.
 `Preregistration/`, `Figures/`, `FirstLevel/` (relative time only),
 `Data/events/` (onsets relative to scan start), and derived tables keyed by
 `sub-XXX` with no dates: `breathing_trials.csv`, `behaviour_*.csv`,
-`maia_scores.csv`, `petco2_runs.csv`, `petco2_rrf_fit.csv`,
+`petco2_runs.csv`, `petco2_rrf_fit.csv`,
 `petco2_fixedlag_fit.csv`, `resp_runs.csv`, `resp_epochs.csv`,
 `resp_calibration.csv`, `resp_run_adherence.csv`, `rvt_runs.csv`,
 `physio_coverage.csv`, `pmu_validation.csv`, `pmu_wide_offsets.csv`,

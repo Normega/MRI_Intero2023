@@ -70,7 +70,7 @@ have never been touched beyond fMRIPrep; keep it that way until step 3.
   **H3 is superseded there (v0.6):** use `Data/h3_sets.csv`. `in_H3` is the
   primary H3 set (45), `h3_runs` the runs that enter its joint model, and
   `in_S7` the ≥ 3-trial set (23), which is also the H7b sample.
-- `Data/maia_scores.csv` — `maia_ieat_total` (0–5 metric) for H6.
+- `Data/maia_scores.csv` — `maia_ieat_total` (0–5 metric) for H6 Local only since 2026-11-29 (not in the public repository); regenerate with `INTERO_REPO=<repo> Rscript Scripts/intero2023_maia.R` from `Data/screener_clean.csv`.
 - `Data/prereg_sample.csv`, `Data/qc_ledger.csv` — reference only.
 
 ## 3. Verification before modelling (do these, report results)
