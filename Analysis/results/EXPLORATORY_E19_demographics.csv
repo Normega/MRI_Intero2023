@@ -1,0 +1,17 @@
+variable,level,value,n
+age (years),mean (SD),27.9 (5.4),49
+gender,woman,30,49
+gender,man,18,49
+gender,other categories (pooled cells < 5),<5,49
+SES ladder (1-10),mean (SD),6.37 (1.68),49
+tried meditation,Yes,38,49
+tried meditation,No,11,49
+meditation duration,Less than a year,17,49
+meditation duration,1 or 2 years,11,49
+meditation duration,not reported,11,49
+meditation duration,5-10 years,5,49
+meditation duration,other categories (pooled cells < 5),5,49
+meditation minutes per day,5-10 minutes,29,49
+meditation minutes per day,not reported,11,49
+meditation minutes per day,20-40 minutes,6,49
+meditation minutes per day,other categories (pooled cells < 5),<5,49
