@@ -567,6 +567,57 @@ The ordering is almost the same in the dACC and both anterior insulae. Every r i
 - **The pattern is not ACC-specific.** The same subscales relate about equally to both anterior insulae, and the effect is spread across the trait rather than tied to one subscale.
 - **H6 itself rests on weak evidence.** It held in 4 voxels at p .036, was lost in the PetCO2 subset, and the localizer T3b met its criterion only weakly. So these values are descriptive, and the subscale ordering should not be interpreted as a finding.
 
+### Exploratory E19: questionnaires (2026-11-29)
+
+Requested by the PI. The analysis was logged before any questionnaire–outcome value was computed (`Preregistration/deviations.md`, E19, commit `1a5441c`). The questionnaire structure (Phase 1) was computed before the log, without outcome values, and is recorded in the row.
+- Script: `Scripts/intero2023_explore_questionnaires.py`.
+- Tables: `Analysis/results/EXPLORATORY_E19_*.csv`. Figure: `Figures/questionnaires/EXPLORATORY_E19_scale_correlations.png`.
+- Per-participant scores are kept outside the repository (`derivatives/intero2023_questionnaires/`). The screener is gitignored.
+
+**Phase 1: structure (N 49).** 51 participants are in the H1 or L1 sample. 49 of them have a screener record, and all 49 are complete on every scale.
+- **Recomputation.** All 32 pre-scored columns reproduce exactly from the items. Reverse-keying is correct (PSS items 4, 5, 7, 8; BFI 1, 3, 4, 5, 7; MAIA-2 Not-Distracting 5–10 and Not-Worrying 11, 12, 15).
+- **Data problem.** `Data/maia_scores.csv` does not reverse MAIA item 10, so its Not-Distracting score is wrong for all 49 (largest difference 0.83 points; r .94 with the correct score). The IEAT total and the other seven subscales match exactly, so H6 is unaffected. Only the descriptive Not-Distracting row of E18 used that score. WB domain 6 ("financial") is two worry items, scored unreversed, so a high score means more worry.
+- **Attention checks.** 2 of 49 failed the item embedded in the PSS. None failed the catch question.
+- **Reliability.** Every scale of 3 or more items has α .81–.95 (ω within .01). The BFI-10 pairs are weak: inter-item r .04 (openness), .10 (agreeableness), .20 (conscientiousness), .21 (extraversion), .54 (neuroticism). Four of the five BFI traits are therefore close to single items. The WB domain pairs have r .53–.94.
+- **Components.** The input is 30 subscale scores (KMO .61). Parallel analysis retains 3 components, which explain 54.9% of the variance. Rotation is varimax. ML factor analysis gives the same structure (Tucker congruence .98–1.00).
+
+| Component | Highest loadings |
+|---|---|
+| **Wellbeing** | WB happiness .89, PWB-8 .87, SWLS .81, WB health .80, WB social .80; PHQ-2 −.76, PSS −.58, GAD-2 −.57 |
+| **Equanimity** | BFI neuroticism −.72, MAIA Not-Worrying +.72, MPoD nonreactive +.67, transcendent +.65, observer +.56; PSS −.63, GAD-2 −.53 |
+| **Body awareness** | MAIA emotional awareness .88, attention regulation .79, noticing .76, body listening .76, trusting .71, self-regulation .65 |
+
+Distress does not form a component of its own. Low mood and anxiety load on wellbeing, and stress and neuroticism load on equanimity. The MAIA splits in two: its body-awareness subscales form one component, and Not-Worrying joins the MPoD decentering scales.
+
+**Phase 2: do the components predict the outcomes?** The outcomes are existing per-participant values; nothing was refitted.
+- A1: localizer Intero − Extero, mean over the L1 masks.
+- A2: localizer Match − Intero, mean over the L2 masks.
+- B1: localizer SVM margin for the held-out participant.
+- B2: the same classifier's paced − free score in the breathing runs.
+- C1: direction accuracy. C2: p(say change). C3: type-2 AUC.
+- C4: H1 paced − free, mean over the H1 masks.
+
+The test is Spearman ρ with permutation p, bootstrap CI and BH-FDR across all **24** cells. N is 46 for most cells, 43 for B2 and 30 for C3.
+
+| | A1 loc C1 | A2 loc C5 | B1 SVM margin | B2 paced − free score | C1 direction | C2 say change | C3 type-2 AUC | C4 H1 |
+|---|---|---|---|---|---|---|---|---|
+| Wellbeing | +.17 | −.09 | −.05 | −.05 | −.17 | +.22 | +.18 | +.13 |
+| Equanimity | −.17 | +.06 | +.10 | −.07 | +.04 | +.20 | −.25 | +.14 |
+| Body awareness | −.04 | +.13 | +.12 | −.06 | −.08 | +.07 | −.02 | +.18 |
+
+- **No cell is a lead.** Every q is .80 or more, and the smallest permutation p is .15. Every bootstrap CI includes 0. JZS BF10 ranges from 0.12 to 0.55, so most cells give moderate evidence against a linear relation.
+- **Sensitivity.** Adjusting for age and gender changes nothing (q ≥ .75). Excluding the 2 attention-check failures changes nothing (q ≥ .80).
+
+**Secondary (descriptive).**
+- **Single scales.** There are 35 scales × 8 outcomes, 280 tests. None has q < .10 (smallest q .99). 9 cells have uncorrected p < .05, about the 14 expected by chance. Of these, the MAIA IEAT item mean × C4 (ρ +.37, p .015) points the same way as H6: higher MAIA goes with less somatomotor deactivation under pacing. MAIA Trusting, Attention Regulation and Emotional Awareness × C4 are similar (ρ +.29 to +.32). This repeats the known MAIA result in the H1 masks and is not new evidence.
+- **Postscan task-ability rating** (N 28–45; 4 levels used). It relates to no outcome and no component (smallest q .46).
+- **Components × confidence, arousal and the H6 sphere.** These overlap with E9, E16 and H6. Body awareness × mean confidence is ρ +.33 [+.03, +.60] (p .027, BF10 1.8), the E9 MAIA–confidence relation again. Body awareness × the sphere C1 is ρ +.20. That is weaker than the MAIA total itself (E9 ρ +.37), because the component also carries other scales.
+
+**Reading.**
+- **Questionnaire structure.** The trait measures reduce to wellbeing, equanimity and body awareness. They are internally consistent, except the BFI-10 pairs.
+- **No prediction of brain or behavioural outcomes.** No questionnaire dimension predicts the localizer differences, classifier fit or change-detection performance in this sample. Only a correlation of about |ρ| ≥ .45 would have survived the grid, so moderate effects are not excluded. BF10 of 0.12–0.55 argues against large linear ones.
+- **MAIA.** The only questionnaire signal remains the MAIA–ACC/somatomotor link already reported for H6 and E9.
+
 # Localizer (OSF p5ztc, plan v1.0 at d29136b): summary
 
 Full results: `Analysis/LOCALIZER_RESULTS.md`. Deviations and every exploratory
