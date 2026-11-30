@@ -1595,10 +1595,67 @@ All p ≤ .007.
   - The CAREN masks are not selected on either data set. There ours are still 40–60% of the 2023 dz. AInsR is the weakest region in both studies, and in ours it only modestly exceeds d33.
 - **The 2023 result does not answer the breathing-depth question (LOC-G).** The 2023 model regressed per-volume RVT and breathing frequency, and the effect is strong under it. That is the same kind of adjustment as our RVT⊗RRF-corrected L1, which also left the effect largely intact. The adjustment that removed Intero − Extero in our data was block-level depth in a within-run model (LOC-G). So the 2023 data, as modelled, are consistent with the respiratory account and do not test it.
 
+# Exploratory: LOC-G's block-level breathing model on the 2023 data (LOC-I)
+
+Logged 2026-11-30 (`Preregistration/localizer_deviations.md`, commit 246f2c4) before any 2023 block beta was computed. Scripts `Scripts/intero2023_loc_farb2023_block.py` + `Scripts/intero2023_loc_farb2023_block_mixed.R`. Tables `Analysis/results/EXPLORATORY_LOC_farb2023_block_{checks,models,matched}.csv`. The 2023 data and per-block intermediates stay outside the repo.
+
+**Set.** 22 participants, 88 runs, 874 blocks (6 that end after the run were dropped). Active set: AI 176, AE 176, Match 173 blocks. Passive set: PI 173, PE 176 blocks.
+
+**Breathing.** The 2023 per-volume RVT and frequency series supply the block measures (log depth = log RVT − log rate, centred within run).
+- AI blocks are deeper than AE in 21 of 22 participants (+0.47 log units) and slightly slower (−0.11).
+- Block depth is more reliable than in our data: same-condition block r .43 vs .13.
+
+**Validity.** Per participant, the AI − AE block-mean difference tracks the LOC-H 6 mm AI − AE effect at r .83–.88 (base LSA) and .92–.94 (2cov).
+
+**Random effects.** Every model fell back to `(1 | subject) + (1 | run)`. The dACC fits stay singular even at that level.
+
+## Results (PSC; reference AE; covariates centred within run, log units; base LSA = primary)
+
+| mask | AI − AE, M0 | AI − AE, M1 (adjusted) | M1 p (Holm ×3) | depth slope, M1 | slope p (Holm ×3) | share removed |
+|---|---|---|---|---|---|---|
+| AInsL | −0.130 [−0.193, −0.067] | −0.036 [−0.115, 0.043] | .75 | −0.34 [−0.50, −0.18] | .0001 | 72% |
+| AInsR | −0.104 [−0.174, −0.035] | −0.014 [−0.103, 0.074] | .75 | −0.31 [−0.49, −0.13] | .0007 | 86% |
+| dACC | −0.180 [−0.260, −0.101] | −0.067 [−0.168, 0.033] | .57 | −0.41 [−0.61, −0.20] | .0002 | 63% |
+| cortical GM (secondary) | −0.138 [−0.192, −0.084] | −0.077 [−0.145, −0.008] | p .029 | −0.21 [−0.34, −0.07] | p .004 | 44% |
+| published AEvAI mask (2023-selected) | −0.183 [−0.230, −0.136] | −0.102 [−0.162, −0.042] | p .0009 | −0.27 [−0.39, −0.15] | p < .0001 | 44% |
+
+- **Breathing rate** also has a negative slope (−0.39 to −0.69 at fixed depth, p ≤ .004). In our data it had none.
+- **Condition × depth (MX).** The depth slope does not differ reliably by condition (p ≥ .07). It is present within AE blocks alone: −0.26 / −0.30 / −0.30 in AInsL / AInsR / dACC, p ≤ .014.
+- **Match − AI**, adjusted: AInsR −0.12 [−0.19, −0.05], p .001; AInsL −0.06, p .07; dACC −0.05, p .25. This is partly like ours, where Match < Intero held in all three masks.
+- **Passive conditions (PI vs PE).** There is no condition difference even unadjusted (M0 −0.001 to −0.023, p ≥ .42). Within these blocks, depth still deactivates the masks (slope −0.29 to −0.36, p ≤ .036).
+- **With the 2023 per-volume respiratory regressors kept in the block GLM (2cov, secondary):**
+  - The unadjusted AI − AE about doubles: −0.245 / −0.228 / −0.321.
+  - M1 still removes 64–85% of it: −0.060 (p .16) / −0.035 (p .47) / −0.115 (p .035).
+  - Cortical GM and the published mask keep about half (M1 −0.11 and −0.13, p ≤ .003).
+
+**Depth-matched blocks.**
+- 50 AI / AE pairs from 17 participants.
+- Balance is imperfect: matched AI blocks are still +0.066 log RVT deeper [0.045, 0.087]. Log depth is +0.07, n.s.
+- Matched AI − AE (base) is about 0 in every CAREN mask, all Holm p = 1:
+  - AInsL +0.02 [−0.09, 0.13]
+  - AInsR +0.03 [−0.11, 0.16]
+  - dACC −0.00 [−0.18, 0.17]
+- The published mask shows −0.06 [−0.16, 0.03] (base), and −0.12 [−0.20, −0.03] under 2cov.
+- No participant had a mean AI − AE log RVT ≤ 0, so the logged descriptive subset does not exist.
+
+## Reading (LOC-G's rule)
+
+- **The 2023 data reproduce LOC-G.**
+  - Within runs, deeper-breathing blocks deactivate the insula and dACC more. That holds within AE blocks alone and in the passive conditions.
+  - At equal depth and rate, AI − AE in the CAREN masks falls to about a quarter of its size or less, and to n.s. The depth-matched pairs agree.
+  - The 2023 depth measure is about three times as reliable as ours, so this collapse is less exposed to the attenuation caveat that qualified LOC-G.
+- **The per-volume RVT and frequency regressors in the 2023 model did not remove the respiratory component.** In this refit they doubled the AI − AE block difference.
+  - The likeliest reason: an RVT regressor that rises during the deeper-breathing AI blocks, with no lag, takes up signal that would otherwise go to AI.
+  - So the published 2023 effect cannot be read as respiration-controlled in the block-level sense.
+- **What survives.**
+  - The broader 2023-selected region and cortical GM keep about half the effect after adjustment (−0.08 to −0.10 in base, p ≤ .03). These masks are secondary, and the published mask is 2023-selected.
+  - Match < AI in the right insula. Our data showed it in all three masks.
+  - Whether the surviving cortical share is attention or unmodelled breathing (e.g. depth measured with error, or CO2, which 2023 did not record) cannot be told here.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**
-- **Whole-brain deactivation.** Directing attention to one's own breath, rather than to a visual pacer, produces a large, reproducible and mostly whole-brain *deactivation*. It is strongest in sensorimotor, insular and cingulate cortex, and it largely survives RVT and PetCO2 correction (L1; physio-corrected maps). It replicates Farb et al. (2023) quantitatively: same topography (parcel r .66) at about half the effect size (LOC-H). In both data sets the regression-based respiratory adjustment leaves it intact, but a within-run, block-level depth adjustment removes it in ours (LOC-G).
+- **Whole-brain deactivation.** Directing attention to one's own breath, rather than to a visual pacer, produces a large, reproducible and mostly whole-brain *deactivation*. It is strongest in sensorimotor, insular and cingulate cortex, and it largely survives RVT and PetCO2 correction (L1; physio-corrected maps). It replicates Farb et al. (2023) quantitatively: same topography (parcel r .66) at about half the effect size (LOC-H). In both data sets the per-volume respiratory regressors leave it intact, but a within-run, block-level depth and rate adjustment removes most of it in the insula and dACC, in ours (LOC-G) and in the 2023 data (LOC-I). About half survives in cortex as a whole.
 - **A distributed pattern.** The difference is a distributed pattern, not only a level shift. It is decodable across participants from whole brain and from each network after the map mean is removed (balanced accuracy .66–.73), and it is reliable within participants at the mask level (crossnobis).
 - **A breath-focus dimension.** Paced breath-matching (Match) shares that pattern. Intero and Match are the closest pair in most regions, a classifier puts Match between Intero and Extero, and breathing-run paced epochs express the localizer C1 pattern more than free epochs do.
 - **DMN coupling.** At the network level, breath attention comes with the DMN being less anticorrelated with the salience network (C2).
