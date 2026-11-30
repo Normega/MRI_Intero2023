@@ -1542,7 +1542,7 @@ Logged 2026-11-29 (`Preregistration/localizer_deviations.md`, commit 475ad06) be
      - So "collapse" here means from a modest baseline.
   2. **Block depth is noisy** (same-condition blocks r .13). The slope is therefore likely attenuated. If so, the adjustment under-corrects, which strengthens rather than weakens the respiratory reading.
 - **What survives is Match < Intero (and Match < Extero) at equal depth and rate.** Paced, visually guided breathing deactivates more than free breath attention, beyond what its deeper breathing accounts for. That component is not explained by measured breathing. Its source cannot be separated here: breath control, the visual pacer, or the double task.
-- **Not yet controlled: heart rate.** The Siemens PMU pulse-oximeter (PULS) channel exists for all 54 sessions (258 runs, on the shared drive). The ECG files are almost all header-only.
+- **Not yet controlled: heart rate.** The Siemens PMU pulse-oximeter (PULS) channel exists for all 54 sessions (258 runs, on the shared drive). The ECG files are almost all header-only. *Since controlled in LOC-J: heart rate and breathing regularity do not explain Match < Intero.*
 
 # Exploratory: quantitative comparison with Farb et al. (2023, *eNeuro*) (LOC-H)
 
@@ -1652,12 +1652,118 @@ Logged 2026-11-30 (`Preregistration/localizer_deviations.md`, commit 246f2c4) be
   - Match < AI in the right insula. Our data showed it in all three masks.
   - Whether the surviving cortical share is attention or unmodelled breathing (e.g. depth measured with error, or CO2, which 2023 did not record) cannot be told here.
 
+# Exploratory: is Match < Intero explained by heart rate or breathing regularity? Parcel maps in both data sets (LOC-J)
+
+Logged 2026-11-30 (`Preregistration/localizer_deviations.md`, commit 19ff808) before any LOC-J brain value was computed. Scripts:
+- `Scripts/intero2023_loc_pulse.py`
+- `Scripts/intero2023_loc_matchj.py`
+- `Scripts/intero2023_loc_matchj_mixed.R`
+- `Scripts/intero2023_loc_matchj_parcels.R`
+
+Tables: `Analysis/results/EXPLORATORY_LOC_matchj_{physio,models,parcels,spin}.csv`. The PMU logs and per-run or per-block intermediates stay outside the repo.
+
+**Pulse.** Siemens PMU finger-PPG logs. 100 of 102 localizer runs matched a log; 96 runs were usable (53 participants), with a median valid-IBI span of .99. 953 of 960 blocks were usable.
+
+**Set (J).** These are LOC-G's blocks with usable pulse and ≥ 3 breaths: 311 of 338 blocks (Intero 112, Extero 85, Match 114), 34 participants, 59 runs. The PetCO2 subset has 22 participants and 204 blocks.
+
+**Physiology by condition** (per-participant means of run-centred covariates; `_physio.csv`):
+- Heart rate: Match is 1.3% higher than Intero (log +0.013, t = 2.94; 26 of 34 positive). There is no Intero − Extero difference.
+- Breath-amplitude CV: higher in Intero (+0.31 log, t = 2.57) and in Match (+0.28, t = 2.09) than in Extero.
+- Period CV and pulse amplitude: no reliable condition difference.
+- The covariates are only weakly correlated within run (|r| ≤ .38).
+
+**Random effects.** Every mask model fell back to `(1 | subject) + (1 | run)`. The AInsL fits stay singular at that level, as in LOC-G.
+
+## Mask results (PSC; reference Extero; covariates centred within run, log units)
+
+| mask | Match − Intero, M1 | Match − Intero, **M4** | M4 p (Holm ×3) | Match − Extero, M1 | Match − Extero, **M4** | M4 p (Holm ×3) |
+|---|---|---|---|---|---|---|
+| AInsL | −0.103 [−0.166, −0.041] | −0.098 [−0.162, −0.035] | .003 | −0.123 [−0.197, −0.048] | −0.125 [−0.201, −0.049] | .004 |
+| AInsR | −0.140 [−0.207, −0.072] | −0.135 [−0.204, −0.067] | .0004 | −0.109 [−0.190, −0.029] | −0.118 [−0.200, −0.035] | .006 |
+| dACC | −0.133 [−0.206, −0.060] | −0.131 [−0.206, −0.057] | .001 | −0.136 [−0.223, −0.049] | −0.138 [−0.227, −0.048] | .006 |
+| cortical GM (secondary) | −0.062 [−0.118, −0.007] | −0.063 [−0.120, −0.007] | p .028 | −0.091 [−0.158, −0.025] | −0.096 [−0.164, −0.028] | p .006 |
+
+M1 adds depth and rate. M4 also adds heart rate, period CV and amplitude CV. All rows use the same 311 blocks.
+
+- **Heart rate and regularity explain none of it.** From M1 to M4, Match − Intero changes by at most 5%, and Match − Extero grows slightly.
+  - Neither the HR slope nor the CV slopes is reliable in any mask (p ≥ .18).
+  - Depth stays the only reliable covariate (−0.06 to −0.08 per log unit, p ≤ .019).
+- **Pulse amplitude (M5)** changes nothing: slope p ≥ .57, and the condition estimates move by ≤ 0.002.
+- **PetCO2 (M6, 22 participants):**
+  - Match − Intero holds in all three masks (−0.100 / −0.137 / −0.136, p ≤ .022), the same as M4 refitted on those blocks.
+  - Match − Extero holds in AInsL and dACC (p ≤ .02) and in AInsR at p .044.
+  - The PetCO2 slope is positive and n.s. in the CAREN masks (p ≥ .19); in cortical GM it is +0.068, p .0496.
+- **Intero − Extero (secondary)** stays near 0 in M4 in every mask (−0.027 / +0.018 / −0.007; cortical GM −0.032, p .34), as in LOC-G.
+
+## Parcel maps (Schaefer-400; 394 parcels in both brain masks; BH-FDR within model × contrast)
+
+Count of parcels with FDR < .05 and a negative estimate (no contrast had a positive FDR parcel except one 2023 M1 Match − Intero parcel):
+
+| contrast | ours M0 | ours M1 | ours **M4** | 2023 M0 | 2023 M1 |
+|---|---|---|---|---|---|
+| Intero − Extero | 105 | 0 | 0 | 332 | 36 |
+| Match − Intero | 150 | 114 | **98** | 6 | 9 |
+| Match − Extero | 297 | 181 | **157** | 346 | 171 |
+
+- **Intero − Extero.**
+  - Ours: no parcel survives depth and rate adjustment, and none survives M4.
+  - 2023: 36 parcels survive M1, in the default (17) and somatomotor (12) networks. This agrees with LOC-I's finding that about half of the cortical effect survives adjustment in 2023.
+- **Match − Intero, ours (M4).** 98 parcels, 79 of them right-hemisphere. By network (FDR parcels; mean t):
+  - salience / ventral attention: 30; −2.9
+  - control: 21; −2.3
+  - visual: 18; −1.8
+  - dorsal attention: 16; −2.2
+  - default: 7; −0.5
+  - somatomotor: 6; −1.3
+  - limbic: 0; −0.2
+
+  The strongest parcels are right frontal operculum, right parietal control, right temporo-occipito-parietal salience and right posterior dorsal-attention parcels (t −5 to −6).
+- **Match − Intero, 2023 (M1).** The effect is weaker: 9 FDR parcels, 7 of them right-hemisphere.
+  - 7 of the 9 are also FDR parcels in our M4 map.
+  - They sit in the right frontal operculum and lateral PFC (salience, control) and in visual cortex.
+  - This matches LOC-I's mask result: Match < AI in AInsR only.
+- **Match − Extero** survives adjustment broadly in both data sets (157 and 171 parcels). Ours is concentrated in control and salience networks; 2023 is spread more evenly, including default and somatomotor.
+
+## Cross-data-set correspondence (parcel t maps, Pearson r, 10 000 Vasa spins; `_spin.csv`)
+
+| contrast | ours M0 vs 2023 M0 | ours M1 vs 2023 M1 | ours M4 vs 2023 M1 |
+|---|---|---|---|
+| Intero − Extero | .69 (p_spin < .0001) | .54 (< .0001) | .53 (< .0001) |
+| Match − Intero | .54 (< .0001) | .52 (< .0001) | .48 (< .0001) |
+| Match − Extero | .57 (< .0001) | .22 (.28) | .22 (.24) |
+
+"< .0001" means none of the 10 000 spins reached the observed |r|.
+
+- **Unadjusted maps.** All three unadjusted maps correspond (Intero − Extero r .69, as in LOC-H's .66).
+- **Adjusted Intero − Extero.** The residual map keeps the same spatial layout in both data sets (r .53–.54), even though no parcel survives in ours.
+- **Adjusted Match − Intero** keeps its layout across data sets (r .48–.52). The 2023 map is weaker but places the effect in the same right-lateralised regions.
+- **Adjusted Match − Extero** does not correspond (r .22, n.s.). The adjustment removes the shared part. What remains differs: control and salience in ours, default and somatomotor in 2023.
+
+## Reading (by the rule fixed in the log)
+
+- **Match < Intero and Match < Extero are not cardiac or regularity effects.**
+  - Both survive M4 in all three CAREN masks (Holm p ≤ .006).
+  - Their M4 estimates are within 5% of M1.
+  - Heart rate (1.3% higher in Match), breathing regularity, pulse amplitude and PetCO2 each predict nothing at fixed depth.
+- **Where it sits.** At equal breathing, Match − Intero is a right-lateralised fronto-parietal effect: salience and ventral attention (frontal operculum and insula), control and dorsal attention.
+  - That topography fits the visual tracking and motor-matching demands of Match, more than a breath-attention signal.
+  - It is present, weaker, in the 2023 data, with the same layout (spin r ≈ .5) and the same strongest parcel (right frontal operculum).
+- **Intero − Extero.** In our data it has no breathing-independent parcel. Its residual layout still matches the 2023 residual (r .53), where default and somatomotor parcels survive.
+  - Whether that shared residual is attention or unmodelled breathing cannot be told here (see LOC-I).
+- **Limits.**
+  - Pulse alignment is good to about ±1 s.
+  - Finger-PPG amplitude also reflects vasomotor tone.
+  - The 2023 maps are depth- and rate-adjusted only.
+  - Parcel models use a fixed random-effects structure; 9% of our parcel fits and 5% of the 2023 fits were singular and are reported as fitted.
+  - About 30 participants cannot rule out small cardiac contributions.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**
 - **Whole-brain deactivation.** Directing attention to one's own breath, rather than to a visual pacer, produces a large, reproducible and mostly whole-brain *deactivation*. It is strongest in sensorimotor, insular and cingulate cortex, and it largely survives RVT and PetCO2 correction (L1; physio-corrected maps). It replicates Farb et al. (2023) quantitatively: same topography (parcel r .66) at about half the effect size (LOC-H). In both data sets the per-volume respiratory regressors leave it intact, but a within-run, block-level depth and rate adjustment removes most of it in the insula and dACC, in ours (LOC-G) and in the 2023 data (LOC-I). About half survives in cortex as a whole.
 - **A distributed pattern.** The difference is a distributed pattern, not only a level shift. It is decodable across participants from whole brain and from each network after the map mean is removed (balanced accuracy .66–.73), and it is reliable within participants at the mask level (crossnobis).
 - **A breath-focus dimension.** Paced breath-matching (Match) shares that pattern. Intero and Match are the closest pair in most regions, a classifier puts Match between Intero and Extero, and breathing-run paced epochs express the localizer C1 pattern more than free epochs do.
+- **Paced matching adds a non-respiratory component.** Match deactivates more than Intero and Extero at equal depth, rate, heart rate, breathing regularity and PetCO2 (LOC-G, LOC-J). This extra deactivation is right-lateralised: salience (frontal operculum, insula), control and dorsal attention. The 2023 data show the same layout, more weakly (spin r ≈ .5). It looks more like the demands of visually guided breath control than like breath attention as such.
 - **DMN coupling.** At the network level, breath attention comes with the DMN being less anticorrelated with the salience network (C2).
 
 **What it does not show.**

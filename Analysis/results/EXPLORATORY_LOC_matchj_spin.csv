@@ -1,0 +1,10 @@
+map_a,map_b,contrast,n_parcels,pearson_r,p_spin
+ours M1,2023 M1,intero - extero,394,0.5376034383775256,0.0
+ours M1,2023 M1,match - intero,394,0.5157145445233481,0.0
+ours M1,2023 M1,match - extero,394,0.22125958336352458,0.2756
+ours M4,2023 M1,intero - extero,394,0.5289895500202839,0.0
+ours M4,2023 M1,match - intero,394,0.4754488767295192,0.0
+ours M4,2023 M1,match - extero,394,0.2202538028288131,0.2358
+ours M0,2023 M0,intero - extero,394,0.6859647653951263,0.0
+ours M0,2023 M0,match - intero,394,0.5410164811819601,0.0
+ours M0,2023 M0,match - extero,394,0.569141874425642,0.0
