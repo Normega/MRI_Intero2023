@@ -1,0 +1,8 @@
+measure,value
+published AEvAI mask voxels (in reconstruction mask),57328
+reconstructed AE>AI TFCE FWE<.05 voxels,176156
+"Dice(reconstructed, published)",0.4885517749136407
+share of published mask with reconstructed t(AE-AI) > 0,1.0
+share of reconstructed TFCE voxels inside published mask,0.3239571743227594
+share of published mask with reconstructed TFCE FWE<.05 (post hoc),0.9954472509070611
+mean reconstructed t inside / outside published mask,5.281 / 3.034

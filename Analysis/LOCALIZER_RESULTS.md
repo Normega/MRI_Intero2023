@@ -1544,10 +1544,61 @@ Logged 2026-11-29 (`Preregistration/localizer_deviations.md`, commit 475ad06) be
 - **What survives is Match < Intero (and Match < Extero) at equal depth and rate.** Paced, visually guided breathing deactivates more than free breath attention, beyond what its deeper breathing accounts for. That component is not explained by measured breathing. Its source cannot be separated here: breath control, the visual pacer, or the double task.
 - **Not yet controlled: heart rate.** The Siemens PMU pulse-oximeter (PULS) channel exists for all 54 sessions (258 runs, on the shared drive). The ECG files are almost all header-only.
 
+# Exploratory: quantitative comparison with Farb et al. (2023, *eNeuro*) (LOC-H)
+
+Logged 2026-11-29 (`Preregistration/localizer_deviations.md`, commit cc53c1a) before any 2023 refit. Script `Scripts/intero2023_loc_farb2023.py` (`firstlevel`, `group`, `check`, `compare`). Tables `Analysis/results/EXPLORATORY_LOC_farb2023_{check,compare}.csv`. The 2023 data and every 2023 map stay outside the repo.
+
+**Data.** The 2023 localizer: 22 participants × 2 sessions × 2 runs = 88 runs (fMRIPrep 20.0.6). It was refitted with the final 2023 first-level model as scripted (`B_FirstLevel_2cov.m`), including its per-volume RVT and breathing-frequency covariates, but in nilearn and with PSC units. Group level: a one-sample t over the 22 participants. The 2023 full factorial with group and time terms is not reproduced. Only the thresholded published map exists (`000_AEvAI.nii`, Active Extero > Active Intero, TFCE FWE < .05).
+
+## Step 1: reconstruction (8 mm, AE − AI, TFCE, 5,000 sign flips)
+
+| measure | value |
+|---|---|
+| published mask voxels (inside the reconstruction mask) | 57,328 |
+| reconstructed TFCE FWE < .05 voxels (of 255,489 in mask) | 176,156 |
+| share of the published mask significant in the reconstruction (post hoc) | 99.5% |
+| share of the published mask with reconstructed t > 0 | 100% |
+| share of the reconstruction inside the published mask | 32% |
+| Dice | .49 |
+| mean reconstructed t, inside / outside the published mask | 5.28 / 3.03 |
+
+**The reconstruction contains the published map almost exactly.** It is also about three times larger, so Dice is low because the published map is a subset. The likeliest reason for the difference is the 2023 group model. That model was a full factorial with group and time terms, run in SPM's TFCE toolbox, and both differ from the one-sample nilearn test here. The direction and location are reproduced. The published extent is the conservative one.
+
+## Step 2: replication metrics (2023 AI − AE at 6 mm vs our L1, both Intero − Extero)
+
+**(a) Spatial correspondence.** Across 394 Schaefer-400 parcels, the two group t maps correlate at Pearson r .66 and Spearman r .62. Both spin p < .0001: none of the 10,000 Vasa spins reached them. Voxelwise r is .69 (descriptive).
+
+**(b) Effect sizes, participant mask means (PSC; dz).**
+
+| region | 2023 (N 22) | ours (N 48) |
+|---|---|---|
+| published AEvAI mask ∩ our mask (49,958 voxels; 2023-selected) | −0.28 [−0.36, −0.19], dz −1.44 | −0.15 [−0.20, −0.10], dz −0.92 |
+| CAREN AInsL | −0.24 [−0.33, −0.14], dz −1.10 | −0.12 [−0.17, −0.07], dz −0.65 |
+| CAREN AInsR | −0.20 [−0.29, −0.11], dz −0.95 | −0.08 [−0.14, −0.02], dz −0.40 |
+| CAREN dACC | −0.31 [−0.41, −0.21], dz −1.34 | −0.13 [−0.20, −0.06], dz −0.55 |
+
+All p ≤ .007.
+
+**(c) Replication Bayes factor, BF_r0** (prior = the 2023 posterior for δ):
+- published mask: 4.6 × 10⁵ (logged test);
+- CAREN masks (secondary): AInsL 890, dACC 15, AInsR 3.6.
+
+**(d) Small telescopes.** d33 for N 22 is 0.34. Our effect is above d33 everywhere. The test of "smaller than d33" gives p .66–1.0, so it is never a failed replication. AInsR (dz −0.40) is the closest.
+
+**(e) Sign agreement.** 98.1% of the published mask has our L1 t < 0.
+
+## Reading
+
+- **The 2023 finding replicates quantitatively.** The direction is the same, the topography is the same (parcel r .66, spin p < .0001), and every replication metric favours replication.
+- **Our effects are about half the 2023 size.**
+  - In the 2023-selected mask, the 2023 dz is inflated by selection (winner's curse). Our dz there (−0.92) is an independent estimate.
+  - The CAREN masks are not selected on either data set. There ours are still 40–60% of the 2023 dz. AInsR is the weakest region in both studies, and in ours it only modestly exceeds d33.
+- **The 2023 result does not answer the breathing-depth question (LOC-G).** The 2023 model regressed per-volume RVT and breathing frequency, and the effect is strong under it. That is the same kind of adjustment as our RVT⊗RRF-corrected L1, which also left the effect largely intact. The adjustment that removed Intero − Extero in our data was block-level depth in a within-run model (LOC-G). So the 2023 data, as modelled, are consistent with the respiratory account and do not test it.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**
-- **Whole-brain deactivation.** Directing attention to one's own breath, rather than to a visual pacer, produces a large, reproducible and mostly whole-brain *deactivation*. It is strongest in sensorimotor, insular and cingulate cortex, and it largely survives RVT and PetCO2 correction (L1; physio-corrected maps).
+- **Whole-brain deactivation.** Directing attention to one's own breath, rather than to a visual pacer, produces a large, reproducible and mostly whole-brain *deactivation*. It is strongest in sensorimotor, insular and cingulate cortex, and it largely survives RVT and PetCO2 correction (L1; physio-corrected maps). It replicates Farb et al. (2023) quantitatively: same topography (parcel r .66) at about half the effect size (LOC-H). In both data sets the regression-based respiratory adjustment leaves it intact, but a within-run, block-level depth adjustment removes it in ours (LOC-G).
 - **A distributed pattern.** The difference is a distributed pattern, not only a level shift. It is decodable across participants from whole brain and from each network after the map mean is removed (balanced accuracy .66–.73), and it is reliable within participants at the mask level (crossnobis).
 - **A breath-focus dimension.** Paced breath-matching (Match) shares that pattern. Intero and Match are the closest pair in most regions, a classifier puts Match between Intero and Extero, and breathing-run paced epochs express the localizer C1 pattern more than free epochs do.
 - **DMN coupling.** At the network level, breath attention comes with the DMN being less anticorrelated with the salience network (C2).
