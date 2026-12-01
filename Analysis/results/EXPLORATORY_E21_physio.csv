@@ -1,0 +1,13 @@
+measure,n,value,sd,t,p,n_le0
+registered runs / participants,47.0,90.0,,,,
+modelled epochs,,1245.0,,,,
+usable breath epochs (paced side + free),,595.0,,,,
+analysed runs / participants,27.0,47.0,,,,
+analysed epochs paced / free,269.0,259.0,,,,
+epochs with PetCO2 (participants),20.0,390.0,,,,
+paced - free c_logdepth,27.0,0.4197162604711107,0.4514102477035541,4.831325107906181,5.245346300334644e-05,4.0
+paced - free c_lograte,27.0,-0.10292861134878384,0.14418095634270417,-3.7094548877493,0.000992710025762163,20.0
+paced - free c_petco2,20.0,-0.017642602324415908,0.29061686982664187,-0.2714918657056793,0.7889406636254902,11.0
+adjacent same-type epoch r c_logdepth,434.0,0.33091212217221205,,,,
+adjacent same-type epoch r c_lograte,434.0,0.1733993208462993,,,,
+within-run r c_logdepth x c_lograte,528.0,-0.12042268383119707,,,,
