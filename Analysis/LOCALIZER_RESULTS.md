@@ -1757,13 +1757,84 @@ Count of parcels with FDR < .05 and a negative estimate (no contrast had a posit
   - Parcel models use a fixed random-effects structure; 9% of our parcel fits and 5% of the 2023 fits were singular and are reported as fitted.
   - About 30 participants cannot rule out small cardiac contributions.
 
+# Exploratory: Match conjunction, lateralisation and pooled bounds on adjusted Intero − Extero (LOC-K)
+
+Logged 2026-12-01 (`Preregistration/localizer_deviations.md`, commit 12b0115) before any hemisphere mean, laterality model or pooled model was computed. Scripts:
+- `Scripts/intero2023_loc_k.py`
+- `Scripts/intero2023_loc_k_mixed.R`
+
+Tables: `Analysis/results/EXPLORATORY_LOC_K_{conjunction,laterality,pooled}.csv`.
+
+Every model uses `(1 | subject) + (1 | run)`, with Extero as the reference. The covariate sets are those of LOC-G (ours M1), LOC-J (ours M4) and LOC-I (2023 M1).
+
+## (a) Conjunction: Match < Intero and Match < Extero
+
+**Mask level.** p_conj is the larger of the two p values; Holm ×3 per data set.
+
+| mask | ours M4: Match − Intero / Match − Extero | p_conj (Holm) | 2023 M1: Match − Intero / Match − Extero | p_conj (Holm) |
+|---|---|---|---|---|
+| AInsL | −0.098 / −0.125 | .008 | −0.059 / −0.095 | .15 |
+| AInsR | −0.135 / −0.118 | .008 | −0.119 / −0.133 | .006 |
+| dACC | −0.131 / −0.138 | .008 | −0.048 / −0.115 | .25 |
+
+**Parcel level** (BH-FDR over 394 parcels):
+- **Ours, M4:** 36 parcels, 32 of them right-hemisphere; mostly salience / ventral attention (15) and control (14).
+- **Ours, M1:** 58 parcels.
+- **2023, M1:** no parcel.
+
+The logged spin test of cross-data-set overlap is therefore uninformative: 0 overlapping parcels against a null mean of 0.
+
+**Reading.** In ours, Match deactivates beyond both other conditions in all three masks and in right fronto-parietal parcels. In 2023, the conjunction holds only in the right anterior insula, and no parcel survives. So the replicated part of "Match beyond both" is the right anterior insula.
+
+## (b) Lateralisation (block-level RH − LH cortex; secondary AInsR − AInsL)
+
+| outcome | model | Intero − Extero | Match − Intero | Match − Extero |
+|---|---|---|---|---|
+| RH − LH cortex | ours M4 | +0.035 [0.017, 0.052] | **−0.043 [−0.058, −0.028]**, Holm p < .0001 | −0.008, p .36 |
+| | 2023 M1 | +0.020 [0.004, 0.035] | **−0.023 [−0.035, −0.011]**, Holm p .0003 | −0.003, p .65 |
+| AInsR − AInsL | ours M4 | +0.045 [0.009, 0.081] | −0.037 [−0.067, −0.006] | +0.008, p .66 |
+| | 2023 M1 | +0.021, p .34 | −0.060 [−0.093, −0.026] | −0.039, p .052 |
+
+The unadjusted models (M0) give the same picture.
+
+**Reading.**
+- **Primary test met.** Match − Intero is right-lateralised in both data sets: Match deactivates the right hemisphere more than the left, relative to Intero.
+- **But the asymmetry belongs to Intero, not Match.**
+  - Match − Extero has no lateralisation in either data set.
+  - Intero − Extero has the opposite asymmetry in both: relative to Extero, Intero deactivates the left hemisphere more.
+  - So the two visually paced conditions share one hemispheric balance, and breath attention shifts the deactivation leftward.
+- **This replicates.** The direction holds in both data sets and is independent of depth, rate, heart rate and regularity.
+- **Interpretation not tested.** A right-hand press account is possible, because Intero presses track each breath. It cannot be checked: Extero and Match press timing was overwritten by the trigger.
+
+## (c) Pooled bounds on breathing-adjusted Intero − Extero (ours + 2023; 57 participants, 863 blocks)
+
+| mask | P0 (unadjusted) | P1 (depth + rate adjusted) | 90% CI | TOST vs ±½·P0, Holm | BF01 (prior SD P0 / ½·P0) | share removed |
+|---|---|---|---|---|---|---|
+| AInsL | −0.104 [−0.150, −0.057] | −0.028 [−0.082, 0.026] | [−0.073, 0.017] | .45 | 2.4 / 1.4 | 73% |
+| AInsR | −0.072 [−0.123, −0.021] | +0.005 [−0.055, 0.064] | [−0.045, 0.055] | .45 | 2.6 / 1.5 | 107% |
+| dACC | −0.131 [−0.188, −0.074] | −0.040 [−0.106, 0.027] | [−0.096, 0.016] | .45 | 2.1 / 1.3 | 70% |
+| cortical GM (secondary) | −0.109 [−0.150, −0.069] | −0.053 [−0.100, −0.005], p .029 | [−0.092, −0.013] | (.46) | 0.47 / 0.33 | 52% |
+
+- **No heterogeneity between data sets:** the data set × condition term has p ≥ .38 in every mask.
+- **Depth slopes are negative in both data sets** (ours −0.07 to −0.10; 2023 −0.24 to −0.43, a different depth unit). Rate predicts only in 2023.
+- **Pooled adjusted Match − Intero:** −0.078, −0.129 and −0.082 in the three masks (p ≤ .004). Match − Extero is −0.11 to −0.12.
+
+**Reading.**
+- **CAREN masks.** The adjustment removes 70–107% of the pooled effect. The residual is not significant, but it cannot be shown to be smaller than half the unadjusted effect (TOST n.s.).
+- **The Bayes factors are anecdotal** (BF01 1.3–2.6). The pooled data cannot tell "no residual" from "a residual of about half".
+- **Cortical GM keeps about half.** The residual is significant (−0.053, p .029), with BF01 0.33–0.47, mild evidence for a residual.
+- **Bottom line.** Breathing accounts for most of Intero − Extero in the salience masks. A cortex-wide residual of about half remains, and the data cannot settle whether it is attentional or unmodelled breathing.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**
-- **Whole-brain deactivation.** Directing attention to one's own breath, rather than to a visual pacer, produces a large, reproducible and mostly whole-brain *deactivation*. It is strongest in sensorimotor, insular and cingulate cortex, and it largely survives RVT and PetCO2 correction (L1; physio-corrected maps). It replicates Farb et al. (2023) quantitatively: same topography (parcel r .66) at about half the effect size (LOC-H). In both data sets the per-volume respiratory regressors leave it intact, but a within-run, block-level depth and rate adjustment removes most of it in the insula and dACC, in ours (LOC-G) and in the 2023 data (LOC-I). About half survives in cortex as a whole.
+- **Whole-brain deactivation.** Directing attention to one's own breath, rather than to a visual pacer, produces a large, reproducible and mostly whole-brain *deactivation*. It is strongest in sensorimotor, insular and cingulate cortex. It replicates Farb et al. (2023) quantitatively: same topography (parcel r .66) at about half the effect size (LOC-H).
+- **Mostly breathing in the salience masks.** Per-volume respiratory regressors (RVT, PetCO2) leave the deactivation largely intact (L1; physio-corrected maps), but they do not test the block-level account. Within runs, deeper-breathing blocks deactivate more. At equal block depth and rate, Intero − Extero falls by 70–107% in the insula and dACC in both data sets (LOC-G, LOC-I; pooled LOC-K, no heterogeneity). The pooled residual there is n.s., but not shown to be small (TOST n.s., BF01 1.3–2.6). About half survives in cortex as a whole (pooled −0.053, p .029).
 - **A distributed pattern.** The difference is a distributed pattern, not only a level shift. It is decodable across participants from whole brain and from each network after the map mean is removed (balanced accuracy .66–.73), and it is reliable within participants at the mask level (crossnobis).
 - **A breath-focus dimension.** Paced breath-matching (Match) shares that pattern. Intero and Match are the closest pair in most regions, a classifier puts Match between Intero and Extero, and breathing-run paced epochs express the localizer C1 pattern more than free epochs do.
-- **Paced matching adds a non-respiratory component.** Match deactivates more than Intero and Extero at equal depth, rate, heart rate, breathing regularity and PetCO2 (LOC-G, LOC-J). This extra deactivation is right-lateralised: salience (frontal operculum, insula), control and dorsal attention. The 2023 data show the same layout, more weakly (spin r ≈ .5). It looks more like the demands of visually guided breath control than like breath attention as such.
+- **Paced matching adds a non-respiratory component.** Match deactivates more than Intero and Extero at equal depth, rate, heart rate, breathing regularity and PetCO2 (LOC-G, LOC-J). The conjunction holds in all three salience masks in ours, but only in the right anterior insula in the 2023 data (LOC-K). It looks more like the demands of visually guided breath control than like breath attention as such.
+- **Breath attention shifts the deactivation leftward.** Match − Intero is right-lateralised in both data sets, but this comes from Intero: Intero − Extero has the opposite asymmetry, and Match − Extero has none (LOC-K).
+- **Paced breathing in the breathing runs is less respiratory.** H1 (paced < free) keeps about two-thirds of its deactivation at equal epoch depth and rate (E21, 27 participants), against the localizer's 0–30% in the salience masks.
 - **DMN coupling.** At the network level, breath attention comes with the DMN being less anticorrelated with the salience network (C2).
 
 **What it does not show.**

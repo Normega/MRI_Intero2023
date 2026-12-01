@@ -180,7 +180,7 @@ CO2 term carries little unique spatial variance.
 ### Physiological correction of the supported hypotheses
 
 H1 is unchanged by every correction: mask dz shifts by 10% or less, and p stays
-.0003. H6 survives RVT correction (S2 .028, S2b .022). In S1 it is null in the
+.0003. At the epoch level (E21, exploratory), paced < free also survives breathing depth and rate held fixed within run: 30–40% of it is removed. H6 survives RVT correction (S2 .028, S2b .022). In S1 it is null in the
 base model as well as the corrected one, so the loss there comes from the
 subset (see Sensitivity).
 
@@ -660,6 +660,45 @@ Strict versions (100% of paced epochs usable): 15, 17 and 20 participants.
 - In these subsets there is nothing for depth to remove from awareness.
 - The belt subsets are small, and the VIF rule halved them.
 
+### Exploratory E21: is H1 explained by epoch-level breathing depth and rate? (2026-12-01)
+
+Logged before any epoch beta was computed (`Preregistration/deviations.md`, E21, commit `12b0115`). It applies LOC-G's within-run block model to the breathing runs.
+- Scripts: `Scripts/intero2023_explore_e21.py` and `Scripts/intero2023_explore_e21_mixed.R`.
+- Tables: `Analysis/results/EXPLORATORY_E21_{physio,checks,models}.csv`.
+
+**Set.** Belt-usable runs with ≥ 2 usable paced and ≥ 2 usable free epochs: 27 participants, 47 runs, 528 epochs (paced 269, free 259). The PetCO2 subset has 20 participants and 390 epochs.
+- Paced epochs are deeper than free (+0.42 log units; 23 of 27 participants) and slower (−0.10).
+- Epoch depth is moderately reliable: adjacent same-type epochs r .33, against .13 for the localizer blocks.
+
+**Validity.** Per participant, the least-squares-all paced − free difference tracks the registered C1 effect at r .77–.87.
+
+**Results** (PSC; reference free; covariates centred within run, log units). The random-effects structure varied by mask under LOC-G's fallback.
+
+| mask | paced − free, M0 | paced − free, M1 (adjusted) | M1 p (Holm ×3) | depth slope, M1 | slope p (Holm ×3) | rate slope, M1 | share removed |
+|---|---|---|---|---|---|---|---|
+| PIns | −0.160 [−0.203, −0.117] | −0.112 [−0.157, −0.067] | .0001 | −0.060 [−0.095, −0.025] | .003 | +0.134, p .016 | 30% |
+| COper | −0.163 [−0.215, −0.111] | −0.107 [−0.163, −0.052] | .0006 | −0.075 [−0.111, −0.040] | .0001 | +0.152, p .021 | 34% |
+| SM | −0.130 [−0.164, −0.096] | −0.078 [−0.116, −0.040] | .0005 | −0.070 [−0.098, −0.041] | .0005 | +0.123, p .016 | 40% |
+| cortical GM (secondary) | −0.136 [−0.167, −0.106] | −0.084 [−0.119, −0.050] | p < .0001 | −0.066 [−0.092, −0.041] | p < .0001 | +0.137, p .004 | 38% |
+
+- **Depth by epoch type (MX).** The depth slope does not differ between paced and free epochs (p ≥ .35).
+- **PetCO2 (M2, 20 participants).** No effect (p ≥ .07). Paced − free is unchanged: −0.093 to −0.119, all p ≤ .004.
+- **Depth-matched epochs.** 104 paced / free pairs from 27 participants, balanced (Δ depth +0.015 [−0.003, 0.032]). Matched paced − free:
+  - PIns −0.092 [−0.160, −0.023], Holm p .032;
+  - SM −0.063 [−0.125, −0.002], Holm p .09;
+  - COper −0.056 [−0.153, 0.041], Holm p .24;
+  - cortical GM −0.069, p .015.
+
+**Reading (LOC-G's rule, as logged).**
+- **H1 is not explained by epoch-level breathing.** Paced < free survives depth and rate adjustment in all three H1 masks, with 30–40% removed (≤ 50%, so "not explained").
+- **Breathing still contributes.** Deeper epochs deactivate these regions more, as in the localizer, at a similar slope (−0.06 to −0.08 per log unit). Faster epochs are less deactivated; paced epochs are slower, so part of H1 tracks slow, deep breathing.
+- **The remaining two-thirds** is not explained by depth, rate or PetCO2.
+- **This contrasts with the localizer.** There, the same model removed most of Intero − Extero in the insula and dACC (LOC-G, LOC-I, LOC-K).
+- **Limits.**
+  - Paced and free epochs also differ in the visible pacer, which no breathing covariate addresses.
+  - Depth reliability is modest, so the adjustment may under-correct.
+  - The analysis uses the belt-usable subset (27 of 47 participants).
+
 # Localizer (OSF p5ztc, plan v1.0 at d29136b): summary
 
 Full results: `Analysis/LOCALIZER_RESULTS.md`. Deviations and every exploratory
@@ -695,6 +734,7 @@ the salience masks.
 
 - **Physiological correction.** RVT⊗RRF and PetCO2 keep 85–107% of each
   contrast's whole-brain effect (Intero 94% / 99%, C1 88% / 91%).
+- **Block-level breathing (exploratory LOC-G to LOC-K).** Per-volume correction does not settle it. Within runs, deeper-breathing blocks deactivate the salience masks more. At equal block depth and rate, Intero − Extero falls by 70–107% in the CAREN masks, in ours and in the Farb et al. (2023) data. A pooled residual of about half remains in cortical GM. Match < Intero survives depth, rate, heart rate, breathing regularity and PetCO2.
 - **The CSF regressor.** The CSF regressor is task-locked in the localizer as well. Dropping the tissue regressors has two effects:
   - **C1:** dz roughly halves. The tissue regressors mainly remove noise here, so the registered model is the more sensitive one for L1.
   - **Match contrasts:** they become much stronger (C5 whole-brain dz −0.30 → −0.61). The weak L2 result is partly due to the nuisance model.
@@ -725,6 +765,8 @@ Attending to the breath produces a robust, distributed cortical deactivation:
 - It is decodable across people.
 - It is shared with paced breath-matching.
 - It comes with reduced salience–DMN anticorrelation.
+
+Most of that deactivation in the salience masks tracks block breathing depth (LOC-G, LOC-I, LOC-K). Paced breathing in the breathing runs (H1) is different: it keeps about two-thirds of its deactivation at equal epoch depth and rate (E21).
 
 The localizer does not yield reliable participant-specific "interoceptive"
 regions. Neither its regions nor its multivariate pattern carries the awareness
