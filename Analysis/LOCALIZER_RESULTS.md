@@ -1825,6 +1825,53 @@ The unadjusted models (M0) give the same picture.
 - **Cortical GM keeps about half.** The residual is significant (−0.053, p .029), with BF01 0.33–0.47, mild evidence for a residual.
 - **Bottom line.** Breathing accounts for most of Intero − Extero in the salience masks. A cortex-wide residual of about half remains, and the data cannot settle whether it is attentional or unmodelled breathing.
 
+# Exploratory: interoceptive cortex, network coupling and fluctuation at equal breathing (LOC-L)
+
+*Logged and committed before any value was computed (`Preregistration/localizer_deviations.md`, 2026-12-01; c015d66, 5683a92). PI-directed test of the "quiet, connected" account (breath attention quiets and reconfigures the brain rather than amplifying interoceptive cortex) against attention-as-gain. Scripts: `Scripts/intero2023_loc_l.py`, `Scripts/intero2023_loc_l_mixed.R`. Tables: `Analysis/results/EXPLORATORY_LOC_L_{interocortex,coupling,fluctuation}.csv`. Block sets: LOC-G (ours, 35 participants, 338 blocks) and LOC-I (2023, base, active, ≥ 12 volumes; 22 participants, 525 blocks). Covariates are within-run-centred log depth and log rate; random effects `(1 | subject) + (1 | run)`; reference Extero.*
+
+## (1) Interoceptive cortex: Intero − Extero at equal breathing (PSC; pooled, 57 participants, 863 blocks)
+
+| Mask | P0 (unadjusted) | **P1 (depth + rate)** | 90% CI upper | Non-superiority vs +0.05, Holm | Positive effect, Holm | BF0+ | Ours M1 | 2023 M1 |
+|---|---|---|---|---|---|---|---|---|
+| PIns | −0.149 | **−0.058** [−0.115, −0.001], p .046 | −0.010 | .0002 | 1.0 | 10.3 | −0.043 (p .22) | −0.072 (p .10) |
+| COper | −0.161 | **−0.065** [−0.125, −0.004], p .038 | −0.013 | .0002 | 1.0 | 10.0 | −0.030 (p .48) | −0.096 (p .032) |
+| SM | −0.125 | **−0.062** [−0.103, −0.020], p .004 | −0.027 | < .0001 | 1.0 | 19.2 | −0.026 (p .37) | −0.094 (p .002) |
+
+- At equal block depth and rate, attending to the breath does **not** raise the response of posterior insula, central operculum or somatomotor cortex. The residual is below the +0.05 bound in all three masks, and it is *negative*: about 40–50% of the unadjusted deactivation remains.
+- BF0+ of 10–19 is strong evidence against a positive (gain-like) effect of the size of the salience deactivation.
+- No heterogeneity between data sets (P1h p .11–.63). Each data set alone points the same way; the 2023 residual is larger and significant in COper and SM.
+- Match − Extero in P1 is also negative in all three masks (−0.07 to −0.11, p ≤ .002); Match − Intero is n.s.
+
+## (2) Block-level network coupling at equal breathing (Fisher z; `background` = task-evoked responses removed)
+
+Usable blocks after FD censoring (≥ 10 volumes): ours 328 of 338, 2023 486 of 525.
+
+| Pair, measure | Ours M1 Intero − Extero | 2023 M1 Intero − Extero |
+|---|---|---|
+| **SAL–DMN, z (primary)** | **+0.257** [0.101, 0.413], p .001 (FDR .013) | **+0.192** [0.034, 0.350], p .017 (FDR .058) |
+| SAL–DMN, z_gs (GS rule) | +0.262, p .004 (FDR .036) | +0.165 [−0.006, 0.336], **p .059** |
+| ECN–DMN, z | +0.243, p .003 (FDR .015) | +0.263, p .001 (FDR .008) |
+| ECN–DMN, z_gs | +0.245, p .009 (FDR .043) | +0.243, p .006 (FDR .057) |
+| Mean of 10 pairs, z | +0.073, p .16 | +0.125, p .013 |
+| Mean of 10 pairs, z_gs | +0.006, p .87 | +0.118, p .003 |
+
+- **Intero raises DMN coupling at equal breathing in both data sets.** Holding depth and rate fixed hardly changes the estimates (M0 → M1: ours +0.253 → +0.257, 2023 +0.173 → +0.192).
+- **By the logged rule the primary test is not fully met.** SAL–DMN is significant in both data sets in `z`, but with the global signal partialled the 2023 estimate is p .059. ECN–DMN (secondary) passes the global-signal rule in both data sets at uncorrected p < .01.
+- **No depth-driven coupling.** Within Extero, deeper blocks are not more coupled: the depth slope is negative or zero for SAL–DMN and the 10-pair mean in both data sets (all p > .08). One exception, in ours: within Match, deeper blocks are more coupled (10-pair mean z interaction +0.39, p .0002; not with the GS partialled, not in 2023).
+- Match − Intero SAL–DMN (C2's C5) is negative in ours (−0.19, p .007) but not in 2023 (−0.04, p .53).
+- The ours primary fit is singular (a variance component at 0); estimates are reported as fitted.
+
+## (3) Within-block fluctuation (log SD of each network signal; M1 Intero − Extero)
+
+- **No network is quieter in Intero, in either data set.** `background`: ours SAL +0.079, SMN +0.096, ECN −0.004, DMN −0.070, VIS +0.092 (FDR ≥ .13); 2023 −0.016 to +0.089 (FDR ≥ .29). `total`: ours SAL +0.117 (FDR .053); 2023 ECN +0.172 (FDR .004), DMN +0.116 (FDR .056).
+- Where any difference appears, Intero fluctuates *more*, not less. The "quieter" claim does not hold for signal variability.
+
+## Reading (by the rule fixed in the log)
+
+- **(1) is met:** the residual is bounded below +0.05 in all three masks and there is no positive effect. Attention-as-gain is not supported in interoceptive cortex at this resolution.
+- **(2) is met in `z` but misses the global-signal criterion in 2023 by p .059.** By the logged rule, (2) does not count as replicated, so the overall verdict is **inconclusive**, not "supported". The weight of evidence nonetheless favours the account: coupling rises with breath attention, is not driven by breathing depth, and replicates in `z` in both data sets; ECN–DMN meets every criterion at uncorrected p.
+- **(3) is not met:** "quieter" describes the mean BOLD level (deactivation), not signal variability.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**
@@ -1835,7 +1882,9 @@ The unadjusted models (M0) give the same picture.
 - **Paced matching adds a non-respiratory component.** Match deactivates more than Intero and Extero at equal depth, rate, heart rate, breathing regularity and PetCO2 (LOC-G, LOC-J). The conjunction holds in all three salience masks in ours, but only in the right anterior insula in the 2023 data (LOC-K). It looks more like the demands of visually guided breath control than like breath attention as such.
 - **Breath attention shifts the deactivation leftward.** Match − Intero is right-lateralised in both data sets, but this comes from Intero: Intero − Extero has the opposite asymmetry, and Match − Extero has none (LOC-K).
 - **Paced breathing in the breathing runs is less respiratory.** H1 (paced < free) keeps about two-thirds of its deactivation at equal epoch depth and rate (E21, 27 participants), against the localizer's 0–30% in the salience masks.
-- **DMN coupling.** At the network level, breath attention comes with the DMN being less anticorrelated with the salience network (C2).
+- **No gain in interoceptive cortex.** At equal block depth and rate, Intero − Extero in posterior insula, central operculum and somatomotor cortex is bounded below +0.05 PSC and is still negative (pooled −0.06, p ≤ .046; BF0+ 10–19 against a positive effect; LOC-L). Attending to the breath does not amplify these regions.
+- **DMN coupling, at equal breathing.** At the network level, breath attention comes with the DMN being less anticorrelated with the salience network (C2). Block by block, this coupling survives depth and rate in both data sets (SAL–DMN +0.26 and +0.19; ECN–DMN +0.24 and +0.26), and deeper breathing does not raise it within Extero. The 2023 SAL–DMN estimate misses the logged global-signal criterion (p .059), so the logged verdict is inconclusive (LOC-L).
+- **Not quieter in variability.** No network fluctuates less in Intero; where any difference appears, Intero fluctuates more (LOC-L).
 
 **What it does not show.**
 - **No reliable participant-specific region.** It does not identify a reliable participant-specific "interoceptive attention" region: the top C1 voxels do not replicate across runs (L4).

@@ -750,6 +750,7 @@ the salience masks.
   - Tracking accuracy and adherence relate to no brain measure after FDR. Adherence does not moderate H1.
 - **Connectivity (C2).**
   - Under Intero − Extero, salience–DMN coupling is less anticorrelated (network FC dz +0.69; background FC +0.48). This survives partialling out the global signal.
+  - Block by block, this coupling survives breathing depth and rate in ours and in the 2023 data (exploratory LOC-L: SAL–DMN +0.26 and +0.19 z). The 2023 estimate misses the logged global-signal criterion (p .059), so the logged verdict is inconclusive; ECN–DMN passes it in both data sets.
   - The salience–somatomotor change is a global-signal effect.
   - In the breathing runs, left–right anterior insula coupling is lower under pacing (q .022).
 - **Pattern analyses (C3).**
@@ -766,7 +767,7 @@ Attending to the breath produces a robust, distributed cortical deactivation:
 - It is shared with paced breath-matching.
 - It comes with reduced salience–DMN anticorrelation.
 
-Most of that deactivation in the salience masks tracks block breathing depth (LOC-G, LOC-I, LOC-K). Paced breathing in the breathing runs (H1) is different: it keeps about two-thirds of its deactivation at equal epoch depth and rate (E21).
+Most of that deactivation in the salience masks tracks block breathing depth (LOC-G, LOC-I, LOC-K). In interoceptive cortex (posterior insula, central operculum, somatomotor), the residual at equal breathing is bounded below any gain-like increase and is still negative (LOC-L). No network fluctuates less under Intero. Paced breathing in the breathing runs (H1) is different: it keeps about two-thirds of its deactivation at equal epoch depth and rate (E21).
 
 The localizer does not yield reliable participant-specific "interoceptive"
 regions. Neither its regions nor its multivariate pattern carries the awareness
