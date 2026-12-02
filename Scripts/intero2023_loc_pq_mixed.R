@@ -64,13 +64,14 @@ mk <- function(phys) {
 }
 SETS <- list(S0 = mk(G), S1 = mk(dplyr::bind_rows(G, P1q)), S2 = mk(S2q))
 res <- list()
-for (nm in names(SETS)) for (roi in ROIS) {
+for (nm in names(SETS)) for (this_roi in ROIS) {
+  roi <- this_roi; is_ic <- this_roi %in% IC
   d <- SETS[[nm]] |> dplyr::mutate(y = .data[[roi]])
   e0 <- cont(fitm("dataset + condition", d)); e1 <- cont(fitm("dataset + condition + dataset:c_logdepth + dataset:c_lograte", d))
   no <- d |> dplyr::filter(dataset == "ours")
   res[[length(res) + 1]] <- dplyr::bind_rows(e0 |> dplyr::mutate(model = "P0"), e1 |> dplyr::mutate(model = "P1")) |>
-    dplyr::mutate(set = nm, roi = roi, share_removed = c(NA, 1 - e1$estimate / e0$estimate),
-                  nonsup_holds = if (roi %in% IC) c(NA, e1$ci90_hi < DELTA) else NA,
+    dplyr::mutate(set = nm, roi = this_roi, share_removed = c(NA, 1 - e1$estimate / e0$estimate),
+                  nonsup_holds = if (is_ic) c(NA, e1$ci90_hi < DELTA) else NA,
                   n_participants = dplyr::n_distinct(d$subject), n_participants_ours = dplyr::n_distinct(no$subject),
                   n_blocks_ours = nrow(no), n_extero_ours = sum(no$condition == "extero"), .before = 1)
 }

@@ -1,0 +1,16 @@
+item,n,value
+Intero-set runs not in LOC-G,30.0,
+PMU .resp files,168.0,
+candidate runs matched to one .resp log,30.0,
+passed coverage / saturation / breath gates,20.0,
+runs kept (polarity resolved),19.0,
+participants in kept PMU runs,13.0,
+new participants (not in LOC-G),10.0,
+PMU blocks with depth and rate (>= 2 breaths),105.0,
+"S2 blocks (all compliant, detection-free measures)",482.0,
+S2 Extero blocks,162.0,
+within-block split-half blocks (>= 4 breaths),296.0,
+split_half_r_logmean,,0.7233552238565303
+reliability_logmean,,0.8394731554389622
+split_half_r_logmedian,,0.6884487452289885
+reliability_logmedian,,0.815480774497091
