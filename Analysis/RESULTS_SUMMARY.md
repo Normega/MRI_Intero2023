@@ -709,6 +709,25 @@ Logged before any model was fitted (`Preregistration/deviations.md`, E22; 3edf3a
 - **No convergence with localizer interval tracking** (LOC-N): ρ .08 [−.47, .60], n 18. Because E22 failed its reliability gate, this is uninterpretable as a trait correlation.
 - **Reading.** The free-epoch judgement carries breath evidence at group level, but these data cannot give a per-person marker of breath awareness. See `Analysis/LOCALIZER_RESULTS.md`, LOC-N.
 
+### Exploratory E23: does the MAIA × paced − free effect (H6) survive epoch-level breathing? (2026-12-01)
+
+Logged before any value was computed (`Preregistration/deviations.md`, E23; db9a5b2). The two-stage check was logged post hoc, after the main tables and before it was computed. Scripts `Scripts/intero2023_explore_e23{.py,_mixed.R,_twostage.R}`; tables `Analysis/results/EXPLORATORY_E23_{physio,models,twostage}.csv`. E21's epoch set: 27 participants, 528 epochs, all with MAIA.
+
+**(a) Do high-MAIA participants breathe differently under pacing?** No. MAIA is unrelated to the paced − free difference in epoch depth (ρ −.06 [−.47, .38], p .77) and in rate (ρ .07, p .71). MAIA also does not change the within-run depth slope (M1x, sphere: +0.006, p .78).
+
+**(b) Brain** (type(paced) × MAIA, PSC per MAIA point; positive = less paced deactivation with higher MAIA):
+
+| Model | IEAT ACC sphere | CAREN dACC |
+|---|---|---|
+| Mixed M0 (no breathing covariates) | +0.070 [0.018, 0.122], p .009 | +0.050, p .023 |
+| **Mixed M1 (+ epoch depth and rate; primary)** | **+0.061 [0.010, 0.113], p .021** (12% removed) | +0.041, p .057 |
+| Two-stage, no breathing covariates (post hoc check) | +0.070 (SE 0.037), p .075; ρ .28 | |
+| Two-stage, + depth and rate (post hoc check) | +0.034 (SE 0.042), p .42; ρ .14 | |
+
+- Secondary masks in M1 (BH over 7): dACC +0.041 (q .40); anterior insulae +0.026 / +0.028; PIns, COper, SM and cortical GM ≈ 0 (all q ≥ .40). In this subset the effect is ACC-centred rather than region-general.
+- **By the logged rule, H6 survives** (M0 and M1 both p < .05, 12% removed). But the primary fits ended at `(1 | subject)` with no random paced slope. In the two-stage check, which lets each participant's paced effect vary, H6 itself is only marginal in this subset (p .075), and with each participant's own depth and rate slopes the estimate halves (p .42).
+- **Reading.** By the logged post hoc wording rule, E23 is **consistent with, but does not robustly show, survival** of the MAIA effect at equal breathing. The clearest result is physiological: high-MAIA participants do not breathe differently under pacing, so a breathing-depth route for H6 has no support. The evidence for the brain link itself stays as weak as H6 was (27 participants here).
+
 # Localizer (OSF p5ztc, plan v1.0 at d29136b): summary
 
 Full results: `Analysis/LOCALIZER_RESULTS.md`. Deviations and every exploratory
