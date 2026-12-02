@@ -1872,6 +1872,44 @@ Usable blocks after FD censoring (≥ 10 volumes): ours 328 of 338, 2023 486 of 
 - **(2) is met in `z` but misses the global-signal criterion in 2023 by p .059.** By the logged rule, (2) does not count as replicated, so the overall verdict is **inconclusive**, not "supported". The weight of evidence nonetheless favours the account: coupling rises with breath attention, is not driven by breathing depth, and replicates in `z` in both data sets; ECN–DMN meets every criterion at uncorrected p.
 - **(3) is not met:** "quieter" describes the mean BOLD level (deactivation), not signal variability.
 
+# Exploratory: a deactivated but more dynamic state? Block-level dynamics and breath tracking (LOC-M)
+
+*Logged and committed before any value was computed (`Preregistration/localizer_deviations.md`, 2026-12-01; 88c8c7c, 59d0e93). Scripts: `Scripts/intero2023_loc_m.py`, `Scripts/intero2023_loc_m_mixed.R`. Tables: `Analysis/results/EXPLORATORY_LOC_M_{dynamics,tracking}.csv`. 394 Schaefer-400 parcels; C2 denoising; each block is the first 12 FD-passing volumes of LOC-L's window. Blocks kept: ours 324 of 338, 2023 449 of 525. Models as LOC-L; M1 = condition + depth + rate (primary), M2 = M1 + block FD.*
+
+## (a) Dynamics by condition (`background`, M1, Intero − Extero; block-level SD of each measure in brackets)
+
+| Measure | Ours | 2023 |
+|---|---|---|
+| BOLD variability (mean log SD) [0.25 / 0.21] | +0.011 [−0.030, 0.052], Holm 1.0 | +0.015 [−0.030, 0.059], Holm 1.0 |
+| Lempel-Ziv complexity [0.083 / 0.075] | −0.014 [−0.035, 0.007], Holm .77 | −0.008 [−0.028, 0.013], Holm 1.0 |
+| Eigenspectrum entropy [0.070 / 0.067] | −0.012 [−0.030, 0.007], Holm .77 | −0.002 [−0.020, 0.015], Holm 1.0 |
+| State-change rate [0.035 / 0.043] | +0.006 [−0.004, 0.015], Holm .77 | +0.002 [−0.010, 0.014], Holm 1.0 |
+
+- **At equal breathing, Intero is neither more nor less dynamic than Extero** on any of the four measures, in either data set; M2 (adding FD) changes nothing.
+- The confidence limits rule out a "more dynamic" effect larger than about 0.1 block-SD for complexity and entropy in ours (0.2 in 2023). For variability and state change the limits are wider (0.2–0.4 block-SD).
+- *Without the breathing adjustment, and with evoked responses left in* (`total`, M0), Intero is *less* complex and lower-dimensional (LZ complexity −0.020 and −0.031; eigenspectrum entropy −0.026 and −0.017; participation ratio −0.19 and −0.16; p ≤ .06) and *more* variable (2023 +0.073, p .0001). That is a more coherent, larger-amplitude signal, as expected from deeper breathing; most of it goes once depth and rate are held fixed.
+- Match − Intero: no consistent difference across data sets.
+
+**LOC-L length check (fixed 12-volume windows).** SAL–DMN Intero − Extero holds in ours (`z` +0.227, p .012; `z_gs` +0.242, p .020), where Intero blocks are shorter. It weakens in 2023 (`z` +0.165, p .076; `z_gs` +0.123, p .23). There, all blocks were already 30 s, so the drop reflects fewer volumes and blocks rather than a length bias. Network SD at 12 volumes: Intero > Extero in ours SAL (+0.11, p .033) and SMN (+0.12, p .023); nothing in 2023. As in LOC-L, nothing is quieter.
+
+## (b) Block-level breath tracking (ours, 121 Intero blocks, 35 participants; slope per within-person SD, PLV units; outcome SD 0.15)
+
+| Predictor (within-person) | Raw block PLV | Chance-corrected PLV (sensitivity) |
+|---|---|---|
+| **Cortical GM beta (P1)** | +0.016 [−0.005, 0.037], Holm .26 | +0.004, p .83 |
+| **SAL–DMN coupling (P2)** | −0.010 [−0.031, 0.011], Holm .35 | +0.044 [0.009, 0.078], Holm .029 |
+| State-change rate (secondary) | −0.029 [−0.050, −0.008], p .008, FDR .083 | −0.020, p .26 |
+| Other secondary (6 mask betas, 3 dynamics) | all p ≥ .19 | all p ≥ .19 |
+
+- **No primary predictor relates to tracking accuracy.** More deactivated blocks do not track better (the point estimate is in the opposite direction), and more coupled blocks do not track better on the raw PLV.
+- The chance-corrected SAL–DMN slope passes Holm, but the raw-PLV estimate has the opposite sign. Several of the chance-corrected fits are singular. This is inconsistent and is not read as support.
+- As logged, about 3.5 blocks per participant makes this test weak; a null here means "not detected".
+
+## Reading (by the rule fixed in the log)
+
+- **"Deactivated but more dynamic" is not supported.** No measure shows Intero > Extero in either data set. The neutral reading is "deactivated, more DMN-coupled, and otherwise equally dynamic": the unadjusted signal is if anything more coherent, which tracks breathing.
+- **Tracking:** no within-person link between block deactivation, coupling or dynamics and how well that block was tracked.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**
@@ -1884,14 +1922,15 @@ Usable blocks after FD censoring (≥ 10 volumes): ours 328 of 338, 2023 486 of 
 - **Paced breathing in the breathing runs is less respiratory.** H1 (paced < free) keeps about two-thirds of its deactivation at equal epoch depth and rate (E21, 27 participants), against the localizer's 0–30% in the salience masks.
 - **No gain in interoceptive cortex.** At equal block depth and rate, Intero − Extero in posterior insula, central operculum and somatomotor cortex is bounded below +0.05 PSC and is still negative (pooled −0.06, p ≤ .046; BF0+ 10–19 against a positive effect; LOC-L). Attending to the breath does not amplify these regions.
 - **DMN coupling, at equal breathing.** At the network level, breath attention comes with the DMN being less anticorrelated with the salience network (C2). Block by block, this coupling survives depth and rate in both data sets (SAL–DMN +0.26 and +0.19; ECN–DMN +0.24 and +0.26), and deeper breathing does not raise it within Extero. The 2023 SAL–DMN estimate misses the logged global-signal criterion (p .059), so the logged verdict is inconclusive (LOC-L).
-- **Not quieter in variability.** No network fluctuates less in Intero; where any difference appears, Intero fluctuates more (LOC-L).
+- **Not quieter, and not more dynamic.** No network fluctuates less in Intero; where any difference appears, Intero fluctuates more (LOC-L). At equal breathing, cortex-wide variability, Lempel-Ziv complexity, eigenspectrum entropy and state-change rate do not differ between Intero and Extero in either data set (LOC-M). Unadjusted, the Intero signal is more coherent (lower complexity and dimensionality), which tracks breathing.
+- **The SAL–DMN coupling replication is fragile.** With fixed 12-volume windows it holds in ours (+0.23, p .012) but not in 2023 (+0.17, p .076) (LOC-M).
 
 **What it does not show.**
 - **No reliable participant-specific region.** It does not identify a reliable participant-specific "interoceptive attention" region: the top C1 voxels do not replicate across runs (L4).
 - **No awareness signal.** It gives no evidence that this pattern carries awareness of breathing changes:
   - T1 and T2 were null in the fROIs;
   - T4 was null at the level of single epochs, for outcome and confidence alike, with a reliable participant-level index but a noisy epoch-level one;
-  - tracking accuracy is unrelated to any brain measure.
+  - tracking accuracy is unrelated to any brain measure, between participants and, at block level, within them (LOC-M).
 - **No IEAT replication or spatial gradient.** It does not replicate the IEAT MAIA effect (L3), and C1 has no posterior → anterior insula gradient.
 - **No neural respiratory-phase responses.** Respiratory-phase-locked signals behave like breathing-depth artefact, not like attention-dependent responses.
 - **Attention is not isolated.** The contrasts cannot fully separate attention from breathing depth, agency and press predictability (plan §11). The deactivation is the localizer's most robust neural correlate of attending to the breath, and its role in breath *awareness* remains untested by any positive result here.

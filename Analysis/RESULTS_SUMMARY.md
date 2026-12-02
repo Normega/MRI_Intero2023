@@ -767,7 +767,7 @@ Attending to the breath produces a robust, distributed cortical deactivation:
 - It is shared with paced breath-matching.
 - It comes with reduced salience–DMN anticorrelation.
 
-Most of that deactivation in the salience masks tracks block breathing depth (LOC-G, LOC-I, LOC-K). In interoceptive cortex (posterior insula, central operculum, somatomotor), the residual at equal breathing is bounded below any gain-like increase and is still negative (LOC-L). No network fluctuates less under Intero. Paced breathing in the breathing runs (H1) is different: it keeps about two-thirds of its deactivation at equal epoch depth and rate (E21).
+Most of that deactivation in the salience masks tracks block breathing depth (LOC-G, LOC-I, LOC-K). In interoceptive cortex (posterior insula, central operculum, somatomotor), the residual at equal breathing is bounded below any gain-like increase and is still negative (LOC-L). No network fluctuates less under Intero, and at equal breathing Intero is no more dynamic than Extero (variability, Lempel-Ziv complexity, eigenspectrum entropy, state change; LOC-M). Block-level tracking accuracy is unrelated to deactivation or coupling (LOC-M). Paced breathing in the breathing runs (H1) is different: it keeps about two-thirds of its deactivation at equal epoch depth and rate (E21).
 
 The localizer does not yield reliable participant-specific "interoceptive"
 regions. Neither its regions nor its multivariate pattern carries the awareness
