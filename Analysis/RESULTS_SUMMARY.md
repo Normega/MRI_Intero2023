@@ -699,6 +699,16 @@ Logged before any epoch beta was computed (`Preregistration/deviations.md`, E21,
   - Depth reliability is modest, so the adjustment may under-correct.
   - The analysis uses the belt-usable subset (27 of 47 participants).
 
+### Exploratory E22: individual free-epoch breath-change sensitivity (behaviour only, 2026-12-01)
+
+Logged before any model was fitted (`Preregistration/deviations.md`, E22; 3edf3a6). Script `Scripts/intero2023_explore_e22.R`; table `Analysis/results/EXPLORATORY_E22_models.csv`. E14's free-epoch sample (371 epochs, 36 participants).
+
+- With the pacer endpoint as covariate, the free report follows the measured paced → free transition (0.92, p .010).
+- **Participants differ in this slope** (random-slope SD 1.30; likelihood-ratio χ² 10.6, p .002), and the same holds for directional reports only (slope 1.76, p .021; SD 2.15, p .017).
+- **The participant index is unreliable:** odd/even split-half .30 (25 participants), below the logged .60. It relates to neither mean paced confidence (ρ .23) nor `adhere_r` (ρ −.03).
+- **No convergence with localizer interval tracking** (LOC-N): ρ .08 [−.47, .60], n 18. Because E22 failed its reliability gate, this is uninterpretable as a trait correlation.
+- **Reading.** The free-epoch judgement carries breath evidence at group level, but these data cannot give a per-person marker of breath awareness. See `Analysis/LOCALIZER_RESULTS.md`, LOC-N.
+
 # Localizer (OSF p5ztc, plan v1.0 at d29136b): summary
 
 Full results: `Analysis/LOCALIZER_RESULTS.md`. Deviations and every exploratory

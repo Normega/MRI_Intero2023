@@ -1,0 +1,8 @@
+test,n,rho,ci_lo,ci_hi,p_perm_one_sided,df,p_one_sided,p
+"rho(LOC-N slope_period, E22 index)",18,0.07739938080495357,-0.4718381037174786,0.5991649269311066,0.38206179382061795,,,
+"partial rho | adhere_r, Match PLV, Intero breathing period CV",18,0.14293718150803023,,,,13.0,0.3056602916776412,
+"rho(E22 index, intero_tracking_plv)",18,0.08565531475748193,,,,,,0.7354104124232368
+"rho(E22 index, breathingrun_adhere_r)",18,0.3168214654282766,,,,,,0.20020499436454783
+"rho(E22 index, match_breath_plv_to_circle)",18,-0.15995872033023736,,,,,,0.5260613631447345
+"rho(E22 index, virtual_pacer_null_plv)",18,0.04643962848297213,,,,,,0.8548139516870751
+"rho(E22 index, intero_breath_period_cv)",18,0.01547987616099071,,,,,,0.9513880221541827

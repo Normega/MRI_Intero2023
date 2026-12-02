@@ -1910,6 +1910,53 @@ Usable blocks after FD censoring (≥ 10 volumes): ours 328 of 338, 2023 486 of 
 - **"Deactivated but more dynamic" is not supported.** No measure shows Intero > Extero in either data set. The neutral reading is "deactivated, more DMN-coupled, and otherwise equally dynamic": the unadjusted signal is if anything more coherent, which tracks breathing.
 - **Tracking:** no within-person link between block deactivation, coupling or dynamics and how well that block was tracked.
 
+# Exploratory: behavioural markers of breath tracking (LOC-N, with E22)
+
+*Behaviour only. Logged and committed before any value was computed (`Preregistration/localizer_deviations.md` LOC-N, `Preregistration/deviations.md` E22; 3edf3a6). Scripts: `Scripts/intero2023_loc_n.py`, `Scripts/intero2023_explore_e22.R`. Tables: `Analysis/results/EXPLORATORY_LOC_N_{tracking,relations,crosstask}.csv`, `EXPLORATORY_E22_models.csv`.*
+
+## Breath-by-breath interval tracking (localizer Intero)
+
+Do presses follow the breath-to-breath variation in each person's breathing, rather than a steady rhythm? Each press cycle (inhale press → exhale press → next inhale press) is paired to the belt breath it marks. The index is the slope of press duration on belt duration, both centred within block: 0 means a metronome, 1 perfect tracking.
+
+- **Yield:** 134 compliant Intero blocks with usable belt and polarity contain 764 belt breaths and 646 complete press cycles. 427 pairs pass the logged rules (median 3 per block). **20 of 38 participants reach the logged minimum of 10 pairs** (median 18).
+
+| Test (20 participants) | Estimate | p |
+|---|---|---|
+| **Period slope vs 0 (primary)** | **0.20 [0.04, 0.36]**; median 0.14; mean r .27 | t .017; Wilcoxon .003 |
+| Exhale slope | 0.14 [0.03, 0.25] | .014 |
+| Inhale slope | 0.13 [−0.005, 0.26] | .058 |
+| Period slope adjusting for the previous cycle (16 participants) | 0.21 | .031 |
+| Participants individually above the permutation null (p < .05) | 6 / 20 | |
+| Split-half, odd vs even pairs (Spearman–Brown) | .85 | |
+| Run 1 vs run 2, ICC(3,1) (17 participants) | −.15 | |
+
+- **At group level, presses follow breath-to-breath variation in period.** This is evidence of tracking the breath itself, beyond rhythmic pressing at the mean rate. It survives adjusting for the previous cycle, although that cannot settle whether breathing followed the tapping.
+- **It is not a stable individual trait.** The logged split-half gate passes (.85), but the odd and even pairs come from the same blocks and share each block's breathing. Run-to-run agreement is nil (ICC −.15).
+- Relations (Spearman, n 19–20): Match PLV ρ .45 (p .044, uncorrected); tracking PLV .30, pair score .13, press-interval CV .31, breathing period CV −.33, press lead −.24, null PLV .23, `adhere_r` .18 (all p ≥ .15).
+
+## Free-epoch breath-change sensitivity (change-detection runs; E22)
+
+| Test | Estimate | p |
+|---|---|---|
+| R1 transition slope (with pacer endpoint; 371 epochs, 36 participants) | 0.92 (SE 0.36) | .010 |
+| **Gate: participant slope variance** (LRT R1 vs R0) | SD 1.30; χ² 10.6 (2 df) | **.002** |
+| Split-half reliability of the participant index (odd/even epochs, Spearman–Brown; 25 participants) | **.30** | |
+| Directional reports only (Faster vs Slower; 249 epochs, 35 participants) | slope 1.76; random-slope SD 2.15 | .021; .017 |
+| After No Change paced epochs (52 epochs, 34 participants) | 4.10 | .003, but over-parameterised (68 random effects for 52 epochs); not interpretable |
+| Index × mean paced confidence; × `adhere_r` | ρ .23 (36); ρ −.03 (33) | .17; .87 |
+
+- Participants differ detectably in how closely their free report follows the measured transition, but the participant index is unreliable (.30, below the logged .60).
+
+## Cross-task convergence
+
+- ρ(interval-tracking slope, E22 index) = **.08 [−.47, .60]**, n 18, one-sided permutation p .38. Partial ρ controlling for `adhere_r`, Match PLV and breathing period CV: .14 (p .31).
+- By the logged rule, E22 failed its reliability gate, so this correlation is **uninterpretable as a trait correlation**.
+
+## Reading
+
+- **Group-level behavioural validity is strengthened.** Two independent behaviours show that participants sense their breath: localizer presses follow breath-to-breath changes in period, and free-epoch reports follow the measured change from paced to free breathing. Neither depends on the visual pacer.
+- **No reliable individual-difference marker was found.** The interval-tracking index does not replicate across runs, and the free-epoch index has split-half reliability .30. With about 18 tracked breath pairs and 10 free judgements per person, these data cannot rank people, so no brain–behaviour test is justified. This is a design limit: a reliable trait would need many more breaths per person (for example, a longer tracking session outside the scanner).
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**
@@ -1931,6 +1978,7 @@ Usable blocks after FD censoring (≥ 10 volumes): ours 328 of 338, 2023 486 of 
   - T1 and T2 were null in the fROIs;
   - T4 was null at the level of single epochs, for outcome and confidence alike, with a reliable participant-level index but a noisy epoch-level one;
   - tracking accuracy is unrelated to any brain measure, between participants and, at block level, within them (LOC-M).
+- **No reliable individual behavioural marker.** At group level, presses follow breath-to-breath variation (interval-tracking slope 0.20, p .017) and free reports follow the measured breath change. But neither index is stable within a person: the interval slope's run-to-run ICC is −.15, and the free-epoch index has split-half reliability .30. The two indices do not converge (ρ .08, n 18) (LOC-N, E22).
 - **No IEAT replication or spatial gradient.** It does not replicate the IEAT MAIA effect (L3), and C1 has no posterior → anterior insula gradient.
 - **No neural respiratory-phase responses.** Respiratory-phase-locked signals behave like breathing-depth artefact, not like attention-dependent responses.
 - **Attention is not isolated.** The contrasts cannot fully separate attention from breathing depth, agency and press predictability (plan §11). The deactivation is the localizer's most robust neural correlate of attending to the breath, and its role in breath *awareness* remains untested by any positive result here.
