@@ -1957,6 +1957,20 @@ Do presses follow the breath-to-breath variation in each person's breathing, rat
 - **Group-level behavioural validity is strengthened.** Two independent behaviours show that participants sense their breath: localizer presses follow breath-to-breath changes in period, and free-epoch reports follow the measured change from paced to free breathing. Neither depends on the visual pacer.
 - **No reliable individual-difference marker was found.** The interval-tracking index does not replicate across runs, and the free-epoch index has split-half reliability .30. With about 18 tracked breath pairs and 10 free judgements per person, these data cannot rank people, so no brain–behaviour test is justified. This is a design limit: a reliable trait would need many more breaths per person (for example, a longer tracking session outside the scanner).
 
+# Exploratory: MAIA in the breathing-run pregenual ACC cluster (LOC-O)
+
+*Logged and committed before any value was computed (`Preregistration/localizer_deviations.md`, 2026-12-01; 9332786). Script `Scripts/intero2023_loc_o.py`; table `Analysis/results/EXPLORATORY_LOC_O_maia_pgacc.csv`. The region is the H6 whole-brain pregenual ACC cluster, defined from breathing-run data only. Each participant gets a leave-one-out version (E9a-LOO's rule; full-sample cluster 687 voxels as reported; no fold empty; folds 43–1,182 voxels, median 678).*
+
+| Localizer contrast | N | Group mean in cluster (PSC) | ρ with MAIA | p (permutation) | Pearson r | BF10 |
+|---|---|---|---|---|---|---|
+| **C1 Intero − Extero (primary)** | 46 | −0.26 (t −6.0) | **.10** | **.51** | .08 | **0.13** |
+| C4 Match − Extero | 52 | −0.23 (t −6.2) | −.09 | .53 (Holm .65) | −.20 | 0.29 |
+| C5 Match − Intero | 46 | +0.04 (t 1.1) | −.15 | .32 (Holm .65) | −.29 | 0.76 |
+
+- The full-sample cluster gives the same values (C1 ρ .10, p .50).
+- **The pregenual ACC deactivates strongly when attending to the breath** (and during Match), but **MAIA does not modulate that deactivation.** BF10 0.13 (BF01 about 7.6) is moderate evidence against a C1 link.
+- **Reading (logged rule):** all three contrasts are null, so the MAIA–pregenual ACC link is specific to the breathing-run pacing contrast (paced − free). It does not extend to attending to the breath or to pacer-guided breathing in the localizer.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**
@@ -1979,6 +1993,6 @@ Do presses follow the breath-to-breath variation in each person's breathing, rat
   - T4 was null at the level of single epochs, for outcome and confidence alike, with a reliable participant-level index but a noisy epoch-level one;
   - tracking accuracy is unrelated to any brain measure, between participants and, at block level, within them (LOC-M).
 - **No reliable individual behavioural marker.** At group level, presses follow breath-to-breath variation (interval-tracking slope 0.20, p .017) and free reports follow the measured breath change. But neither index is stable within a person: the interval slope's run-to-run ICC is −.15, and the free-epoch index has split-half reliability .30. The two indices do not converge (ρ .08, n 18) (LOC-N, E22).
-- **No IEAT replication or spatial gradient.** It does not replicate the IEAT MAIA effect (L3), and C1 has no posterior → anterior insula gradient.
+- **No IEAT replication or spatial gradient.** It does not replicate the IEAT MAIA effect (L3), and C1 has no posterior → anterior insula gradient. Nor does MAIA modulate localizer deactivation in the breathing runs' own MAIA cluster in pregenual ACC (LOC-O: ρ .10, BF10 0.13); the MAIA link is specific to paced − free in the breathing runs.
 - **No neural respiratory-phase responses.** Respiratory-phase-locked signals behave like breathing-depth artefact, not like attention-dependent responses.
 - **Attention is not isolated.** The contrasts cannot fully separate attention from breathing depth, agency and press predictability (plan §11). The deactivation is the localizer's most robust neural correlate of attending to the breath, and its role in breath *awareness* remains untested by any positive result here.

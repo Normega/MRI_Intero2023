@@ -727,6 +727,7 @@ Logged before any value was computed (`Preregistration/deviations.md`, E23; db9a
 - Secondary masks in M1 (BH over 7): dACC +0.041 (q .40); anterior insulae +0.026 / +0.028; PIns, COper, SM and cortical GM ≈ 0 (all q ≥ .40). In this subset the effect is ACC-centred rather than region-general.
 - **By the logged rule, H6 survives** (M0 and M1 both p < .05, 12% removed). But the primary fits ended at `(1 | subject)` with no random paced slope. In the two-stage check, which lets each participant's paced effect vary, H6 itself is only marginal in this subset (p .075), and with each participant's own depth and rate slopes the estimate halves (p .42).
 - **Reading.** By the logged post hoc wording rule, E23 is **consistent with, but does not robustly show, survival** of the MAIA effect at equal breathing. The clearest result is physiological: high-MAIA participants do not breathe differently under pacing, so a breathing-depth route for H6 has no support. The evidence for the brain link itself stays as weak as H6 was (27 participants here).
+- **Cross-task (localizer LOC-O).** In the leave-one-out H6 pregenual ACC cluster, MAIA does not relate to localizer Intero − Extero (ρ .10, p .51, BF10 0.13), Match − Extero or Match − Intero, although the region deactivates strongly in both Intero − Extero and Match − Extero. The MAIA link is specific to paced − free in these runs.
 
 # Localizer (OSF p5ztc, plan v1.0 at d29136b): summary
 
