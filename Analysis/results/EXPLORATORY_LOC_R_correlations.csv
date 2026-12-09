@@ -1,0 +1,73 @@
+table,roi,step_1,step_2,r,n,pair,measure
+masks,caren_AInsL,a: self - rest,b: sensory - rest/self,-0.20934025846815543,48,,
+masks,caren_AInsL,a: self - rest,"c: breath (intero, match) - extero",-0.22720344674798126,48,,
+masks,caren_AInsL,a: self - rest,d: intero - match,0.037278338854304496,48,,
+masks,caren_AInsL,b: sensory - rest/self,"c: breath (intero, match) - extero",0.12485363668917335,48,,
+masks,caren_AInsL,b: sensory - rest/self,d: intero - match,0.32245752319165993,48,,
+masks,caren_AInsL,"c: breath (intero, match) - extero",d: intero - match,0.12422318299992294,48,,
+masks,caren_AInsR,a: self - rest,b: sensory - rest/self,-0.16858452090429502,48,,
+masks,caren_AInsR,a: self - rest,"c: breath (intero, match) - extero",-0.039289411221714005,48,,
+masks,caren_AInsR,a: self - rest,d: intero - match,0.06955686527308155,48,,
+masks,caren_AInsR,b: sensory - rest/self,"c: breath (intero, match) - extero",0.17817318556062275,48,,
+masks,caren_AInsR,b: sensory - rest/self,d: intero - match,0.3153939289967287,48,,
+masks,caren_AInsR,"c: breath (intero, match) - extero",d: intero - match,0.23388240749575612,48,,
+masks,caren_COper,a: self - rest,b: sensory - rest/self,0.01674973580424362,48,,
+masks,caren_COper,a: self - rest,"c: breath (intero, match) - extero",-0.26789185504305596,48,,
+masks,caren_COper,a: self - rest,d: intero - match,0.31114284629725947,48,,
+masks,caren_COper,b: sensory - rest/self,"c: breath (intero, match) - extero",0.08789864186671631,48,,
+masks,caren_COper,b: sensory - rest/self,d: intero - match,0.20988981046378855,48,,
+masks,caren_COper,"c: breath (intero, match) - extero",d: intero - match,0.14977013491715668,48,,
+masks,caren_PIns,a: self - rest,b: sensory - rest/self,0.09945756089523325,48,,
+masks,caren_PIns,a: self - rest,"c: breath (intero, match) - extero",-0.2557140274697818,48,,
+masks,caren_PIns,a: self - rest,d: intero - match,0.2818576306334043,48,,
+masks,caren_PIns,b: sensory - rest/self,"c: breath (intero, match) - extero",0.11824456310365518,48,,
+masks,caren_PIns,b: sensory - rest/self,d: intero - match,0.31098590593247827,48,,
+masks,caren_PIns,"c: breath (intero, match) - extero",d: intero - match,0.05447589014711627,48,,
+masks,caren_SM,a: self - rest,b: sensory - rest/self,0.0651676453864269,48,,
+masks,caren_SM,a: self - rest,"c: breath (intero, match) - extero",-0.1264565066429317,48,,
+masks,caren_SM,a: self - rest,d: intero - match,0.09766232193774099,48,,
+masks,caren_SM,b: sensory - rest/self,"c: breath (intero, match) - extero",-0.018542557763269338,48,,
+masks,caren_SM,b: sensory - rest/self,d: intero - match,-0.03034148040857434,48,,
+masks,caren_SM,"c: breath (intero, match) - extero",d: intero - match,0.1619039034010859,48,,
+masks,caren_dACC,a: self - rest,b: sensory - rest/self,-0.03525151389177882,48,,
+masks,caren_dACC,a: self - rest,"c: breath (intero, match) - extero",-0.14776348264833564,48,,
+masks,caren_dACC,a: self - rest,d: intero - match,-0.09593516223871458,48,,
+masks,caren_dACC,b: sensory - rest/self,"c: breath (intero, match) - extero",0.14884885298068098,48,,
+masks,caren_dACC,b: sensory - rest/self,d: intero - match,0.4814887795193399,48,,
+masks,caren_dACC,"c: breath (intero, match) - extero",d: intero - match,0.23546791699976682,48,,
+masks,cortex_gm,a: self - rest,b: sensory - rest/self,0.042784636807839074,48,,
+masks,cortex_gm,a: self - rest,"c: breath (intero, match) - extero",-0.04980919411136877,48,,
+masks,cortex_gm,a: self - rest,d: intero - match,0.10464999734194755,48,,
+masks,cortex_gm,b: sensory - rest/self,"c: breath (intero, match) - extero",0.19016458050256357,48,,
+masks,cortex_gm,b: sensory - rest/self,d: intero - match,0.3013398205072054,48,,
+masks,cortex_gm,"c: breath (intero, match) - extero",d: intero - match,0.03683397999983054,48,,
+masks,ieat_ACCsphere,a: self - rest,b: sensory - rest/self,-0.012771260838299296,48,,
+masks,ieat_ACCsphere,a: self - rest,"c: breath (intero, match) - extero",-0.250004275174805,48,,
+masks,ieat_ACCsphere,a: self - rest,d: intero - match,-0.13383160310068534,48,,
+masks,ieat_ACCsphere,b: sensory - rest/self,"c: breath (intero, match) - extero",0.1395746375010294,48,,
+masks,ieat_ACCsphere,b: sensory - rest/self,d: intero - match,0.47222717699256306,48,,
+masks,ieat_ACCsphere,"c: breath (intero, match) - extero",d: intero - match,0.26095500742580374,48,,
+coupling,,a: self - rest,b: sensory - rest/self,-0.009179243740736125,53,ECN-DMN,z
+coupling,,a: self - rest,"c: breath (intero, match) - extero",-0.024066996730539345,53,ECN-DMN,z
+coupling,,a: self - rest,d: intero - match,-0.2323717618151415,53,ECN-DMN,z
+coupling,,b: sensory - rest/self,"c: breath (intero, match) - extero",0.05231548467598017,53,ECN-DMN,z
+coupling,,b: sensory - rest/self,d: intero - match,0.21228194029831615,53,ECN-DMN,z
+coupling,,"c: breath (intero, match) - extero",d: intero - match,0.26530934003662654,53,ECN-DMN,z
+coupling,,a: self - rest,b: sensory - rest/self,0.0625431593798892,53,ECN-DMN,z_gs
+coupling,,a: self - rest,"c: breath (intero, match) - extero",-0.15798810491216797,53,ECN-DMN,z_gs
+coupling,,a: self - rest,d: intero - match,0.005883708511815975,53,ECN-DMN,z_gs
+coupling,,b: sensory - rest/self,"c: breath (intero, match) - extero",0.14320502022696288,53,ECN-DMN,z_gs
+coupling,,b: sensory - rest/self,d: intero - match,0.0759812523219693,53,ECN-DMN,z_gs
+coupling,,"c: breath (intero, match) - extero",d: intero - match,-0.04184715999788715,53,ECN-DMN,z_gs
+coupling,,a: self - rest,b: sensory - rest/self,-0.059100120712391006,53,SAL-DMN,z
+coupling,,a: self - rest,"c: breath (intero, match) - extero",0.1583833439669946,53,SAL-DMN,z
+coupling,,a: self - rest,d: intero - match,-0.15421397984675528,53,SAL-DMN,z
+coupling,,b: sensory - rest/self,"c: breath (intero, match) - extero",-0.06705101179657603,53,SAL-DMN,z
+coupling,,b: sensory - rest/self,d: intero - match,-0.07758249555651055,53,SAL-DMN,z
+coupling,,"c: breath (intero, match) - extero",d: intero - match,0.34198485531183814,53,SAL-DMN,z
+coupling,,a: self - rest,b: sensory - rest/self,0.19513524924450454,53,SAL-DMN,z_gs
+coupling,,a: self - rest,"c: breath (intero, match) - extero",0.16128737623202372,53,SAL-DMN,z_gs
+coupling,,a: self - rest,d: intero - match,0.0752655104002435,53,SAL-DMN,z_gs
+coupling,,b: sensory - rest/self,"c: breath (intero, match) - extero",0.21034608861108153,53,SAL-DMN,z_gs
+coupling,,b: sensory - rest/self,d: intero - match,0.0639802985018938,53,SAL-DMN,z_gs
+coupling,,"c: breath (intero, match) - extero",d: intero - match,-0.09549592929820284,53,SAL-DMN,z_gs
