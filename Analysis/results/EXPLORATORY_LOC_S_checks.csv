@@ -1,0 +1,12 @@
+check,roi,n,value,max_abs_diff
+whole-mask LSA beta mask mean vs LOC-G block beta,caren_AInsL,338,0.9999999999999348,4.172325134277344e-07
+whole-mask LSA beta mask mean vs LOC-G block beta,caren_AInsR,338,0.999999999999929,5.364418029785156e-07
+whole-mask LSA beta mask mean vs LOC-G block beta,caren_dACC,338,0.9999999999998997,7.748603821911004e-07
+whole-mask LSA beta mask mean vs LOC-G block beta,cortex_gm,338,0.9999999999748436,1.1682510375976562e-05
+df of pooled slopes,,338,208.0,
+participants: intero_minus_extero_unadj,,31,,
+participants: intero_minus_extero_equal,,31,,
+participants: match_minus_extero_unadj,,31,,
+participants: match_minus_extero_equal,,31,,
+participants: match_minus_intero_unadj,,35,,
+participants: match_minus_intero_equal,,35,,
