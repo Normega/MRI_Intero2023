@@ -1,0 +1,2 @@
+contrast,pooled_diff,p_perm,n_a,n_b,participant_diff_mean,participant_ci_lo,participant_ci_hi,participant_n,participant_p_signflip
+paced_onset - free_onset,0.15459111574251377,0.0013998600139986002,356,347,0.08540254586042759,0.00894213466114166,0.1618629570597135,34,0.027997200279972004

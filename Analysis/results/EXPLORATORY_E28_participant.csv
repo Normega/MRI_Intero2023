@@ -1,0 +1,10 @@
+quantity,value
+participants,47
+paced epochs,623
+confidence bias mean,5.470002338087444
+confidence bias SD,0.7982790129720664
+type-2 aROC participants,44
+type-2 aROC mean,0.6359482580911152
+type-2 aROC SD,0.1644726148968986
+"rho(bias, aROC)",-0.10541180903186088
+"rho(bias, p_correct)",-0.12061033578987125

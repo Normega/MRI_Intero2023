@@ -1,0 +1,15 @@
+quantity,value
+runs,47.0
+runs_matched,45.0
+runs_usable,44.0
+participants_usable,26.0
+valid_span_median,0.9890754132231404
+hr_run_median,66.02475928473181
+paced_epochs,269.0
+epochs_scored,250.0
+epochs_usable,249.0
+participants_with_hrv,26.0
+epochs_with_rsa,249.0
+n_ibi_median,22.0
+rmssd_median_ms,48.28733443323798
+rsa_median_ms,103.33333333335304

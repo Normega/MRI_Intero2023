@@ -1,0 +1,16 @@
+check,n,r,max_abs_diff
+LOC-Y base caren_AInsL,338,0.9999999999999998,0.0
+LOC-Y base caren_AInsR,338,1.0,0.0
+LOC-Y base caren_dACC,338,1.0,0.0
+LOC-Y base cortex_gm,338,0.9999999999999998,0.0
+LOC-Y A2 caren_AInsL,338,1.0,0.0
+LOC-Y A2 caren_AInsR,338,1.0,0.0
+LOC-Y A2 caren_dACC,338,0.9999999999999999,0.0
+LOC-Y A2 cortex_gm,338,1.0,0.0
+LOC-Y A2pl caren_AInsL,338,1.0,0.0
+LOC-Y A2pl caren_AInsR,338,1.0,0.0
+LOC-Y A2pl caren_dACC,338,1.0,0.0
+LOC-Y A2pl cortex_gm,338,1.0,0.0
+LOC-L base caren_PIns,338,0.9999999999985322,6.061047315604473e-06
+LOC-L fc_ours base (all z / zgs / logsd),656,,0.0
+fc blocks per variant x analysis,328,,

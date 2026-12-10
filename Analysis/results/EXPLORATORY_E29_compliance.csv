@@ -1,0 +1,3 @@
+set,n_epochs,n_epochs_scored,n_participants,share60_median,share60_q25,share60_mean,epochs_fail60,participants_fail60,share20_median,epochs_fail20,participants_fail20,median_period_ratio,period_ratio_q25,period_ratio_q75
+"all paced epochs, usable-belt runs",411,382,34,1.0,1.0,0.9707741211667913,2,0,0.6666666666666666,70,4,0.94385653210878,0.8654193657764042,0.9876809977066079
+E21 paced epochs,269,269,27,1.0,1.0,0.9731633917507524,1,0,0.75,44,2,0.9515704781061295,0.8704144161728273,0.9942671072869906
