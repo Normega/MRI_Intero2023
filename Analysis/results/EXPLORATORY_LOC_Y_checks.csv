@@ -1,0 +1,20 @@
+check,roi,n,r,max_abs_diff
+epoch base vs E21 / E23 epoch betas,caren_PIns,528,1.0,0.0
+epoch base vs E21 / E23 epoch betas,caren_COper,528,1.0,0.0
+epoch base vs E21 / E23 epoch betas,caren_SM,528,1.0,0.0
+epoch base vs E21 / E23 epoch betas,cortex_gm,528,1.0,0.0
+epoch base vs E21 / E23 epoch betas,caren_AInsL,528,0.9999999999999998,0.0
+epoch base vs E21 / E23 epoch betas,caren_AInsR,528,1.0,0.0
+epoch base vs E21 / E23 epoch betas,caren_dACC,528,0.9999999999999998,0.0
+epoch base vs E21 / E23 epoch betas,ieat_ACCsphere,528,1.0,0.0
+localizer base vs LOC-G block_betas,caren_AInsL,338,0.9999999999972936,1.0788440704345703e-05
+localizer base vs LOC-G block_betas,caren_AInsR,338,0.9999999999999732,2.384185791015625e-07
+localizer base vs LOC-G block_betas,caren_dACC,338,0.9999999999953985,9.570270776679268e-06
+localizer base vs LOC-G block_betas,cortex_gm,338,0.9999999999999682,5.960464477539062e-07
+B6in (ROI-mean series) vs LOC-S betas re-aggregated (mean voxel beta),vent_core,338,0.996327841176202,0.07852406799793243
+B6in (ROI-mean series) vs LOC-S betas re-aggregated (mean voxel beta),vent_ring,338,0.9930437998418429,0.09567204117774963
+B6in (ROI-mean series) vs LOC-S betas re-aggregated (mean voxel beta),gm_prob,338,0.9841525442382543,0.2825636863708496
+blocks / participants / runs,,338,35.0,62.0
+blocks with a previous analysed block,,276,,
+epochs / participants (epoch arm),,528,27.0,
+paced epochs with a rating-window beta,,269,,

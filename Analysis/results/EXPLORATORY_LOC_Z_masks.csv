@@ -1,0 +1,4 @@
+mask,n_participants,min,median,max
+vent_core,35,140,311.0,517
+vent_ring,35,900,1620.0,2170
+gm_prob,35,1692,4556.0,8756
