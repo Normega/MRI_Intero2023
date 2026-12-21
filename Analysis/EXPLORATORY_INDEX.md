@@ -87,7 +87,7 @@ Localizer contrasts compare breath attention (Intero), visual tracking (Extero),
 | LOC-AC | Do the condition contrasts and network coupling survive delayed breathing? | Match − Intero survives in all three salience masks (87–96% kept; right anterior insula −0.152 → −0.143). Coupling, Intero − Extero, survives (salience–default +0.262 → +0.240 [+0.075, +0.404]). Gray-matter Intero − Extero does not: −0.063 [−0.121, −0.004] → +0.001 [−0.063, +0.066] | mixed | 35 |
 | LOC-AD | Is the belt's recorded direction correct (rise = inhale)? | Inhale shorter than exhale in every condition after sign correction (Rest 1.71 vs 2.45 s, 28/34 participants). CO2-implied sign agrees in 19/24 (supportive, not decisive) | descriptive | 34 / 40 / 24 |
 | LOC-AE | Do contrasts at equal breathing survive person-specific estimates? | Match − Intero does not hold: left anterior insula −0.050 [−0.165, 0.066]; right −0.097 [−0.208, 0.015]; dACC −0.043 [−0.140, 0.053]. Coupling: every CI includes 0. No gain in interoceptive cortex holds: BF0+ 10.5–12.6. With common breathing slopes Match − Intero holds in ours (LOC-AH) | mixed | 29–35 / 22 |
-| LOC-AF / E32 | Classifier analysis (not finished) | TO FILL | TO FILL | TO FILL |
+| LOC-AF / E32 | Is breath focus decodable at equal breathing, beyond breathing alone? | (Intero + Match) vs Extero: brain at equal breathing .651 [.606, .694], breathing alone .678; difference −.027 [−.080, .026]. Gate failed, so transfer and report tests were not run. Match vs Intero: .642 [.601, .686], breathing at chance (.484). Reliability: tracking .63, confidence .86, report sensitivity .59 (not kept) | mixed | 45 |
 | LOC-AG | Do the condition contrasts survive a depth slope that varies by person? | Match − Intero holds in ours: left anterior insula −0.105 [−0.165, −0.045], right −0.140, dACC −0.127; in the 2023 data, right −0.119. Slope variance detected in 4 of 22 sets. The logged interpretation of the LOC-AE discrepancy was wrong and is corrected in LOC-AH: it comes from person-specific breathing slopes | mixed | 35 / 22 |
 | LOC-AH | Do key results survive checks on overlap, equivalence, slopes, and priors? | Localizer arm of E33. Pooled depth slope with shared IDs: gray matter −0.033 [−0.058, −0.008]. Match − Intero with common slopes, ours: left anterior insula −0.132 [−0.198, −0.071], right −0.168, dACC −0.157; 2023 data, right only, −0.095 [−0.155, −0.033]. Adjustment removes 39–62% (ours) and 31–70% (2023) of Intero − Extero. Breathing vs task shares: equivalence not shown | mixed | 53 / 35 / 22 |
 
@@ -97,11 +97,10 @@ Localizer contrasts compare breath attention (Intero), visual tracking (Extero),
 |---|---|---|
 | positive | 5 | 2 |
 | null | 15 | 5 |
-| mixed | 12 | 27 |
+| mixed | 12 | 28 |
 | inconclusive | 2 | 1 |
 | descriptive | 1 | 5 |
 | withdrawn | 0 | 1 |
-| TO FILL | 0 | 1 |
 | Total rows | 35 | 42 |
 
 "Null" means a non-significant result, not an absent effect. "Mixed" means that parts of the analysis gave different answers. E33 and LOC-AH are the two arms of one analysis, so each appears in its own table.

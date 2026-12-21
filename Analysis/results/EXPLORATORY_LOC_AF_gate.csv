@@ -1,0 +1,25 @@
+axis,classifier,n_participants,n_blocks,balanced_accuracy,ci_lo,ci_hi,null_mean,p_perm,n_perm,gate_passed
+breath vs Extero,breathing only,45.0,443,0.6780374763281172,0.6222459709896502,0.7320196795315123,0.5004805990232234,0.0001999600079984003,5000.0,False
+breath vs Extero,"brain, unadjusted",45.0,443,0.6088657430479418,0.5721330951187314,0.6456557081312058,0.4985538921558856,0.0001999600079984003,5000.0,False
+breath vs Extero,"brain, equal breathing",45.0,443,0.6507400578092295,0.6061462450592885,0.6936582406506492,0.4988885627429483,0.0001999600079984003,5000.0,False
+breath vs Extero,"brain, unadjusted minus breathing only",45.0,443,-0.06917173328017534,-0.12683241178070487,-0.011643677435816048,,,,False
+breath vs Extero,"brain, equal breathing minus breathing only",45.0,443,-0.027297418518887673,-0.07973154883277127,0.02605656325602281,,,,False
+breath vs Extero,"breathing only: % correct, intero",,156,0.6474358974358975,,,,,,False
+breath vs Extero,"brain, unadjusted: % correct, intero",,156,0.75,,,,,,False
+breath vs Extero,"brain, equal breathing: % correct, intero",,156,0.8012820512820513,,,,,,False
+breath vs Extero,"breathing only: % correct, match",,160,0.75625,,,,,,False
+breath vs Extero,"brain, unadjusted: % correct, match",,160,0.75625,,,,,,False
+breath vs Extero,"brain, equal breathing: % correct, match",,160,0.825,,,,,,False
+breath vs Extero,"breathing only: % correct, extero",,127,0.6535433070866141,,,,,,False
+breath vs Extero,"brain, unadjusted: % correct, extero",,127,0.4645669291338583,,,,,,False
+breath vs Extero,"brain, equal breathing: % correct, extero",,127,0.4881889763779528,,,,,,False
+Intero vs Extero,breathing only,45.0,283,0.6625782354128811,0.5977983118039778,0.7267962268946833,0.5033709115687462,0.000999000999000999,1000.0,False
+Intero vs Extero,"brain, unadjusted",45.0,283,0.6657833636180093,0.6132105171484253,0.7198899228735287,0.5011168736119523,0.000999000999000999,1000.0,False
+Intero vs Extero,"brain, equal breathing",45.0,283,0.6985665253381789,0.6339865580378492,0.7603797984171058,0.5017863668483747,0.000999000999000999,1000.0,False
+Intero vs Extero,"brain, unadjusted minus breathing only",45.0,283,0.0032051282051281937,-0.07476027554144786,0.07944661895106214,,,,False
+Intero vs Extero,"brain, equal breathing minus breathing only",45.0,283,0.03598828992529779,-0.0294128727544704,0.10286195077096817,,,,False
+Match vs Intero,breathing only,45.0,316,0.4842948717948718,0.40957058670949986,0.5618161843262947,0.49904575320512823,0.6933066933066933,1000.0,False
+Match vs Intero,"brain, unadjusted",45.0,316,0.6387019230769231,0.596790926860732,0.682682649240234,0.49879967948717946,0.000999000999000999,1000.0,False
+Match vs Intero,"brain, equal breathing",45.0,316,0.6417467948717949,0.6007964440078353,0.6858003146219298,0.49940793269230765,0.000999000999000999,1000.0,False
+Match vs Intero,"brain, unadjusted minus breathing only",45.0,316,0.1544070512820513,0.07109234095601143,0.23556295161138968,,,,False
+Match vs Intero,"brain, equal breathing minus breathing only",45.0,316,0.15745192307692307,0.07324816094968259,0.23703429977635865,,,,False
