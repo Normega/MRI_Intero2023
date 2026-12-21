@@ -1,0 +1,32 @@
+quantity,bayes_factor,prior,prior_half,bf,bf_half,conclusion_changes
+"L1 mask mean, caren_AInsL",BF10 (JZS t),0.707,0.354,502.85671312211474,455.4195332603527,False
+"L1 mask mean, caren_AInsR",BF10 (JZS t),0.707,0.354,4.987406350725613,6.193336239333856,False
+"L1 mask mean, caren_dACC",BF10 (JZS t),0.707,0.354,67.93195553037972,69.0516856573535,False
+"L2 mask mean, caren_PIns",BF10 (JZS t),0.707,0.354,0.16149611817619158,0.29476012333494284,False
+"L2 mask mean, caren_COper",BF10 (JZS t),0.707,0.354,0.20704513615198808,0.36537706945020504,True
+"L2 mask mean, caren_SM",BF10 (JZS t),0.707,0.354,0.2343377835820055,0.40680739667086063,True
+"H3 mask mean, caren_AInsL",BF01 (JZS t),0.707,0.354,5.057004439401636,2.8515709871656933,True
+"H3 mask mean, caren_AInsR",BF01 (JZS t),0.707,0.354,2.1754625744309393,1.372220705639586,False
+"H3 mask mean, caren_dACC",BF01 (JZS t),0.707,0.354,5.810020025195461,3.212624156815956,False
+"H2 mask mean, caren_AInsL",BF01 (JZS t),0.707,0.354,2.5721433055730234,1.5908479894909744,False
+"H2 mask mean, caren_AInsR",BF01 (JZS t),0.707,0.354,1.97069463001743,1.2612195764695544,False
+"H2 mask mean, caren_dACC",BF01 (JZS t),0.707,0.354,5.457063692217185,3.045143290323957,False
+"no-gain bound (mixed), caren_PIns",BF0+ (half-normal),0.1,0.05,10.349157170564716,5.329290777952813,False
+"no-gain bound (mixed), caren_COper",BF0+ (half-normal),0.1,0.05,9.962529795745446,5.143370424491293,False
+"no-gain bound (mixed), caren_SM",BF0+ (half-normal),0.1,0.05,19.15780538732486,9.676105022710946,False
+"no-gain bound (two-stage), caren_COper",BF0+ (half-normal),0.1,0.05,11.205248809623825,5.769627793479469,False
+"no-gain bound (two-stage), caren_PIns",BF0+ (half-normal),0.1,0.05,10.526448746066848,5.436275471994117,False
+"no-gain bound (two-stage), caren_SM",BF0+ (half-normal),0.1,0.05,12.636583358543552,6.46898626822315,False
+arousal x depth (A1),BF01 (normal),0.3,0.15,2.6609042646680927,1.476144343899875,False
+arousal x depth (C1),BF01 (normal),0.3,0.15,3.654857837832608,1.9987870302168067,True
+MAIA Attention Regulation x confidence bias,BF10 (JZS correlation),1.0,0.5,0.15436748141978024,0.28538207621795786,False
+MAIA Emotional Awareness x confidence bias,BF10 (JZS correlation),1.0,0.5,0.8475480785483408,1.3609641585917407,False
+slower - faster ln RMSSD x insula (AInsL/AInsR mean),BF10 (JZS correlation),1.0,0.5,0.3096125758668808,0.5203938458882693,True
+slower - faster ln RMSSD x PIns,BF10 (JZS correlation),1.0,0.5,0.15375036425420208,0.28253051589449024,False
+slower - faster ln RMSSD x cortical GM,BF10 (JZS correlation),1.0,0.5,0.5203761383745235,0.8215617640564932,False
+slower - faster ln RSA x insula (AInsL/AInsR mean),BF10 (JZS correlation),1.0,0.5,0.16686988554974524,0.30336913101725793,False
+MAIA x C1 (H6 cluster),BF10 (JZS correlation),1.0,0.5,0.13085592028067708,0.24548954837943884,False
+MAIA x C4 (H6 cluster),BF10 (JZS correlation),1.0,0.5,0.29236139715670617,0.5153320676552627,True
+MAIA x C5 (H6 cluster),BF10 (JZS correlation),1.0,0.5,0.757298120974246,1.2267440765837014,False
+"H6: MAIA x Paced - Free, sphere mean (r 0.349, n 46)",BF10 (JZS correlation),1.0,0.5,1.8989131091565548,2.8698893722822145,False
+"H6: same, one-sided",BF+0 (posterior mass),1.0,0.5,3.7645438267631364,5.6894779797043515,False
