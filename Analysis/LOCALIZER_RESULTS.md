@@ -40,6 +40,8 @@ relations are stage C and have not been run.
 
 ## Verdicts
 
+**Terminology: "aware" and "unaware".** These are the registered labels. They sort paced change epochs by whether the report gave the correct direction. They do not measure awareness of the breath: participants reported a change on about 72% of change and no-change epochs alike (d′ about 0.07), and paced reports follow the visible pacer (E14). The paper calls them *pacer-change reports* (correct direction vs. not). The registered labels stay in this file, so that it matches the preregistration and the tables.
+
 | Test | N | Verdict | Key numbers |
 |---|---|---|---|
 | **L1** Intero − Extero ≠ 0, salience masks (two-sided, ×3) | 48 | **Supported, in all three masks; the direction is Intero < Extero** | AInsL: peak z −4.95 at (−34.5, 27.5, 3.5), p .0007, mask-mean dz −0.65, BF10 503. AInsR: z −4.99 at (39.5, 13.5, −10.5), p .0005, dz −0.40, BF10 5.0. dACC: z −5.30 at (−6.5, 13.5, 39.5), p .0001, dz −0.55, BF10 68. Permutation check p .0024 / .0009 / .0003. |
@@ -1820,7 +1822,7 @@ The unadjusted models (M0) give the same picture.
 - **Pooled adjusted Match − Intero:** −0.078, −0.129 and −0.082 in the three masks (p ≤ .004). Match − Extero is −0.11 to −0.12.
 
 **Reading.**
-- **CAREN masks.** The adjustment removes 70–107% of the pooled effect. The residual is not significant, but it cannot be shown to be smaller than half the unadjusted effect (TOST n.s.).
+- **CAREN masks.** The adjustment removes 70–107% of the pooled effect (point estimates; LOC-T later found no usable CI for the share in ours). The residual is not significant, but it cannot be shown to be smaller than half the unadjusted effect (TOST n.s.).
 - **The Bayes factors are anecdotal** (BF01 1.3–2.6). The pooled data cannot tell "no residual" from "a residual of about half".
 - **Cortical GM keeps about half.** The residual is significant (−0.053, p .029), with BF01 0.33–0.47, mild evidence for a residual.
 - **Bottom line.** Breathing accounts for most of Intero − Extero in the salience masks. A cortex-wide residual of about half remains, and the data cannot settle whether it is attentional or unmodelled breathing.
@@ -1969,7 +1971,7 @@ Do presses follow the breath-to-breath variation in each person's breathing, rat
 
 - The full-sample cluster gives the same values (C1 ρ .10, p .50).
 - **The pregenual ACC deactivates strongly when attending to the breath** (and during Match), but **MAIA does not modulate that deactivation.** BF10 0.13 (BF01 about 7.6) is moderate evidence against a C1 link.
-- **Reading (logged rule):** all three contrasts are null, so the MAIA–pregenual ACC link is specific to the breathing-run pacing contrast (paced − free). It does not extend to attending to the breath or to pacer-guided breathing in the localizer.
+- **Reading (logged rule):** all three contrasts are null, so by that rule the MAIA–pregenual ACC link was read as specific to the breathing-run pacing contrast (paced − free). The correlations were first compared directly in LOC-AH (Δρ .45 [.15, .72] in the cluster; weaker in the sphere). It does not extend to attending to the breath or to pacer-guided breathing in the localizer.
 
 # Exploratory: robustness of the block breathing model to depth measurement error and to excluded data (LOC-P, LOC-Q)
 
@@ -2022,14 +2024,37 @@ Pooled P1 Intero − Extero (PSC; share of P0 removed):
 - **"Mostly breathing" holds for the anterior insulae but only partly for dACC.** Once all blocks are included, dACC keeps a significant deactivation after breathing control, about half its unadjusted size.
 - The bound depends on reliability, and the paper should state the tipping point (about .35–.4) and the measured split-half value (.82).
 
+# Updates, December 2026: how the breathing results hold up (LOC-R to LOC-AH, E24 to E33)
+
+Details and logged rules: `Preregistration/localizer_deviations.md`. All of this is exploratory. Every exploratory analysis is listed in `Analysis/EXPLORATORY_INDEX.md`; no correction was applied across them.
+
+**"At equal breathing" is a statistical adjustment, not an experiment.** The conditions change breathing depth, so depth is partly a consequence of the task. Adjusting for it can remove task effects that act through breathing, and it can also introduce bias. A smaller contrast after adjustment shows overlap. It does not show that breathing caused the difference.
+
+| Result | One breathing slope for all (mixed model) | One slope, condition effects vary by person (LOC-AH) | Each person's own slopes (LOC-AE) |
+|---|---|---|---|
+| Paced − Free, 8 regions | holds | holds, −0.05 to −0.13 | holds, −0.06 to −0.12 |
+| No gain in interoceptive cortex (pooled) | holds, BF0+ 10–19 | not computed | holds, BF0+ 10.5–12.6 |
+| Match − Intero, salience masks, ours | holds | holds, −0.13 to −0.17 | not confirmed (imprecise) |
+| Match − Intero, 2023 | right anterior insula only | right anterior insula only | not confirmed |
+| Intero − Extero, ours | part removed; rest n.s. | part removed; rest n.s. | not reduced; significant in PIns and COper only |
+| Intero − Extero, 2023 | part removed; GM, COper, SM remain | part removed; dACC, GM, SM remain | not reduced |
+| Intero − Extero coupling | holds in ours; 3 of 4 in 2023 | not computed | similar size, CIs include 0 |
+
+- **How much breathing accounts for depends on the slopes.** With a common slope, breathing removes part of Intero − Extero, whether or not condition effects vary by person. With person-specific slopes it removes none. In ours the person-specific slopes are no more reliable than noise (about 6 residual df per person). In 2023 they are moderately reliable (.36–.65). A random depth slope was not detectable in most outcomes (LOC-AG). Both models are reported.
+- **Where deeper breathing goes with lower BOLD.** Pooled over data sets, with repeated participants resampled together, the slope holds in cortical GM (−0.033 [−0.058, −0.008]), PIns, COper and SM; AInsL is uncertain, and AInsR and dACC are not supported. **Within our own localizer the two-stage model finds no depth slope in any region** (LOC-X). The slope is consistent with, and not separable from, a delayed vascular response (LOC-Y).
+- **Independent samples.** 23 of the 27 breathing-run participants are also in our localizer set. The three data sets are therefore two samples, one of them with two tasks.
+- **Breathing and task shares of variance** are comparable in size (breathing 2–6%, task 1–6%), but equivalence is not shown: the logged factor-of-2 test passes in no region. The mean over the two samples lies within ±5 points of variance in 5 of 7 regions. The task share covers only the differences among Intero, Extero and Match.
+- **Heart rate and breathing variability.** Match − Intero in ours also holds with these added when condition effects vary by person (−0.12 to −0.16).
+- **Bayes factors** at half the prior scale: `EXPLORATORY_LOC_AH_bf.csv`. The no-gain bound keeps BF0+ 5.1–9.7. The nulls for the Match − Intero mask means in COper and SM, and for H3 in left anterior insula, fall to anecdotal.
+
 # Synthesis: what the localizer shows about attention to the breath
 
 **What it shows.**
 - **Whole-brain deactivation.** Directing attention to one's own breath, rather than to a visual pacer, produces a large, reproducible and mostly whole-brain *deactivation*. It is strongest in sensorimotor, insular and cingulate cortex. It replicates Farb et al. (2023) quantitatively: same topography (parcel r .66) at about half the effect size (LOC-H).
-- **Mostly breathing in the salience masks.** Per-volume respiratory regressors (RVT, PetCO2) leave the deactivation largely intact (L1; physio-corrected maps), but they do not test the block-level account. Within runs, deeper-breathing blocks deactivate more. At equal block depth and rate, Intero − Extero falls by 70–107% in the insula and dACC in both data sets (LOC-G, LOC-I; pooled LOC-K, no heterogeneity). With every block included, dACC keeps a significant residual (−0.066, p .034; 52% removed), so for dACC breathing explains only about half (LOC-Q). The pooled residual there is n.s., but not shown to be small (TOST n.s., BF01 1.3–2.6). About half survives in cortex as a whole (pooled −0.053, p .029).
+- **Breathing and condition overlap in the salience masks.** Per-volume respiratory regressors (RVT, PetCO2) leave the deactivation largely intact (L1; physio-corrected maps), but they do not test the block-level account. Within runs, deeper-breathing blocks deactivate more. At equal block depth and rate, Intero − Extero shrinks by 0.04 % signal change in the CAREN masks in ours (AInsL 0.041 [0.018, 0.065], AInsR 0.042 [0.019, 0.065], dACC 0.039 [0.012, 0.066]) and by 0.09–0.11 in the Farb et al. (2023) data (AInsL 0.094 [0.028, 0.146], AInsR 0.090 [0.020, 0.153], dACC 0.113 [0.030, 0.181]; LOC-T). The *share* removed has no usable CI in these masks in ours, because the unadjusted effect there is close to zero (LOC-G, LOC-I; pooled LOC-K, no heterogeneity). This holds with one breathing slope for everyone; with a separate slope for each person the effect is not reduced (LOC-AE; next section). With every block included, dACC keeps a significant residual (−0.066, p .034; 52% removed), so in dACC about half of the effect remains after adjustment (LOC-Q). The pooled residual there is n.s., but not shown to be small (TOST n.s., BF01 1.3–2.6). About half survives in cortex as a whole (pooled −0.053, p .029).
 - **A distributed pattern.** The difference is a distributed pattern, not only a level shift. It is decodable across participants from whole brain and from each network after the map mean is removed (balanced accuracy .66–.73), and it is reliable within participants at the mask level (crossnobis).
 - **A breath-focus dimension.** Paced breath-matching (Match) shares that pattern. Intero and Match are the closest pair in most regions, a classifier puts Match between Intero and Extero, and breathing-run paced epochs express the localizer C1 pattern more than free epochs do.
-- **Paced matching adds a non-respiratory component.** Match deactivates more than Intero and Extero at equal depth, rate, heart rate, breathing regularity and PetCO2 (LOC-G, LOC-J). The conjunction holds in all three salience masks in ours, but only in the right anterior insula in the 2023 data (LOC-K). It looks more like the demands of visually guided breath control than like breath attention as such.
+- **Paced matching adds a component that breathing depth and rate do not account for.** This Match < Intero effect is in the salience masks. The preregistered Match − Intero test was in interoceptive cortex, where only single voxels passed and the mask means were null (L2). Match deactivates more than Intero and Extero at equal depth, rate, heart rate, breathing regularity and PetCO2 (LOC-G, LOC-J). The conjunction holds in all three salience masks in ours, but only in the right anterior insula in the 2023 data (LOC-K). It looks more like the demands of visually guided breath control than like breath attention as such.
 - **Breath attention shifts the deactivation leftward.** Match − Intero is right-lateralised in both data sets, but this comes from Intero: Intero − Extero has the opposite asymmetry, and Match − Extero has none (LOC-K).
 - **Paced breathing in the breathing runs is less respiratory.** H1 (paced < free) keeps about two-thirds of its deactivation at equal epoch depth and rate (E21, 27 participants), against the localizer's 0–30% in the salience masks.
 - **No gain in interoceptive cortex.** At equal block depth and rate, Intero − Extero in posterior insula, central operculum and somatomotor cortex is bounded below +0.05 PSC and is still negative (pooled −0.06, p ≤ .046; BF0+ 10–19 against a positive effect; LOC-L). It holds with PMU-recovered runs (45 of our participants; −0.067 to −0.077, p ≤ .007) and with every block included (LOC-Q). Under depth measurement error it holds down to a reliability of about .35–.4; the measured within-block reliability is .82 (LOC-P, post hoc variant). Attending to the breath does not amplify these regions.
@@ -2044,6 +2069,6 @@ Pooled P1 Intero − Extero (PSC; share of P0 removed):
   - T4 was null at the level of single epochs, for outcome and confidence alike, with a reliable participant-level index but a noisy epoch-level one;
   - tracking accuracy is unrelated to any brain measure, between participants and, at block level, within them (LOC-M).
 - **No reliable individual behavioural marker.** At group level, presses follow breath-to-breath variation (interval-tracking slope 0.20, p .017) and free reports follow the measured breath change. But neither index is stable within a person: the interval slope's run-to-run ICC is −.15, and the free-epoch index has split-half reliability .30. The two indices do not converge (ρ .08, n 18) (LOC-N, E22).
-- **No IEAT replication or spatial gradient.** It does not replicate the IEAT MAIA effect (L3), and C1 has no posterior → anterior insula gradient. Nor does MAIA modulate localizer deactivation in the breathing runs' own MAIA cluster in pregenual ACC (LOC-O: ρ .10, BF10 0.13); the MAIA link is specific to paced − free in the breathing runs.
+- **No IEAT replication or spatial gradient.** It does not replicate the IEAT MAIA effect (L3), and C1 has no posterior → anterior insula gradient. Nor does MAIA modulate localizer deactivation in the breathing runs' own MAIA cluster in pregenual ACC (LOC-O: ρ .10, BF10 0.13); MAIA relates more to paced − free than to Intero − Extero in that cluster (Δρ .45 [.15, .72]; LOC-AH), less clearly in the ACC sphere.
 - **No neural respiratory-phase responses.** Respiratory-phase-locked signals behave like breathing-depth artefact, not like attention-dependent responses.
 - **Attention is not isolated.** The contrasts cannot fully separate attention from breathing depth, agency and press predictability (plan §11). The deactivation is the localizer's most robust neural correlate of attending to the breath, and its role in breath *awareness* remains untested by any positive result here.

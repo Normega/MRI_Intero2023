@@ -8,6 +8,8 @@ FWE with the registered Bonferroni. Permutation p has a floor of 1e-4
 
 ## Verdicts
 
+**Terminology: "aware" and "unaware".** These are the registered labels. They sort paced change epochs by whether the report gave the correct direction. They do not measure awareness of the breath: participants reported a change on about 72% of change and no-change epochs alike (d′ about 0.07), and paced reports follow the visible pacer (E14). The paper calls them *pacer-change reports* (correct direction vs. not). The registered labels stay in this file, so that it matches the preregistration and the tables.
+
 | Hypothesis | N | Verdict | Key numbers |
 |---|---|---|---|
 | **H1** paced < free, somatomotor masks | 47 | **Supported** | Every mask p ≤ .0003 (×3). Peak t −8.9 (posterior insula), −9.4 (central operculum), −8.1 (sensorimotor). Mask-mean dz −0.92 to −1.13. The opposite tail is null everywhere. |
@@ -15,7 +17,7 @@ FWE with the registered Bonferroni. Permutation p has a floor of 1e-4
 | **H2** confidence, salience masks (supportive) | 44 | **Not supported** | Best mask right anterior insula, t 3.39, p .17 (×3). Whole brain null. |
 | **H4** step > ramp, salience masks | 43 | **Not supported** | Best mask left anterior insula, t 2.98, p .40 (×3). Whole brain null. |
 | **H5** physiological correction | — | **Not tested** | Neither H3 nor H2 is supported, so under the registered rule both comparisons are descriptive (below). |
-| **H6** MAIA × paced − free, IEAT ACC sphere, two-sided | 46 | **Supported** | t +3.28 at (−2.5, 13.5, 45.5), p_FWE .036, 4 voxels. Higher MAIA means less deactivation under pacing. Whole brain: one positive cluster, 687 voxels, peak (3.5, 35.5, 3.5), pregenual ACC (Harvard–Oxford 86%), p .005. |
+| **H6** MAIA × paced − free, IEAT ACC sphere, two-sided | 46 | **Supported** (met the preregistered criterion; evidence weak) | t +3.28 at (−2.5, 13.5, 45.5), p_FWE .036, 4 voxels. Higher MAIA means less deactivation under pacing. Whole brain: one positive cluster, 687 voxels, peak (3.5, 35.5, 3.5), pregenual ACC (Harvard–Oxford 86%), p .005. Bayes factor for the sphere mean: BF10 1.9 (2.9 at half the prior scale; E33). |
 | **H7a** coupling paced vs free | 47 | **Not supported** | SAL–SMN dz −0.10, SAL–ECN +0.13. Holm p .72 for both. |
 | **H7b** coupling aware vs unaware | 23 | **Not supported** | SAL–SMN dz −0.02, SAL–ECN +0.12. Holm p 1.0 for both. |
 
@@ -402,7 +404,7 @@ This analysis was logged before any fit (`Preregistration/deviations.md`, E15, c
 **Reading.**
 - **No brain correlate of the free-epoch judgement.** In the one place where the report has demonstrated breath evidence, confidence has no detectable relation to anterior insula or dACC activity during the epoch. The Bayes factors are moderate evidence against one.
 - **The localizer axis does not track free-epoch confidence either.** The score predicts neither confidence nor whether the report matched the measured breath.
-- **This mirrors the paced-epoch nulls (H2, H3, E1–E13, the SVM transfer).** So those nulls are not explained only by the paced report being made by eye: the one breath-based judgement shows no brain correlate either, at this power.
+- **This mirrors the paced-epoch nulls (H2, H3, E1–E12, the SVM transfer).** E13 is not one of them: its decoder of the paced report was above chance (AUC .577, p .013), but breathing features alone did as well (.581). So those nulls are not explained only by the paced report being made by eye: the one breath-based judgement shows no brain correlate either, at this power.
 - **Limits.**
   - Free-epoch confidence varies little: median 5, interquartile range 5–6, and 10 runs are constant.
   - About 7 free epochs per run.
@@ -690,9 +692,9 @@ Logged before any epoch beta was computed (`Preregistration/deviations.md`, E21,
   - cortical GM −0.069, p .015.
 
 **Reading (LOC-G's rule, as logged).**
-- **H1 is not explained by epoch-level breathing.** Paced < free survives depth and rate adjustment in all three H1 masks, with 30–40% removed (≤ 50%, so "not explained").
+- **H1 is not explained by epoch-level breathing.** Paced < free survives depth and rate adjustment in all three H1 masks. The share removed is 32% [12%, 53%] in posterior insula, 36% [15%, 63%] in central operculum and 40% [19%, 69%] in sensorimotor cortex (CIs from E24). The point estimates meet the logged ≤ 50% rule, but the CIs allow up to about 70%. The effect also holds when it is allowed to vary by person (E31, E33).
 - **Breathing still contributes.** Deeper epochs deactivate these regions more, as in the localizer, at a similar slope (−0.06 to −0.08 per log unit). Faster epochs are less deactivated; paced epochs are slower, so part of H1 tracks slow, deep breathing.
-- **The remaining two-thirds** is not explained by depth, rate or PetCO2.
+- **What remains** (about two-thirds by the point estimates) is not accounted for by measured depth, rate or PetCO2.
 - **This contrasts with the localizer.** There, the same model removed most of Intero − Extero in the insula and dACC (LOC-G, LOC-I, LOC-K).
 - **Limits.**
   - Paced and free epochs also differ in the visible pacer, which no breathing covariate addresses.
@@ -727,7 +729,7 @@ Logged before any value was computed (`Preregistration/deviations.md`, E23; db9a
 - Secondary masks in M1 (BH over 7): dACC +0.041 (q .40); anterior insulae +0.026 / +0.028; PIns, COper, SM and cortical GM ≈ 0 (all q ≥ .40). In this subset the effect is ACC-centred rather than region-general.
 - **By the logged rule, H6 survives** (M0 and M1 both p < .05, 12% removed). But the primary fits ended at `(1 | subject)` with no random paced slope. In the two-stage check, which lets each participant's paced effect vary, H6 itself is only marginal in this subset (p .075), and with each participant's own depth and rate slopes the estimate halves (p .42).
 - **Reading.** By the logged post hoc wording rule, E23 is **consistent with, but does not robustly show, survival** of the MAIA effect at equal breathing. The clearest result is physiological: high-MAIA participants do not breathe differently under pacing, so a breathing-depth route for H6 has no support. The evidence for the brain link itself stays as weak as H6 was (27 participants here).
-- **Cross-task (localizer LOC-O).** In the leave-one-out H6 pregenual ACC cluster, MAIA does not relate to localizer Intero − Extero (ρ .10, p .51, BF10 0.13), Match − Extero or Match − Intero, although the region deactivates strongly in both Intero − Extero and Match − Extero. The MAIA link is specific to paced − free in these runs.
+- **Cross-task (localizer LOC-O).** In the leave-one-out H6 pregenual ACC cluster, MAIA does not relate to localizer Intero − Extero (ρ .10, p .51, BF10 0.13), Match − Extero or Match − Intero, although the region deactivates strongly in both Intero − Extero and Match − Extero. A direct comparison (E33) supports a stronger MAIA relation with paced − free than with localizer Intero − Extero in that cluster (Δρ .45 [.15, .72]). In the ACC sphere the difference is smaller (Δρ .35 [.03, .65]), and against Match − Extero it is not significant there (.13 [−.18, .42]).
 
 # Localizer (OSF p5ztc, plan v1.0 at d29136b): summary
 
@@ -764,7 +766,7 @@ the salience masks.
 
 - **Physiological correction.** RVT⊗RRF and PetCO2 keep 85–107% of each
   contrast's whole-brain effect (Intero 94% / 99%, C1 88% / 91%).
-- **Block-level breathing (exploratory LOC-G to LOC-K).** Per-volume correction does not settle it. Within runs, deeper-breathing blocks deactivate the salience masks more. At equal block depth and rate, Intero − Extero falls by 70–107% in the CAREN masks, in ours and in the Farb et al. (2023) data. A pooled residual of about half remains in cortical GM. Match < Intero survives depth, rate, heart rate, breathing regularity and PetCO2.
+- **Block-level breathing (exploratory LOC-G to LOC-K).** Per-volume correction does not settle it. Within runs, deeper-breathing blocks deactivate the salience masks more. At equal block depth and rate, Intero − Extero shrinks by 0.04 % signal change in the CAREN masks in ours (AInsL 0.041 [0.018, 0.065], AInsR 0.042 [0.019, 0.065], dACC 0.039 [0.012, 0.066]) and by 0.09–0.11 in the Farb et al. (2023) data (AInsL 0.094 [0.028, 0.146], AInsR 0.090 [0.020, 0.153], dACC 0.113 [0.030, 0.181]; LOC-T). The *share* removed has no usable CI in these masks in ours, because the unadjusted effect there is close to zero. A pooled residual of about half remains in cortical GM. Match < Intero survives depth, rate, heart rate, breathing regularity and PetCO2.
 - **The CSF regressor.** The CSF regressor is task-locked in the localizer as well. Dropping the tissue regressors has two effects:
   - **C1:** dz roughly halves. The tissue regressors mainly remove noise here, so the registered model is the more sensitive one for L1.
   - **Match contrasts:** they become much stronger (C5 whole-brain dz −0.30 → −0.61). The weak L2 result is partly due to the nuisance model.
@@ -797,7 +799,7 @@ Attending to the breath produces a robust, distributed cortical deactivation:
 - It is shared with paced breath-matching.
 - It comes with reduced salience–DMN anticorrelation.
 
-Most of that deactivation in the salience masks tracks block breathing depth (LOC-G, LOC-I, LOC-K). In interoceptive cortex (posterior insula, central operculum, somatomotor), the residual at equal breathing is bounded below any gain-like increase and is still negative (LOC-L). No network fluctuates less under Intero, and at equal breathing Intero is no more dynamic than Extero (variability, Lempel-Ziv complexity, eigenspectrum entropy, state change; LOC-M). Block-level tracking accuracy is unrelated to deactivation or coupling (LOC-M). Paced breathing in the breathing runs (H1) is different: it keeps about two-thirds of its deactivation at equal epoch depth and rate (E21).
+Breathing depth and condition overlap in that deactivation. With one breathing slope for everyone, adjustment removes part of it in the salience masks (LOC-G, LOC-I, LOC-K, LOC-AH); with a separate slope for each person it does not (LOC-AE). See "Updates, December 2026" in `Analysis/LOCALIZER_RESULTS.md`. In interoceptive cortex (posterior insula, central operculum, somatomotor), the residual at equal breathing is bounded below any gain-like increase and is still negative (LOC-L). No network fluctuates less under Intero, and at equal breathing Intero is no more dynamic than Extero (variability, Lempel-Ziv complexity, eigenspectrum entropy, state change; LOC-M). Block-level tracking accuracy is unrelated to deactivation or coupling (LOC-M). Paced breathing in the breathing runs (H1) is different: it keeps about two-thirds of its deactivation at equal epoch depth and rate (E21).
 
 The localizer does not yield reliable participant-specific "interoceptive"
 regions. Neither its regions nor its multivariate pattern carries the awareness
