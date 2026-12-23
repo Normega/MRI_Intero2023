@@ -15,11 +15,17 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import intero2023_loc_common as L
 import intero2023_loc_q as Q
 import intero2023_localizer_qc as qc
-from intero2023_explore_e36 import window_measures
+from intero2023_explore_e36 import window_measures, BELT_FLOOR
 g = L.g
 warnings.simplefilter("ignore")
 OD = os.path.join(g.OUT, "loc_c3", "locai"); RD = os.path.join(g.REPO, "Analysis", "results")
 K = ["subject", "run", "block_index"]
+
+
+def finish(v):
+    for n, cc in (("sd", "c_logdepth"), ("rate", "c_lograte"), ("cross_q", "c_q")):
+        lv = np.log(v[n]); v[cc] = lv - lv.groupby([v.subject, v.run]).transform("mean")
+    return v
 
 
 def main():
@@ -58,7 +64,7 @@ def main():
             nclip += (b.onset + b.duration) > nv[(s, r)] * g.TR
             m = window_measures(xf, Q.FS_OUT, b.onset + Q.SKIP, min(b.onset + b.duration, len(xf) / Q.FS_OUT))
             old = Q.block_measures(xf, qc.breath_table(xf, Q.FS_OUT, 1), b)
-            out.append(dict(subject=s, run=int(r), block_index=int(b.block_index), condition=b.trial_type, source=src[(s, r)], sd=m["sd"], rate=m["rate"],
+            out.append(dict(subject=s, run=int(r), block_index=int(b.block_index), condition=b.trial_type, source=src[(s, r)], sd=m["sd"], iqr=m["iqr"], rate=m["rate"],
                             n_cross=m["n_cross"], sd_q=old["sd_resp"], cross_q=old["cross_rate"]))
     D = pd.DataFrame(out); stored = pd.read_csv(os.path.join(Q.OD, "s2_physio.csv"))
     c = stored.merge(D, on=K, how="left")
@@ -66,13 +72,17 @@ def main():
     say("blocks running past the scan end", int(nclip))
     a = set(map(tuple, D[["subject", "run"]].drop_duplicates().values)); b0 = set(map(tuple, stored[["subject", "run"]].drop_duplicates().values))
     say("runs added by dropping the polarity rule", len(a - b0), f"{len({k[0] for k in a - b0} - {k[0] for k in b0})} new participants")
-    v = D[(D.n_cross >= 4) & np.isfinite(D.rate) & (D.sd > 0)].copy()
-    for n, cc in (("sd", "c_logdepth"), ("rate", "c_lograte")):
-        lv = np.log(v[n]); v[cc] = lv - lv.groupby([v.subject, v.run]).transform("mean")
-    lq = np.log(v.cross_q); v["c_q"] = lq - lq.groupby([v.subject, v.run]).transform("mean")
+    low = (D.source == "belt") & (D.iqr < BELT_FLOOR)
+    say("belt blocks below the signal floor", int(low.sum()), str(D[low].condition.value_counts().to_dict()))
+    D[["subject", "run", "block_index"]].assign(low=low).to_csv(os.path.join(OD, "floor.csv"), index=False)
+    cen = lambda x: finish(x[(x.n_cross >= 4) & np.isfinite(x.rate) & (x.sd > 0)].copy())
+    cen(D).to_csv(os.path.join(OD, "s2c_nofloor.csv"), index=False)
+    v = cen(D[~low])
     say("S2c blocks", len(v), f"{v.subject.nunique()} participants; Extero {int((v.condition == 'extero').sum())}")
     say("within-run r, corrected vs LOC-Q rate", round(float(np.corrcoef(v.c_lograte, v.c_q)[0, 1]), 3))
     m = G.merge(v, on=K, suffixes=("_g", ""))
+    for z in ("c_logdepth", "c_lograte", "c_q", "c_logdepth_g", "c_lograte_g"):       # same blocks on both sides
+        m[z] = m[z] - m.groupby(["subject", "run"])[z].transform("mean")
     for z, lab in (("c_logdepth", "depth"), ("c_lograte", "corrected rate"), ("c_q", "LOC-Q rate")):
         say(f"within-run r with LOC-G breath-based {lab}", round(float(np.corrcoef(m[z], m["c_lograte_g" if z != "c_logdepth" else "c_logdepth_g"])[0, 1]), 3), f"{len(m)} blocks")
     v.to_csv(os.path.join(OD, "s2c_physio.csv"), index=False)

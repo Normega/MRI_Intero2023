@@ -1,0 +1,13 @@
+item,n,n_participants
+registered runs / participants,90,47
+belt-usable runs,61,35
+T0 (E21) epochs,528,27
+belt epochs below the signal floor,14,6
+T1 runs,58,33
+T1 epochs,733,33
+runs without a usable belt,29,17
+  matched to one PMU log,27,15
+  PMU passed all gates,17,10
+T2 runs,75,41
+T2 epochs,954,41
+T2 Free epochs,500,41

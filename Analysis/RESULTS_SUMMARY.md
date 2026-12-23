@@ -701,6 +701,25 @@ Logged before any epoch beta was computed (`Preregistration/deviations.md`, E21,
   - Depth reliability is modest, so the adjustment may under-correct.
   - The analysis uses the belt-usable subset (27 of 47 participants).
 
+### Exploratory E36: breathing-adjusted Paced − Free with recovered participants (2026-12-23)
+
+Logged before any brain value was computed (`Preregistration/deviations.md`, E36 and its amendment). Scripts `Scripts/intero2023_explore_e36{_belt.R,.py,_mixed.R}`; tables `Analysis/results/EXPLORATORY_E36_{recovery,validation,models}.csv`.
+
+E21 used 27 of 47 participants. Measures that do not need complete breaths, plus the scanner's respiration sensor, raise this to 33 (belt only; primary) and 41 (both). The recovered belt participants breathe slowly at rest (median 8.5 per min, against 14.0).
+
+| Region | 27 (E21) | **33 (belt)** | 41 (belt + scanner) |
+|---|---|---|---|
+| Posterior insula | −0.112 [−0.157, −0.067] | **−0.105 [−0.142, −0.067]** | −0.110 [−0.143, −0.076] |
+| Central operculum | −0.107 [−0.163, −0.052] | **−0.100 [−0.143, −0.057]** | −0.106 [−0.145, −0.067] |
+| Sensorimotor | −0.078 [−0.116, −0.040] | **−0.075 [−0.103, −0.047]** | −0.073 [−0.099, −0.047] |
+| Cortical gray matter | −0.084 [−0.119, −0.050] | **−0.082 [−0.111, −0.053]** | −0.089 [−0.116, −0.061] |
+
+- **E21's conclusion is confirmed** by the logged rule (Holm p ≤ .0001). The effect is detected in all 8 regions and in every sensitivity.
+- **The share removed is smaller (17–25% in the three preregistered regions), but this does not show that breathing matters less.** The new measures are less precise: they also remove less in E21's own epochs.
+- **Selection:** slower breathers show a smaller adjusted decrease in posterior insula and both anterior insulae in the 41 (uncorrected p .029, .0009, .028), but not in the 33.
+- **The 14 new participants alone** show negative estimates that are not detected (posterior insula −0.065, p .15).
+- **Not repeated:** E35's correction for depth noise.
+
 ### Exploratory E22: individual free-epoch breath-change sensitivity (behaviour only, 2026-12-01)
 
 Logged before any model was fitted (`Preregistration/deviations.md`, E22; 3edf3a6). Script `Scripts/intero2023_explore_e22.R`; table `Analysis/results/EXPLORATORY_E22_models.csv`. E14's free-epoch sample (371 epochs, 36 participants).

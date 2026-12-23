@@ -2000,6 +2000,8 @@ Do presses follow the breath-to-breath variation in each person's breathing, rat
 
 ## LOC-Q: recovering excluded runs and blocks
 
+> **Superseded in part (2026-12-23).** The S2 column has three code issues, corrected in LOC-AI (end of this file). The dACC result (−0.066, p .034) is no longer detected after the corrections (−0.058, p .061).
+
 - **PMU respiration.** All 30 Intero-set runs without usable belt measures were matched to a scanner respiration log (the 9 participants' logs missing locally were copied read-only from the shared drive). 20 passed the coverage, saturation and breath gates; 19 had resolved polarity. **Ours grows from 35 to 45 participants and from 338 to 443 blocks.**
 - **Breath-detection-free measures** (log SD of the band-passed signal; log mean-crossing rate) cover every compliant block: 482 blocks, including 162 Extero blocks, against 95 in LOC-G.
 
@@ -2053,7 +2055,7 @@ Details and logged rules: `Preregistration/localizer_deviations.md`. All of this
 
 **What it shows.**
 - **Whole-brain deactivation.** Directing attention to one's own breath, rather than to a visual pacer, produces a large, reproducible and mostly whole-brain *deactivation*. It is strongest in sensorimotor, insular and cingulate cortex. It replicates Farb et al. (2023) quantitatively: same topography (parcel r .66) at about half the effect size (LOC-H).
-- **Breathing and condition overlap in the salience masks.** Per-volume respiratory regressors (RVT, PetCO2) leave the deactivation largely intact (L1; physio-corrected maps), but they do not test the block-level account. Within runs, deeper-breathing blocks deactivate more. At equal block depth and rate, Intero − Extero shrinks by 0.04 % signal change in the CAREN masks in ours (AInsL 0.041 [0.018, 0.065], AInsR 0.042 [0.019, 0.065], dACC 0.039 [0.012, 0.066]) and by 0.09–0.11 in the Farb et al. (2023) data (AInsL 0.094 [0.028, 0.146], AInsR 0.090 [0.020, 0.153], dACC 0.113 [0.030, 0.181]; LOC-T). The *share* removed has no usable CI in these masks in ours, because the unadjusted effect there is close to zero (LOC-G, LOC-I; pooled LOC-K, no heterogeneity). This holds with one breathing slope for everyone; with a separate slope for each person the effect is not reduced in ours and little reduced in 2023 (LOC-AE; see "Updates, December 2026" above). With every block included, dACC keeps a significant residual (−0.066, p .034; 52% removed), so in dACC about half of the effect remains after adjustment (LOC-Q). The pooled residual there is n.s., but not shown to be small (TOST n.s., BF01 1.3–2.6). About half survives in cortex as a whole (pooled −0.053, p .029).
+- **Breathing and condition overlap in the salience masks.** Per-volume respiratory regressors (RVT, PetCO2) leave the deactivation largely intact (L1; physio-corrected maps), but they do not test the block-level account. Within runs, deeper-breathing blocks deactivate more. At equal block depth and rate, Intero − Extero shrinks by 0.04 % signal change in the CAREN masks in ours (AInsL 0.041 [0.018, 0.065], AInsR 0.042 [0.019, 0.065], dACC 0.039 [0.012, 0.066]) and by 0.09–0.11 in the Farb et al. (2023) data (AInsL 0.094 [0.028, 0.146], AInsR 0.090 [0.020, 0.153], dACC 0.113 [0.030, 0.181]; LOC-T). The *share* removed has no usable CI in these masks in ours, because the unadjusted effect there is close to zero (LOC-G, LOC-I; pooled LOC-K, no heterogeneity). This holds with one breathing slope for everyone; with a separate slope for each person the effect is not reduced in ours and little reduced in 2023 (LOC-AE; see "Updates, December 2026" above). With every block included, the pooled dACC effect after adjustment was −0.066, p .034 in LOC-Q, but −0.058, p .061 after the corrections in LOC-AI. The pooled residual there is n.s., but not shown to be small (TOST n.s., BF01 1.3–2.6). About half survives in cortex as a whole (pooled −0.053, p .029).
 - **A distributed pattern.** The difference is a distributed pattern, not only a level shift. It is decodable across participants from whole brain and from each network after the map mean is removed (balanced accuracy .66–.73), and it is reliable within participants at the mask level (crossnobis).
 - **A breath-focus dimension.** Paced breath-matching (Match) shares that pattern. Intero and Match are the closest pair in most regions, a classifier puts Match between Intero and Extero, and breathing-run paced epochs express the localizer C1 pattern more than free epochs do.
 - **Paced matching adds a component that breathing depth and rate do not account for.** This Match < Intero effect is in the salience masks. The preregistered Match − Intero test was in interoceptive cortex, where only single voxels passed and the mask means were null (L2). Match deactivates more than Intero and Extero at equal depth, rate, heart rate, breathing regularity and PetCO2 (LOC-G, LOC-J). The conjunction holds in all three salience masks in ours, but only in the right anterior insula in the 2023 data (LOC-K). It looks more like the demands of visually guided breath control than like breath attention as such.
@@ -2074,3 +2076,27 @@ Details and logged rules: `Preregistration/localizer_deviations.md`. All of this
 - **No IEAT replication or spatial gradient.** It does not replicate the IEAT MAIA effect (L3), and C1 has no posterior → anterior insula gradient. Nor does MAIA modulate localizer deactivation in the breathing runs' own MAIA cluster in pregenual ACC (LOC-O: ρ .10, BF10 0.13); MAIA relates more to paced − free than to Intero − Extero in that cluster (Δρ .45 [.15, .72]; LOC-AH), less clearly in the ACC sphere.
 - **No neural respiratory-phase responses.** Respiratory-phase-locked signals behave like breathing-depth artefact, not like attention-dependent responses.
 - **Attention is not isolated.** The contrasts cannot fully separate attention from breathing depth, agency and press predictability (plan §11). The deactivation is the localizer's most robust neural correlate of attending to the breath, and its role in breath *awareness* remains untested by any positive result here.
+
+# Exploratory: review of the recovery code, and our sample alone (LOC-AI, 2026-12-23)
+
+*Logged before running (`Preregistration/localizer_deviations.md`; 8e48997, amended before any model). Scripts: `Scripts/intero2023_loc_ai.py`, `Scripts/intero2023_loc_ai_mixed.R`. Tables: `Analysis/results/EXPLORATORY_LOC_AI_{review,models}.csv`.*
+
+**Code review of LOC-Q.** Every stored measure (482 blocks) and model row (42) is reproduced. Three issues were corrected in a new set, S2c (46 participants, 462 blocks):
+1. S2 dropped one scanner-sensor run for unresolved polarity, although its measures do not depend on polarity.
+2. The rate was a crossing count ÷ block length, which moves in coarse steps.
+3. Nothing checked that the belt was registering in each block. 22 belt blocks (17 Extero) are below the registered minimum signal for a belt run.
+
+**Our sample alone, adjusted for breathing depth and rate (one slope for everyone):**
+
+| Region | Intero − Extero, S0 (35) | Intero − Extero, S2c (46) | Upper 90% limit, S2c | Match − Intero, S2c |
+|---|---|---|---|---|
+| Posterior insula | −0.043, p .22 | **−0.076 [−0.135, −0.017], p .012** | −0.026 | −0.042, p .12 |
+| Central operculum | −0.030, p .48 | −0.057 [−0.130, 0.016], p .13 | 0.005 | −0.065, p .049 |
+| Sensorimotor | −0.026, p .37 | −0.038 [−0.088, 0.011], p .13 | 0.003 | −0.048, p .034 |
+| Left anterior insula | −0.021, p .54 | −0.034 [−0.094, 0.026], p .26 | | **−0.109, p .0001** |
+| Right anterior insula | +0.021, p .57 | +0.003 [−0.060, 0.066], p .93 | | **−0.149, p < .0001** |
+| dACC | −0.010, p .80 | −0.052 [−0.121, 0.018], p .14 | | **−0.133, p < .0001** |
+
+- **No gain in interoceptive cortex stands on our sample alone** (upper limits below +0.05; Holm p ≤ .028 in S0, ≤ .0022 in S2c).
+- **Unadjusted, S2c detects Intero − Extero** in left anterior insula (−0.068, p .016) and dACC (−0.076, p .019), but not in right anterior insula (−0.031, p .29).
+- **Limit:** within run, S2c's depth agrees well with the breath-based depth (r .87), but its rate does not (r .22). S2c adjusts for rate poorly.

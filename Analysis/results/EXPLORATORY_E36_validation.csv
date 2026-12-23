@@ -1,0 +1,26 @@
+check,x,y,r,n_epochs,n_participants,mean,sd
+"E21 breath-based vs new measure, belt, within run",log_amp,sd,0.8754529071709354,522.0,27,,
+"E21 breath-based vs new measure, belt, within run",log_amp,rng,0.8873404711288628,522.0,27,,
+"E21 breath-based vs new measure, belt, within run",log_rate,rate,0.5931066459044367,522.0,27,,
+"E21 breath-based vs new measure, belt, within run",log_rate,rate_count,0.5456593434700285,522.0,27,,
+"  same, free epochs",log_amp,sd,0.7795897037615374,254.0,27,,
+"  same, paced epochs",log_amp,sd,0.886420292831201,268.0,27,,
+"  same, free epochs",log_rate,rate,0.4894225390642625,254.0,27,,
+"  same, paced epochs",log_rate,rate,0.4207630326240413,268.0,27,,
+"belt vs PMU, same runs, within run",sd,sd,0.3322291852435063,147.0,8,,
+"belt vs PMU, same runs, within run",rate,rate,0.3969068956821787,147.0,8,,
+"Paced - Free, T1",c_sd,,,733.0,33,0.38900544231751977,0.4242156999875405
+"Paced - Free, T1",c_rate,,,733.0,33,0.0023232582935514153,0.238712088542422
+"median Free rate per min, T1",rate,,,,33,13.396877513130807,
+"Paced - Free, T2",c_sd,,,954.0,41,0.3576851799582939,0.39854886824137437
+"Paced - Free, T2",c_rate,,,954.0,41,0.00613909300298938,0.22859997819179212
+"median Free rate per min, T2",rate,,,,41,13.396877513130807,
+"Paced - Free, T2, PMU runs",c_sd,,,221.0,10,0.18745073288566896,0.2697082287753984
+"Paced - Free, T2, PMU runs",c_rate,,,221.0,10,0.005194376644433845,0.18264201433821434
+"median Free rate per min, T2, PMU runs",rate,,,,10,13.962560748772109,
+"Paced - Free, T1, E21 participants",c_sd,,,632.0,27,0.39461063150512704,0.46798838452285385
+"Paced - Free, T1, E21 participants",c_rate,,,632.0,27,-0.06754832597778265,0.18166389564576757
+"median Free rate per min, T1, E21 participants",rate,,,,27,14.009854046982799,
+"Paced - Free, T1, recovered",c_sd,,,101.0,6,0.3637820909732874,0.10925181902169558
+"Paced - Free, T1, recovered",c_rate,,,101.0,6,0.3167453875145547,0.21929068724183326
+"median Free rate per min, T1, recovered",rate,,,,6,8.52605034022554,

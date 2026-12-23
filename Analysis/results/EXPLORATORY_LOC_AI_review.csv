@@ -1,0 +1,14 @@
+item,value,note
+runs in the Intero set,92.0,
+runs not in LOC-G,30.0,
+PMU runs passing the gates,20.0,
+runs with a usable belt that LOC-Q sent to the PMU,1.0,belt runs outside LOC-G
+LOC-Q S2 blocks reproduced,482.0,of 482; max |SD diff| 2.3e-13; max |rate diff| 3.6e-15
+blocks running past the scan end,1.0,
+runs added by dropping the polarity rule,1.0,1 new participants
+belt blocks below the signal floor,22.0,"{'extero': 17, 'match': 3, 'intero': 2}"
+S2c blocks,462.0,46 participants; Extero 143
+"within-run r, corrected vs LOC-Q rate",0.875,
+within-run r with LOC-G breath-based depth,0.868,330 blocks
+within-run r with LOC-G breath-based corrected rate,0.221,330 blocks
+within-run r with LOC-G breath-based LOC-Q rate,0.207,330 blocks

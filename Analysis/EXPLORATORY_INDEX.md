@@ -41,6 +41,7 @@ This table lists every exploratory analysis logged for the breathing runs (`Prer
 | E33 | Is the MAIA relation specific to Paced − Free, and are results robust? | Breathing-run arm of LOC-AH. MAIA relates more to Paced − Free than to localizer Intero − Extero in the leave-one-out cluster: Δρ .45 [.15, .72]; weaker in the ACC sphere. Paced − Free holds in all 8 regions with common slopes (26–47% removed). Breathing and task shares not shown to be equivalent. MAIA sphere effect BF10 1.9 | mixed | 27 / 46 |
 | E34 | Does MAIA relate to Paced − Free and to localizer Intero − Extero at equal breathing (ACC sphere)? | Paced − Free: r .35 [.01, .64] unadjusted, .30 [.01, .56] with common breathing slopes (permutation p .13), .16 [−.10, .41] with own slopes: depends on the model. Intero − Extero: r −.12 [−.45, .25] with common slopes, not detected | mixed | 27 / 30 |
 | E35 | Does Paced − Free remain when breathing depth is corrected for measurement noise? | Yes in all 8 regions by the logged rule (depth reliability .69): cortical GM −0.084 to −0.068 [−0.107, −0.023]; barely in somatomotor and anterior insula masks (upper limits −0.002 to −0.003). If rate is also noisy (illustrative reliability .75), it is not detected in those three; at .50, only in PIns, dACC and the ACC sphere | mixed | 27 |
+| E36 | Does breathing-adjusted Paced − Free remain when excluded participants are recovered? | Yes. 33 participants (belt) and 41 (belt + scanner sensor), adjusted for depth and rate: posterior insula −0.105 / −0.110, central operculum −0.100 / −0.106, sensorimotor −0.075 / −0.073 (Holm p ≤ .0001); all 8 regions detected. Slower breathers show a smaller decrease in 3 regions in the larger set only (uncorrected) | positive | 41 |
 | Graded awareness (log D22) | Does awareness weighted by confidence show an effect in the salience masks? | Right anterior insula is best each time: signed p .15, rank p .12, aware-only p .086 (×3) | null | 45 / 38 |
 | Ten network pairs (log D22) | Does coupling between any pair of five networks change with pacing or awareness? | Paced − Free: none passes FDR in the primary specification (best somatomotor–visual, q .055; q .0062 with the global signal removed). Aware − unaware: smallest q .194 | null | 47 / 23 |
 
@@ -74,7 +75,7 @@ Localizer contrasts compare breath attention (Intero), visual tracking (Extero),
 | LOC-N | Do presses follow breath-to-breath changes, and does this converge with E22? (behavior) | Period slope 0.20 [0.04, 0.36], p .017. Correlation with the E22 index ρ .08 [−.47, .60], uninterpretable because E22 failed its reliability gate | mixed | 20 / 18 |
 | LOC-O | Does MAIA relate to localizer responses in the breathing-run pregenual ACC cluster? | Intero − Extero ρ .10, p .51, BF10 0.13; Match − Extero ρ −.09, p .53; Match − Intero ρ −.15, p .32 | null | 46 / 52 |
 | LOC-P | Does the no-increase result in interoceptive cortex survive noisy depth measurement? | Logged correction not identified. Post hoc variant at measured reliability (.82): −0.047, −0.057, −0.056; upper 90% bounds −0.001, −0.010, −0.025 (below +0.05). Bound fails at reliability .3 in two of three masks | mixed | 57 |
-| LOC-Q | Do conclusions hold when excluded runs and blocks are recovered? | With recovered runs: anterior insulae and dACC −0.034, −0.003, −0.056 (p .18, .91, .072); posterior insula −0.075, p .004. With all blocks, dACC becomes significant: −0.066, p .034 | mixed | 67 |
+| LOC-Q | Do conclusions hold when excluded runs and blocks are recovered? | With recovered runs: anterior insulae and dACC −0.034, −0.003, −0.056 (p .18, .91, .072); posterior insula −0.075, p .004. With all blocks, dACC becomes significant: −0.066, p .034 (superseded by LOC-AI: −0.058, p .061) | mixed | 67 |
 | LOC-R | How do four attentional shifts build up, as steps between conditions? | Mean of Intero and Match − Extero, ours: −0.153 [−0.196, −0.110], −0.136 [−0.185, −0.087], −0.178 [−0.236, −0.120] (left, right anterior insula, dACC); 40–60% removed by block breathing. Match − Intero: −0.066 [−0.120, −0.012], −0.106 [−0.155, −0.058], −0.096 [−0.145, −0.047]; in 2023, right anterior insula only | mixed | 48 / 28 |
 | LOC-S | Do whole-brain contrast maps remain at equal breathing depth and rate? | Match − Extero remains widespread (largest cluster 39,943 → 13,744 voxels); Match − Intero almost unchanged (3–8% removed in masks). Intero − Extero: insula and striatal cluster gone, 5 smaller prefrontal clusters remain; 40% (left anterior insula), 56% (dACC), 49% (gray matter) removed | mixed | 31 / 35 |
 | LOC-T | How much block BOLD variance do breathing and condition each explain? | Ours: unique depth + rate 2.3–3.9%, unique condition 1.1–6.2%, shared 2.7–5.2%. 2023 data: 2.5–4.7%, 0.9–2.7%, 5.0–10.3%. The CI of the difference includes 0 in every region; equivalence was not shown (LOC-AH) | descriptive | 35 / 22 |
@@ -92,17 +93,18 @@ Localizer contrasts compare breath attention (Intero), visual tracking (Extero),
 | LOC-AF / E32 | Is breath focus decodable at equal breathing, beyond breathing alone? | (Intero + Match) vs Extero: brain at equal breathing .651 [.606, .694], breathing alone .678; difference −.027 [−.080, .026]. Gate failed, so transfer and report tests were not run. Match vs Intero: .642 [.601, .686], breathing at chance (.484). Reliability: tracking .63, confidence .86, report sensitivity .59 (not kept) | mixed | 45 |
 | LOC-AG | Do the condition contrasts survive a depth slope that varies by person? | Match − Intero holds in ours: left anterior insula −0.105 [−0.165, −0.045], right −0.140, dACC −0.127; in the 2023 data, right −0.119. Slope variance detected in 4 of 22 sets. The logged interpretation of the LOC-AE discrepancy was wrong and is corrected in LOC-AH: it comes from person-specific breathing slopes | mixed | 35 / 22 |
 | LOC-AH | Do key results survive checks on overlap, equivalence, slopes, and priors? | Localizer arm of E33. Pooled depth slope with shared IDs: gray matter −0.033 [−0.058, −0.008]. Match − Intero with common slopes, ours: left anterior insula −0.132 [−0.198, −0.071], right −0.168, dACC −0.157; 2023 data, right only, −0.095 [−0.155, −0.033]. Adjustment removes 39–62% (ours) and 31–70% (2023) of Intero − Extero. Breathing vs task shares: equivalence not shown | mixed | 53 / 35 / 22 |
+| LOC-AI | Is the LOC-Q recovery code right, and what does our sample show alone? | Three code issues corrected (S2c, 46 participants). No gain in interoceptive cortex stands on our sample alone (Holm p ≤ .0022); adjusted posterior insula −0.076 [−0.135, −0.017]. Salience regions not detected after adjustment. Supersedes LOC-Q's pooled dACC result: −0.058, p .061 | mixed | 46 |
 
 ## Outcome counts
 
 | Outcome | Breathing runs | Localizer |
 |---|---|---|
-| positive | 5 | 2 |
+| positive | 6 | 2 |
 | null | 15 | 5 |
-| mixed | 12 | 28 |
+| mixed | 12 | 29 |
 | inconclusive | 2 | 1 |
 | descriptive | 1 | 5 |
 | withdrawn | 0 | 1 |
-| Total rows | 35 | 42 |
+| Total rows | 36 | 43 |
 
 "Null" means a non-significant result, not an absent effect. "Mixed" means that parts of the analysis gave different answers. E33 and LOC-AH are the two arms of one analysis, so each appears in its own table.
